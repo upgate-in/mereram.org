@@ -1,0 +1,21 @@
+---
+import { breadcrumbSchema } from '@/lib/schema';
+import { lp, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  items: { name: string; href?: string }[];
+}
+const { lang, items } = Astro.props;
+const all = [{ name: t(lang, 'home'), href: lp(lang, '/') }, ...items];
+const ld = breadcrumbSchema(
+  all.map((i) => ({ name: i.name, url: i.href ?? Astro.url.pathname })),
+  Astro.site,
+);
+---
+<nav data-pagefind-ignore class="breadcrumbs" aria-label={lang === 'hi' ? 'आप यहाँ हैं' : 'Breadcrumb'}>
+  <ol>
+    {all.map((i, n) => (n === all.length - 1 || !i.href ? <li aria-current="page">{i.name}</li> : <li><a href={i.href}>{i.name}</a></li>))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...ld })} />

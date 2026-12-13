@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+---
+<BaseLayout lang="hi" dual={false} title="पृष्ठ नहीं मिला · Page not found" description="यह पृष्ठ उपलब्ध नहीं है। This page could not be found." noindex>
+  <section class="section">
+    <div class="container" style="max-width:760px;text-align:center">
+      <p class="hand" style="font-size:clamp(3rem,10vw,6rem);margin:0;color:var(--c-accent)">॥ राम ॥</p>
+      <h1 style="margin:.4rem 0">पृष्ठ नहीं मिला</h1>
+      <p class="lead">जो पृष्ठ आप खोज रहे हैं वह हटाया गया है या उसका पता बदल गया है।<br /><span lang="en">The page you are looking for has moved or no longer exists.</span></p>
+      <blockquote class="verse-quote deva" style="margin:1.6rem auto;max-width:560px">
+        हरि अनंत हरि कथा अनंता। कहहिं सुनहिं बहुबिधि सब संता॥
+      </blockquote>
+      <div class="btn-row center">
+        <a class="btn btn-saffron" href="/"><Icon name="home" /> मुख्य पृष्ठ</a>
+        <a class="btn btn-outline" href="/en/">English home</a>
+        <a class="btn btn-outline" href="/ramcharitmanas/">श्रीरामचरितमानस</a>
+        <a class="btn btn-outline" href="/blog/">कथा सागर</a>
+        <a class="btn btn-outline" href="/search/">खोजें / Search</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

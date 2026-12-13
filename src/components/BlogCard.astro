@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '@/data/blog-categories';
+import { formatDate, lp, type Lang } from '@/i18n';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lang: Lang;
+}
+const { post, lang } = Astro.props;
+const cat = CATEGORIES[post.data.category];
+const href = lp(lang, `/blog/${post.data.slug}/`);
+---
+<a class="card hoverable" href={href}>
+  <div class="cover">
+    <img src={`/images/art/${cat.art}-sm.webp`} alt="" width="800" height="450" loading="lazy" decoding="async" />
+    <span class="cover-word">{cat.word}</span>
+  </div>
+  <div class="card-body">
+    <div class="card-meta"><span class="badge">{cat.label[lang]}</span> · {formatDate(lang, post.data.date)}</div>
+    <h3>{post.data.title}</h3>
+    <p>{post.data.description}</p>
+    <span class="card-link">{lang === 'hi' ? 'आगे पढ़ें' : 'Read more'} →</span>
+  </div>
+</a>

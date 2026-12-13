@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ScriptureNote from '@/components/ScriptureNote.astro';
+import { valmikiIndex, VALMIKI_ORDER, type ValmikiIndexKand } from '@/lib/scripture';
+import { hiNum } from '@/i18n';
+import { abs, graph } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return VALMIKI_ORDER.map((slug, i) => ({ params: { kand: slug }, props: { k: valmikiIndex().find((x) => x.slug === slug)!, i } }));
+}
+const { k, i } = Astro.props as { k: ValmikiIndexKand; i: number };
+const total = k.sargas.reduce((m, s) => m + s.count, 0);
+const title = `वाल्मीकि रामायण ${k.hi} — सभी ${k.sargas.length} सर्ग अर्थ सहित | Valmiki Ramayana ${k.en}`;
+const description = `श्रीमद् वाल्मीकि रामायण का ${k.hi} (${k.en}) — ${k.sargas.length} सर्ग, ${total} श्लोक, संस्कृत मूल, IAST और अंग्रेज़ी अनुवाद सहित। ${k.summary.slice(0, 120)}…`;
+const ld = graph({
+  '@type': 'Chapter',
+  name: `${k.hi} (${k.en})`,
+  position: i + 1,
+  isPartOf: { '@type': 'Book', '@id': abs(Astro.site, '/valmiki-ramayan/') + '#book', name: 'श्रीमद् वाल्मीकि रामायण' },
+  url: abs(Astro.site, `/valmiki-ramayan/${k.slug}/`),
+  description: k.summary,
+});
+const prev = i > 0 ? valmikiIndex().find((x) => x.slug === VALMIKI_ORDER[i - 1]) : undefined;
+const next = i < VALMIKI_ORDER.length - 1 ? valmikiIndex().find((x) => x.slug === VALMIKI_ORDER[i + 1]) : undefined;
+---
+<BaseLayout lang="hi" dual={false} fullTitle={title} title={k.hi} description={description} image="/images/og/valmiki-hi.jpg" type="book" jsonLd={ld}>
+  <PageHero lang="hi" title={k.hi} eyebrow={`वाल्मीकि रामायण · ${k.en}`} bgWord="रामायण" crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: k.hi }]}>
+    <a class="btn btn-saffron" href={`/valmiki-ramayan/${k.slug}/sarga-1/`}>सर्ग १ से पढ़ें · Start with Sarga 1</a>
+  </PageHero>
+  <section class="section">
+    <div class="container" style="max-width:1000px">
+      <p lang="en" class="lead" style="font-size:1.05rem">{k.summary}</p>
+      <p class="small muted">{hiNum(k.sargas.length)} सर्ग · {total.toLocaleString('en-IN')} श्लोक</p>
+      <ol class="sarga-list">
+        {
+          k.sargas.map((s) => (
+            <li>
+              <a href={`/valmiki-ramayan/${k.slug}/sarga-${s.n}/`}>
+                <span class="sl-n">सर्ग {hiNum(s.n)}</span>
+                <span class="sl-t" lang="en">{s.title}</span>
+                <span class="sl-c">{s.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <nav class="reader-nav" aria-label="काण्ड">
+        {prev && <a href={`/valmiki-ramayan/${prev.slug}/`}><span class="lbl">← पिछला काण्ड</span>{prev.hi}</a>}
+        {next && <a class="next" href={`/valmiki-ramayan/${next.slug}/`}><span class="lbl">अगला काण्ड →</span>{next.hi}</a>}
+      </nav>
+      <ScriptureNote kind="valmiki" />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .sarga-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0.45rem;
+  }
+  .sarga-list a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--c-line);
+    border-radius: 8px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--c-text);
+  }
+  .sarga-list a:hover {
+    border-color: var(--c-accent);
+    background: var(--c-accent-soft);
+  }
+  .sl-n {
+    flex: none;
+    font-weight: 700;
+    color: var(--c-accent-strong);
+    font-size: 0.9rem;
+    min-width: 4.6em;
+  }
+  .sl-t {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+  .sl-c {
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--c-muted);
+  }
+</style>

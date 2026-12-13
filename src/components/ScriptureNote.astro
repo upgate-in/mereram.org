@@ -1,0 +1,22 @@
+---
+interface Props {
+  kind: 'manas' | 'valmiki';
+}
+const { kind } = Astro.props;
+---
+<aside class="notice small" style="margin-top:2rem" data-pagefind-ignore>
+  {
+    kind === 'manas' ? (
+      <p style="margin:0">
+        <strong>स्रोत / Sources:</strong> मूल पाठ — गीता प्रेस संस्करण, IIT कानपुर रामचरितमानस परियोजना के लिप्यंतरण से (<a href="https://github.com/bhavykhatri/DharmicData" rel="noopener">DharmicData</a>, ODbL)। English translation, word meanings, reflections and commentary notes — <a href="https://github.com/modhare88/ramcharitmanas" rel="noopener">modhare88/ramcharitmanas</a> (MIT).
+      </p>
+    ) : (
+      <p style="margin:0">
+        <strong>स्रोत / Sources:</strong> Sanskrit text, IAST, English translation, reflections and commentary notes — <a href="https://github.com/modhare88" rel="noopener">modhare88 Valmiki Ramayana study library</a> (MIT), following the critical text.
+      </p>
+    )
+  }
+  <p style="margin:.5rem 0 0">
+    <strong>टिप्पणी / Note:</strong> "टीका" खंड में दी गई टिप्पणियाँ संबंधित परंपराओं (जैसे {kind === 'manas' ? 'गीता प्रेस टीका, मानस पीयूष' : 'गोविन्दराज, कतक'}) की भावना में लिखे गए सार हैं, जो AI की सहायता से तैयार हुए हैं — ये उन ग्रंथों के शब्दशः उद्धरण नहीं हैं। The commentary notes are AI-assisted summaries written in the spirit of the named traditions, not quotations from those books. For study, please consult the original commentaries.
+  </p>
+</aside>

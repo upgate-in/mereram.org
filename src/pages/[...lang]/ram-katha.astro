@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { graph, organizationSchema } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? 'श्रीराम कथा क्या है? — नौ दिवसीय कथा का क्रम, महत्व और आयोजन' : 'What is a Shri Ram Katha? — the nine-day outline, meaning and how to host one';
+const description = hi
+  ? 'श्रीराम कथा का अर्थ, श्रीरामचरितमानस पर आधारित नौ दिवसीय कथा के प्रसंगों का सामान्य क्रम, कथा श्रवण का महत्व और कथा आयोजन की तैयारी — मेरे राम सेवा संस्थान।'
+  : 'The meaning of a Shri Ram Katha, the usual day-by-day outline of a nine-day katha on the Ramcharitmanas, why hearing katha matters and how to prepare for hosting one.';
+const days = hi
+  ? [
+      ['कलश यात्रा, मंगलाचरण, मानस महिमा', 'कथा स्थल तक भव्य कलश यात्रा, गुरु वंदना, नाम महिमा और "मानस" रूपी सरोवर का परिचय।'],
+      ['सती मोह, शिव–पार्वती विवाह', 'याज्ञवल्क्य–भरद्वाज संवाद, सती का संशय, पार्वती जी की तपस्या और शिव विवाह।'],
+      ['नारद मोह, मनु–शतरूपा, श्रीराम जन्म', 'अवतार के कारण, अयोध्या में प्रभु का प्राकट्य — "भए प्रगट कृपाला"।'],
+      ['बाल लीला, विश्वामित्र यज्ञ, अहिल्या उद्धार', 'चारों भाइयों का बचपन, गुरुकुल, ताड़का वध और जनकपुर आगमन।'],
+      ['पुष्पवाटिका, धनुष यज्ञ, सीता–राम विवाह', 'शिव धनुष भंग, परशुराम संवाद और जनकपुर का मंगल विवाह उत्सव।'],
+      ['राज्याभिषेक की तैयारी, वनवास, केवट प्रसंग', 'कैकेयी के वरदान, पिता के वचन की रक्षा, गंगा तट पर केवट का प्रेम।'],
+      ['चित्रकूट, भरत मिलाप, पंचवटी, शबरी', 'भरत जी का त्याग, पादुका पूजन, सीता हरण, जटायु और नवधा भक्ति।'],
+      ['हनुमान मिलन, सुन्दरकाण्ड, सेतु बंध', 'सुग्रीव मैत्री, लंका में हनुमान जी, विभीषण शरणागति और रामेश्वर स्थापना।'],
+      ['लंका विजय, राम राज्याभिषेक, पूर्णाहुति', 'रावण वध, अयोध्या आगमन, राम राज्य का वर्णन, हवन, आरती और भंडारा।'],
+    ]
+  : [
+      ['Kalash yatra, invocation, glory of the Manas', 'A procession of kalashes to the venue, guru vandana, the glory of the Name and the “lake” of the Manas.'],
+      ['Sati’s doubt, the Shiva–Parvati wedding', 'The Yajnavalkya–Bharadwaj dialogue, Sati’s doubt, Parvati’s penance and Shiva’s wedding.'],
+      ['Narada’s pride, Manu–Shatarupa, Ram’s birth', 'Why the Lord incarnates, and His appearance in Ayodhya — “bhae pragaṭa kṛpālā”.'],
+      ['Childhood, Vishwamitra’s yagya, Ahilya', 'The four brothers’ childhood and gurukul, Tataka, and the journey to Janakpur.'],
+      ['The flower garden, the bow, the wedding', 'Breaking Shiva’s bow, the dialogue with Parashuram and the joyous wedding at Janakpur.'],
+      ['Coronation plans, exile, the boatman', 'Kaikeyi’s boons, keeping a father’s word, and the boatman’s love on the Ganga.'],
+      ['Chitrakoot, Bharat, Panchavati, Shabari', 'Bharat’s renunciation and the padukas, Sita’s abduction, Jatayu and the ninefold devotion.'],
+      ['Hanuman, the Sundar Kand, the bridge', 'Friendship with Sugriva, Hanuman in Lanka, Vibhishan’s surrender and Rameshwaram.'],
+      ['Victory, coronation, completion', 'Ravan’s end, the return to Ayodhya, Ram Rajya, the final havan, aarti and bhandara.'],
+    ];
+---
+<BaseLayout lang={lang} dual title={title} description={description} image={`/images/og/blog-ram-katha-${lang}.jpg`} type="article" jsonLd={graph(organizationSchema(lang, Astro.site), { '@type': 'Article', headline: title, description, inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN', author: { '@type': 'Organization', name: SITE.org[lang] } })}>
+  <PageHero lang={lang} title={t(lang, 'aboutRamKatha')} lead={hi ? 'प्रभु श्रीराम के चरित्र का श्रवण — मन, परिवार और समाज को जोड़ने वाली साधना।' : 'Listening to the life of Shri Ram — a practice that joins mind, family and society.'} bgWord="राम" crumbs={[{ name: t(lang, 'ramKatha') }]} />
+  <section class="section">
+    <div class="container container-narrow prose">
+      {
+        hi ? (
+          <>
+            <p class="lead">"हरि अनंत हरि कथा अनंता" — भगवान अनंत हैं और उनकी कथा भी अनंत है। श्रीराम कथा वह परंपरा है जिसमें कथावाचक व्यासपीठ से श्रीरामचरितमानस या रामायण के प्रसंगों का गायन और व्याख्या करते हैं, और श्रोता परिवार सहित कथा श्रवण करते हैं।</p>
+            <h2>कथा क्यों सुनें?</h2>
+            <p>मानस कहता है — <em>"बिनु सतसंग बिबेक न होई।"</em> कथा सत्संग का सबसे सुलभ रूप है। नौ या सात दिनों तक एक स्थान पर बैठकर प्रभु के चरित्र सुनने से मन शांत होता है, परिवार साथ बैठता है और गाँव-नगर में आपसी प्रेम बढ़ता है। केवट, शबरी, भरत, हनुमान — हर प्रसंग जीवन की किसी न किसी उलझन का उत्तर देता है।</p>
+            <h2>नौ दिवसीय श्रीराम कथा का सामान्य क्रम</h2>
+            <p class="small muted">यह सामान्य रूपरेखा है; दिनों और प्रसंगों का क्रम आयोजन के अनुसार बदल सकता है।</p>
+          </>
+        ) : (
+          <>
+            <p class="lead">“Hari ananta hari kathā anantā” — the Lord is infinite and so is His story. A Shri Ram Katha is the tradition in which a narrator sings and explains episodes of the Ramcharitmanas or the Ramayan from the vyas-peeth, while families sit together and listen.</p>
+            <h2>Why listen to katha?</h2>
+            <p>The Manas says: <em>“binu satasaṃga bibeka na hoī”</em> — without holy company, discernment does not arise. Katha is the most accessible form of satsang. Sitting in one place for seven or nine days and hearing the Lord’s life calms the mind, brings families together and builds goodwill in the village or town. The boatman, Shabari, Bharat, Hanuman — every episode answers some knot in our own lives.</p>
+            <h2>The usual outline of a nine-day Ram Katha</h2>
+            <p class="small muted">This is a general outline; the order of days and episodes can vary from katha to katha.</p>
+          </>
+        )
+      }
+    </div>
+    <div class="container container-narrow">
+      <ol class="grid" style="gap:.8rem;list-style:none;padding:0">
+        {days.map(([h, p], i) => (
+          <li class="event-item">
+            <div class="event-date"><span class="m">{hi ? 'दिन' : 'Day'}</span><span class="d">{i + 1}</span></div>
+            <div><h3>{h}</h3><p>{p}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="container container-narrow prose" style="margin-top:2rem">
+      {
+        hi ? (
+          <>
+            <h2>कथा आयोजन की तैयारी</h2>
+            <ul>
+              <li><strong>स्थान:</strong> खुला मैदान, धर्मशाला, विद्यालय परिसर या मंदिर प्रांगण — जहाँ श्रोता आराम से बैठ सकें।</li>
+              <li><strong>व्यासपीठ व मंच:</strong> सुसज्जित व्यासपीठ, प्रभु का चित्र/झाँकी और संगीत मंडली के लिए स्थान।</li>
+              <li><strong>ध्वनि और प्रकाश:</strong> अच्छी साउंड व्यवस्था — कथा का आनंद स्पष्ट सुनाई देने पर ही है।</li>
+              <li><strong>कलश यात्रा:</strong> पहले दिन मातृशक्ति द्वारा कलश यात्रा से कथा का शुभारंभ।</li>
+              <li><strong>आरती-प्रसाद और पूर्णाहुति:</strong> प्रतिदिन आरती, अंतिम दिन हवन और भंडारा।</li>
+            </ul>
+            <p>कथा के साथ सेवा का कोई संकल्प — जैसे रक्तदान शिविर, निःशुल्क स्वास्थ्य परामर्श या बच्चों के लिए पुस्तकें — जोड़ने से कथा का फल समाज तक पहुँचता है।</p>
+          </>
+        ) : (
+          <>
+            <h2>Preparing to host a katha</h2>
+            <ul>
+              <li><strong>Venue:</strong> an open ground, dharamshala, school campus or temple courtyard where listeners can sit comfortably.</li>
+              <li><strong>Vyas-peeth and stage:</strong> a decorated seat for the narrator, an image of the Lord and space for musicians.</li>
+              <li><strong>Sound and light:</strong> a good sound system — katha is enjoyed only when it is clearly heard.</li>
+              <li><strong>Kalash yatra:</strong> the katha traditionally begins with a kalash procession led by women of the community.</li>
+              <li><strong>Aarti, prasad and completion:</strong> daily aarti; on the last day a havan and a community meal (bhandara).</li>
+            </ul>
+            <p>Adding a seva resolve to the katha — a blood donation camp, free health advice or books for children — carries its fruit to the whole community.</p>
+          </>
+        )
+      }
+      <div class="btn-row" style="margin-top:1.2rem">
+        <a class="btn btn-saffron" href={lp(lang, '/book-katha/')}><Icon name="calendar" /> {t(lang, 'bookKatha')}</a>
+        <a class="btn btn-outline" href="/ramcharitmanas/">{t(lang, 'manas')}</a>
+        <a class="btn btn-outline" href={lp(lang, '/glossary/')}>{t(lang, 'glossary')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  lead?: string;
+  /** large faint handwritten word behind the title (like the reference slider) */
+  bgWord?: string;
+  crumbs?: { name: string; href?: string }[];
+  eyebrow?: string;
+}
+const { lang, title, lead, bgWord = 'राम', crumbs, eyebrow } = Astro.props;
+---
+<section class="page-hero">
+  <span class="bg-word" aria-hidden="true">{bgWord}</span>
+  <div class="container">
+    {crumbs && <Breadcrumbs lang={lang} items={crumbs} />}
+    {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

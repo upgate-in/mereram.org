@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { CHALISA, CHALISA_FAQ } from '@/data/hanuman-chalisa';
+import { langPaths, lp, t, hiNum, type Lang } from '@/i18n';
+import { abs, faqSchema, graph } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? 'श्री हनुमान चालीसा — अर्थ सहित (हिंदी व अंग्रेज़ी)' : 'Shri Hanuman Chalisa — lyrics with meaning in Hindi and English';
+const description = hi
+  ? 'गोस्वामी तुलसीदास रचित सम्पूर्ण श्री हनुमान चालीसा — 40 चौपाइयाँ और 3 दोहे, सरल हिंदी अर्थ, अंग्रेज़ी अनुवाद और रोमन लिपि में।'
+  : 'The complete Shri Hanuman Chalisa by Goswami Tulsidas — all 40 chaupais and 3 dohas in Devanagari and roman script, with simple Hindi and English meanings.';
+const url = abs(Astro.site, lp(lang, '/hanuman-chalisa/'));
+const ld = graph(
+  {
+    '@type': 'CreativeWork',
+    '@id': url + '#work',
+    name: hi ? 'श्री हनुमान चालीसा' : 'Shri Hanuman Chalisa',
+    alternateName: ['Hanuman Chalisa', 'हनुमान चालीसा'],
+    author: { '@type': 'Person', name: hi ? 'गोस्वामी तुलसीदास' : 'Goswami Tulsidas' },
+    inLanguage: 'awa',
+    genre: 'Devotional hymn',
+    url,
+  },
+  faqSchema(CHALISA_FAQ.map((f) => ({ q: f.q[lang], a: f.a[lang] }))),
+);
+---
+<BaseLayout lang={lang} dual title={title} description={description} image={`/images/og/hanuman-${lang}.jpg`} jsonLd={ld}>
+  <PageHero lang={lang} title={t(lang, 'hanumanChalisa')} lead={hi ? 'जय हनुमान ज्ञान गुन सागर — सम्पूर्ण पाठ, अर्थ सहित।' : 'Jai Hanuman gyan gun sagar — the full text with meaning.'} bgWord="हनुमान" crumbs={[{ name: t(lang, 'granth'), href: '/ramcharitmanas/' }, { name: t(lang, 'hanumanChalisa') }]} />
+  <section class="section">
+    <div class="container reader" id="reader">
+      <div class="reader-toolbar" data-pagefind-ignore>
+        <span class="muted small">{hi ? '40 चौपाइयाँ · 3 दोहे · रचयिता: गोस्वामी तुलसीदास' : '40 chaupais · 3 dohas · by Goswami Tulsidas'}</span>
+        <span style="display:flex;gap:1rem;flex-wrap:wrap">
+          <label><input type="checkbox" data-toggle="hide-iast" checked /> {hi ? 'रोमन' : 'Roman'}</label>
+          <label><input type="checkbox" data-toggle="hide-en" checked /> {hi ? 'अर्थ' : 'Meaning'}</label>
+        </span>
+      </div>
+      {
+        CHALISA.map((v, i) => (
+          <div class={`verse ${v.type}`} id={v.n ? `chaupai-${v.n}` : `doha-${i < 2 ? i + 1 : 3}`}>
+            <span class={`verse-type ${v.type === 'doha' ? 'doha' : ''}`}>{v.type === 'doha' ? (hi ? 'दोहा' : 'Doha') : `${hi ? 'चौपाई' : 'Chaupai'} ${hi ? hiNum(v.n!) : v.n}`}</span>
+            <p class="verse-text" lang="hi">{v.text}</p>
+            <p class="verse-iast" lang="hi-Latn">{v.roman}</p>
+            <div class="verse-en">
+              <span class="lbl">{hi ? 'भावार्थ' : 'Meaning'}</span>
+              <p lang={lang}>{v[lang]}</p>
+            </div>
+          </div>
+        ))
+      }
+      <div class="notice" style="margin-top:1.4rem">
+        <strong>{hi ? '॥ सियावर रामचंद्र की जय ॥ पवनसुत हनुमान की जय ॥' : '॥ Siyavar Ramchandra ki jai ॥ Pavansut Hanuman ki jai ॥'}</strong>
+      </div>
+    </div>
+  </section>
+  <section class="section section-sand">
+    <div class="container" style="max-width:860px">
+      <div class="section-head">
+        <h2>{hi ? 'प्रश्नोत्तर' : 'Questions & answers'}</h2>
+        <div class="ornament"></div>
+      </div>
+      <div class="faq">
+        {CHALISA_FAQ.map((f) => (
+          <details>
+            <summary>{f.q[lang]}</summary>
+            <div>{f.a[lang]}</div>
+          </details>
+        ))}
+      </div>
+      <div class="btn-row center" style="margin-top:1.6rem">
+        <a class="btn btn-saffron" href="/ramcharitmanas/sundar-kand/"><Icon name="book" /> {hi ? 'सुन्दरकाण्ड पढ़ें' : 'Read the Sundar Kand'}</a>
+        <a class="btn btn-outline" href={lp(lang, '/upcoming-kathas/')}><Icon name="calendar" /> {hi ? 'मंगलवार सुन्दरकाण्ड पाठ' : 'Tuesday Sundar Kand path'}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const r = document.getElementById('reader');
+  document.querySelectorAll<HTMLInputElement>('[data-toggle]').forEach((cb) => {
+    const cls = cb.dataset.toggle!;
+    const key = 'mr-' + cls;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = false;
+      r?.classList.add(cls);
+    }
+    cb.addEventListener('change', () => {
+      r?.classList.toggle(cls, !cb.checked);
+      localStorage.setItem(key, cb.checked ? '0' : '1');
+    });
+  });
+</script>

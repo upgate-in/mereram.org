@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogList from '@/components/BlogList.astro';
+import { CATEGORIES, type CategoryId } from '@/data/blog-categories';
+import type { Lang } from '@/i18n';
+import { postsFor } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ['hi', 'en'] as Lang[]) {
+    const all = await postsFor(lang);
+    for (const c of Object.keys(CATEGORIES) as CategoryId[]) {
+      if (all.some((p) => p.data.category === c)) out.push({ params: { lang: lang === 'en' ? 'en' : undefined, cat: c }, props: { lang, c } });
+    }
+  }
+  return out;
+}
+const { lang, c } = Astro.props as { lang: Lang; c: CategoryId };
+const hi = lang === 'hi';
+const all = await postsFor(lang);
+const counts = all.reduce<Record<string, number>>((a, p) => ((a[p.data.category] = (a[p.data.category] ?? 0) + 1), a), {});
+const cat = CATEGORIES[c];
+const posts = all.filter((p) => p.data.category === c);
+const title = hi ? `${cat.label.hi} — लेख व कथाएँ | कथा सागर` : `${cat.label.en} — articles and stories | Katha Sagar`;
+---
+<BaseLayout lang={lang} dual fullTitle={title} title={cat.label[lang]} description={`${cat.intro[lang]} ${hi ? `${posts.length} लेख।` : `${posts.length} articles.`}`} image={`/images/og/blog-${c}-${lang}.jpg`}>
+  <BlogList lang={lang} posts={posts} page={1} pages={1} base={`/blog/category/${c}/`} category={c} counts={counts} total={all.length} />
+</BaseLayout>

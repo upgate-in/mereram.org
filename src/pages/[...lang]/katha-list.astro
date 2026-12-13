@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import EventList from '@/components/EventList.astro';
+import Icon from '@/components/Icon.astro';
+import { OTHER_PROGRAMMES, PAST_KATHAS, kathaPlaces } from '@/data/kathas';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const places = kathaPlaces();
+const title = hi ? "सम्पन्न कथाएँ — रवि जी 'समदर्शी' ने कहाँ-कहाँ श्रीराम कथा की" : "Katha list — places where Ravi Ji 'Samdarshi' has held Shri Ram Kathas";
+const description = hi
+  ? "रवि जी 'समदर्शी' द्वारा उझानी, रिसौली, नेकपुर सहित बदायूँ ज़िले के विभिन्न स्थानों पर सम्पन्न श्रीराम कथाओं की सूची — तिथि, स्थान, आयोजक और कथा प्रसंग।"
+  : "List of Shri Ram Kathas held by Ravi Ji 'Samdarshi' in Ujhani, Risauli, Nekpur and other places in Budaun district — dates, venues, organisers and episodes.";
+---
+<BaseLayout lang={lang} dual title={title} description={description}>
+  <PageHero lang={lang} title={t(lang, 'kathaList')} lead={hi ? 'जहाँ-जहाँ प्रभु की कथा हुई — स्थान, आयोजक और प्रसंग।' : 'Where the Lord’s story has been told — places, organisers and episodes.'} bgWord="कथा" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'kathaList') }]} />
+  <section class="section">
+    <div class="container">
+      <div class="stat-row">
+        <div><span class="n">{PAST_KATHAS.length}+</span>{hi ? 'प्रकाशित कथाएँ' : 'Kathas reported'}</div>
+        <div><span class="n">{places.length}</span>{hi ? 'स्थान' : 'Places'}</div>
+        <div><span class="n">{hi ? 'बदायूँ' : 'Budaun'}</span>{hi ? 'ज़िला, उत्तर प्रदेश' : 'District, Uttar Pradesh'}</div>
+      </div>
+      <div class="notice" style="margin:1.4rem 0">
+        <Icon name="info" /> {hi ? 'यह सूची स्थानीय समाचार-पत्रों में प्रकाशित कथाओं पर आधारित है; कुछ तिथियाँ समाचार की तिथि से अनुमानित (लगभग) हैं। संस्थान से पूरी सूची मिलने पर इसे अद्यतन किया जाएगा।' : 'This list is based on kathas reported in local newspapers; some dates are estimated from the report date (approx.). It will be updated when the Sansthan shares its full record.'}
+      </div>
+      <h2>{hi ? 'श्रीराम कथाएँ' : 'Shri Ram Kathas'}</h2>
+      <EventList lang={lang} items={PAST_KATHAS} showSources />
+      <h2 style="margin-top:2.4rem">{hi ? 'अन्य कार्यक्रम' : 'Other programmes'}</h2>
+      <EventList lang={lang} items={OTHER_PROGRAMMES} showSources />
+      <h2 style="margin-top:2.4rem">{hi ? 'कथा स्थल' : 'Katha places'}</h2>
+      <div class="chips">
+        {places.map((p) => <span class="chip">{p.place[lang]} — {p.district[lang]} ({[...p.years].sort().join(', ')})</span>)}
+      </div>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn-dark" href={lp(lang, '/upcoming-kathas/')}><Icon name="calendar" /> {t(lang, 'upcoming')}</a>
+        <a class="btn btn-saffron" href={lp(lang, '/book-katha/')}>{t(lang, 'bookKatha')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

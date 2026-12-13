@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import EventList from '@/components/EventList.astro';
+import KathaCalendar from '@/components/KathaCalendar.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { UPCOMING_KATHAS } from '@/data/kathas';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { abs } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? 'आगामी श्रीराम कथाएँ व कथा कैलेंडर — सुन्दरकाण्ड, पूर्णिमा हवन' : 'Upcoming Ram Kathas & katha calendar — Sundar Kand, Purnima havan';
+const description = hi
+  ? "रवि जी 'समदर्शी' की आगामी श्रीराम कथाएँ, प्रत्येक मंगलवार सुन्दरकाण्ड पाठ और प्रत्येक पूर्णिमा देवी यज्ञ हवन का कैलेंडर — मेरे राम सेवा आश्रम, उझानी।"
+  : "Calendar of upcoming Shri Ram Kathas by Ravi Ji 'Samdarshi', the Sundar Kand path every Tuesday and the Devi Yagya Havan every Purnima at Mere Ram Seva Ashram, Ujhani.";
+const real = UPCOMING_KATHAS.filter((k) => !k.placeholder && k.start);
+const eventLd = real.map((k) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: k.title[lang],
+  startDate: k.start,
+  endDate: k.end ?? k.start,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: k.place[lang], address: { '@type': 'PostalAddress', addressLocality: k.place[lang], addressRegion: k.district[lang], addressCountry: 'IN' } },
+  performer: { '@type': 'Person', name: SITE.person[lang] },
+  organizer: { '@type': 'Organization', name: k.organiser?.[lang] ?? SITE.org[lang], url: abs(Astro.site, lp(lang, '/')) },
+  isAccessibleForFree: true,
+  description: `${k.title[lang]} — ${SITE.person[lang]}`,
+}));
+---
+<BaseLayout lang={lang} dual title={title} description={description} jsonLd={eventLd}>
+  <PageHero lang={lang} title={t(lang, 'upcoming')} lead={hi ? 'कहाँ, कब कथा है — एक नज़र में।' : 'Where and when the next kathas are — at a glance.'} bgWord="उत्सव" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'upcoming') }]} />
+  <section class="section">
+    <div class="container">
+      <KathaCalendar lang={lang} />
+      <p class="small muted" style="margin-top:.8rem"><Icon name="info" size={16} /> {hi ? 'पूर्णिमा की तिथियाँ खगोलीय गणना से हैं; व्रत-पंचांग के अनुसार एक दिन का अंतर संभव है। सुन्दरकाण्ड पाठ और हवन का समय जानने के लिए संपर्क करें।' : 'Purnima dates are astronomical; the panchang date for the vrat may differ by a day. Call us for the timing of the Sundar Kand and havan.'}</p>
+    </div>
+  </section>
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-head">
+        <h2>{hi ? 'आगामी कथाएँ' : 'Upcoming kathas'}</h2>
+        <div class="ornament"></div>
+      </div>
+      <EventList lang={lang} items={UPCOMING_KATHAS} />
+      <div class="btn-row center" style="margin-top:1.6rem">
+        <a class="btn btn-saffron" href={lp(lang, '/book-katha/')}><Icon name="calendar" /> {hi ? 'अपने यहाँ कथा कराएँ' : 'Host a katha'}</a>
+        <a class="btn btn-outline" href={lp(lang, '/katha-list/')}>{t(lang, 'kathaList')}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

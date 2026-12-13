@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+import { NAV, type NavItem } from '@/config/nav';
+import { SITE } from '@/config/site';
+import { lp, switchPath, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  dual?: boolean;
+  alternates?: Partial<Record<Lang, string>>;
+}
+const { lang, dual = true, alternates } = Astro.props;
+const path = Astro.url.pathname;
+const other: Lang = lang === 'hi' ? 'en' : 'hi';
+const switchHref = alternates?.[other] ?? (dual ? switchPath(path, other) : lp(other, '/'));
+const bare = path.replace(/^\/en(\/|$)/, '/');
+const href = (it: NavItem) => (it.neutral ? it.href! : lp(lang, it.href!));
+const isActive = (it: NavItem): boolean => {
+  const h = (it.href ?? '').split('#')[0];
+  if (h === '/') return bare === '/';
+  if (bare.startsWith(h)) return true;
+  return (it.children ?? []).some((c) => {
+    const ch = (c.href ?? '').split('#')[0];
+    return ch !== '/' && bare.startsWith(ch);
+  });
+};
+---
+<header class="site-header" data-header>
+  <div class="container header-top">
+    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-nav-open>
+      <Icon name="menu" size={28} />
+      <span class="visually-hidden">{t(lang, 'menu')}</span>
+    </button>
+    <div class="socials">
+      <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+      <a href={SITE.social.x} target="_blank" rel="noopener" aria-label="X (Twitter)"><Icon name="x" /></a>
+      <a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+      <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+    </div>
+    <a class="brand" href={lp(lang, '/')} aria-label={SITE.siteName[lang]}>
+      <span class="brand-mark">॥ मेरे राम ॥</span>
+      <span class="brand-sub">Ravi Ji Samdarshi</span>
+    </a>
+    <div class="header-tools">
+      <a class="lang-switch" href={switchHref} hreflang={other === 'hi' ? 'hi' : 'en'} lang={other} data-lang-switch>
+        <span class="flag" aria-hidden="true">{other === 'en' ? '🇬🇧' : '🇮🇳'}</span>
+        <span>{other === 'en' ? 'English' : 'हिन्दी'}</span>
+        <span class="lang-name-long visually-hidden">{other === 'en' ? 'Read this site in English' : 'यह वेबसाइट हिन्दी में पढ़ें'}</span>
+        <Icon name="chevron" size={16} />
+      </a>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav" aria-label={lang === 'hi' ? 'मुख्य मेनू' : 'Main menu'} data-nav>
+    <div class="nav-drawer-head">
+      <span class="brand-mark">॥ मेरे राम ॥</span>
+      <button class="nav-close" type="button" data-nav-close aria-label={t(lang, 'close')}>×</button>
+    </div>
+    <ul>
+      {
+        NAV.map((item) => (
+          <li class={item.children ? 'has-sub' : undefined}>
+            <a
+              class:list={['nav-link', { 'is-active': isActive(item) }]}
+              href={href(item)}
+              aria-current={item.href === '/' && bare === '/' ? 'page' : undefined}
+              data-sub-toggle={item.children ? '' : undefined}
+            >
+              <span>{item.label[lang]}</span>
+              {item.children && <Icon name="chevron" class="chev" size={14} />}
+            </a>
+            {item.children && (
+              <ul class="submenu">
+                {item.children.map((c) => (
+                  <li>
+                    <a href={href(c)}>{c.label[lang]}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+      <li>
+        <a class="nav-link search-link" href={lp(lang, '/search/')} aria-label={t(lang, 'search')}>
+          <Icon name="search" size={22} />
+          <span class="visually-hidden">{t(lang, 'search')}</span>
+        </a>
+      </li>
+    </ul>
+    <div class="nav-drawer-extra">
+      <div class="btn-row">
+        <button class="btn btn-saffron" type="button" data-open-booking>{t(lang, 'bookKatha')}</button>
+        <a class="btn btn-outline" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+      </div>
+      <div class="socials">
+        <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+        <a href={SITE.social.x} target="_blank" rel="noopener" aria-label="X"><Icon name="x" /></a>
+        <a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+        <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-backdrop" data-nav-close></div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-nav-open]');
+  const backdrop = document.querySelector<HTMLElement>('.nav-backdrop');
+  const mq = window.matchMedia('(max-width: 1080px)');
+
+  function setOpen(open: boolean) {
+    nav?.classList.toggle('open', open);
+    backdrop?.classList.toggle('show', open);
+    openBtn?.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  openBtn?.addEventListener('click', () => setOpen(true));
+  document.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-sub-toggle]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!mq.matches) return;
+      e.preventDefault();
+      a.parentElement?.classList.toggle('open');
+    });
+  });
+  nav?.querySelectorAll('[data-open-booking]').forEach((b) => b.addEventListener('click', () => setOpen(false)));
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        header?.classList.toggle('is-scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+</script>

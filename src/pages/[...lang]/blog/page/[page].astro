@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogList from '@/components/BlogList.astro';
+import type { Lang } from '@/i18n';
+import { postsFor, PAGE_SIZE } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ['hi', 'en'] as Lang[]) {
+    const all = await postsFor(lang);
+    const pages = Math.ceil(all.length / PAGE_SIZE);
+    for (let n = 2; n <= pages; n++) out.push({ params: { lang: lang === 'en' ? 'en' : undefined, page: String(n) }, props: { lang, n, pages } });
+  }
+  return out;
+}
+const { lang, n, pages } = Astro.props as { lang: Lang; n: number; pages: number };
+const hi = lang === 'hi';
+const all = await postsFor(lang);
+const counts = all.reduce<Record<string, number>>((a, p) => ((a[p.data.category] = (a[p.data.category] ?? 0) + 1), a), {});
+const title = hi ? `कथा सागर — पृष्ठ ${n}` : `Katha Sagar — page ${n}`;
+---
+<BaseLayout lang={lang} dual title={title} description={hi ? `राम कथा ब्लॉग के लेख — पृष्ठ ${n}` : `Ram Katha blog articles — page ${n}`} image={`/images/og/blog-ram-katha-${lang}.jpg`}>
+  <BlogList lang={lang} posts={all.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE)} page={n} pages={pages} base="/blog/" counts={counts} total={all.length} />
+</BaseLayout>

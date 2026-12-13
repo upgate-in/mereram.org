@@ -1,0 +1,68 @@
+---
+import type { Katha } from '@/data/kathas';
+import { monthName, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  items: Katha[];
+  showSources?: boolean;
+}
+const { lang, items, showSources = false } = Astro.props;
+const hi = lang === 'hi';
+function dm(iso?: string) {
+  if (!iso) return { d: '—', m: '' };
+  const [y, m, d] = iso.split('-').map(Number);
+  return { d: String(d), m: `${monthName(lang, m - 1).slice(0, hi ? 10 : 3)} ${y}` };
+}
+---
+<div class="grid" style="gap:1rem">
+  {
+    items.map((k) => {
+      const s = dm(k.start);
+      const showDay = k.start && !k.approx;
+      return (
+        <article class="event-item" id={k.id}>
+          <div class="event-date">
+            {showDay ? <span class="d">{s.d}</span> : <span class="d" style="font-size:1.1rem">{k.start ? (hi ? 'लगभग' : 'c.') : '—'}</span>}
+            <span class="m">{s.m}</span>
+          </div>
+          <div>
+            <h3>
+              {k.title[lang]} {k.placeholder && <span class="badge badge-gray">{hi ? 'नमूना प्रविष्टि' : 'Sample entry'}</span>}
+            </h3>
+            <p>
+              <strong>{k.place[lang]}</strong>, {k.district[lang]}
+              {k.end && k.start && !k.approx && (
+                <span>
+                  {' '}
+                  · {Number(k.start.slice(8))}–{Number(k.end.slice(8))} {monthName(lang, Number(k.end.slice(5, 7)) - 1)}
+                </span>
+              )}
+            </p>
+            {k.organiser && (
+              <p>
+                {hi ? 'आयोजक' : 'Organised by'}: {k.organiser[lang]}
+              </p>
+            )}
+            {k.prasang && <p>{k.prasang[lang]}</p>}
+            {k.quote && <p class="hand" style="color:var(--c-saffron-dark);font-size:1.1rem">“{k.quote[lang]}”</p>}
+            {showSources && k.sources && (
+              <p class="small">
+                {hi ? 'समाचार स्रोत' : 'News source'}:{' '}
+                {k.sources.map((s, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={s.url} target="_blank" rel="noopener nofollow">
+                      {s.name}
+                    </a>
+                  </>
+                ))}
+              </p>
+            )}
+            {k.placeholder && <p class="small muted">{hi ? 'यह उदाहरण के लिए है — वास्तविक तिथियाँ घोषित होने पर अद्यतन होगा।' : 'Shown as an example — will be updated when dates are confirmed.'}</p>}
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

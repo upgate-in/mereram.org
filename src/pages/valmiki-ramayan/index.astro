@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import ScriptureNote from '@/components/ScriptureNote.astro';
+import { valmikiIndex, VALMIKI_ORDER } from '@/lib/scripture';
+import { hiNum } from '@/i18n';
+import { abs, graph } from '@/lib/schema';
+
+const kands = VALMIKI_ORDER.map((s) => valmikiIndex().find((k) => k.slug === s)!);
+const HI: Record<string, string> = {
+  'bala-kanda': 'नारद जी द्वारा संक्षिप्त रामायण, क्रौंच वध और श्लोक का जन्म, पुत्रेष्टि यज्ञ, श्रीराम जन्म, विश्वामित्र यज्ञ-रक्षा, ताटका वध, गंगा अवतरण और सीता स्वयंवर।',
+  'ayodhya-kanda': 'युवराज पद की तैयारी, मन्थरा और कैकेयी, वनवास, गुह मिलन, चित्रकूट, दशरथ जी का स्वर्गवास और भरत जी की पादुका-सेवा।',
+  'aranya-kanda': 'दण्डकारण्य के ऋषि, शूर्पणखा, खर-दूषण, स्वर्ण मृग, सीता हरण, जटायु और कबन्ध-शबरी प्रसंग।',
+  'kishkindha-kanda': 'हनुमान-सुग्रीव मिलन, बालि वध, सुग्रीव का राज्याभिषेक और चारों दिशाओं में सीता जी की खोज।',
+  'sundara-kanda': 'हनुमान जी का समुद्र-लंघन, लंका में खोज, अशोक वाटिका, अंगूठी, लंका दहन और चूड़ामणि लेकर लौटना।',
+  'yuddha-kanda': 'सेतु निर्माण, विभीषण शरणागति, युद्ध, कुम्भकर्ण-इन्द्रजित-रावण वध, अग्नि परीक्षा और अयोध्या में राज्याभिषेक।',
+  'uttara-kanda': 'रावण की पूर्व कथा, हनुमान जी का चरित्र, रामराज्य, लव-कुश और श्रीराम का परमधाम गमन।',
+};
+const verses = kands.reduce((n, k) => n + k.sargas.reduce((m, s) => m + s.count, 0), 0);
+const title = 'वाल्मीकि रामायण — सम्पूर्ण संस्कृत श्लोक अर्थ सहित | Valmiki Ramayana with English translation';
+const description = `आदिकवि महर्षि वाल्मीकि कृत श्रीमद् वाल्मीकि रामायण — सातों काण्ड, ${verses.toLocaleString('en-IN')} श्लोक, सर्ग-दर-सर्ग संस्कृत मूल, IAST, अंग्रेज़ी अनुवाद और टीका-संकेत सहित।`;
+const ld = graph({
+  '@type': 'Book',
+  '@id': abs(Astro.site, '/valmiki-ramayan/') + '#book',
+  name: 'श्रीमद् वाल्मीकि रामायण',
+  alternateName: ['Valmiki Ramayana', 'Valmiki Ramayan', 'वाल्मीकि रामायण'],
+  author: { '@type': 'Person', name: 'महर्षि वाल्मीकि', alternateName: 'Maharshi Valmiki' },
+  inLanguage: ['sa', 'en'],
+  url: abs(Astro.site, '/valmiki-ramayan/'),
+  hasPart: kands.map((k, i) => ({ '@type': 'Chapter', position: i + 1, name: `${k.hi} (${k.en})`, url: abs(Astro.site, `/valmiki-ramayan/${k.slug}/`) })),
+});
+---
+<BaseLayout lang="hi" dual={false} fullTitle={title} title="वाल्मीकि रामायण" description={description} image="/images/og/valmiki-hi.jpg" type="book" jsonLd={ld}>
+  <PageHero lang="hi" title="श्रीमद् वाल्मीकि रामायण" lead="आदिकाव्य — सर्ग-दर-सर्ग संस्कृत श्लोक, अंग्रेज़ी अनुवाद और टीका-संकेत। The first poem, sarga by sarga, with English translation." bgWord="रामायण" crumbs={[{ name: 'ग्रंथ' }, { name: 'वाल्मीकि रामायण' }]} />
+  <section class="section">
+    <div class="container" style="max-width:1080px">
+      <div class="prose" style="max-width:860px">
+        <p>महर्षि वाल्मीकि की रामायण संस्कृत का आदिकाव्य है — लगभग चौबीस हज़ार श्लोकों में श्रीराम का जीवन। यहाँ प्रत्येक सर्ग के सभी श्लोक देवनागरी में, रोमन लिप्यंतरण, अंग्रेज़ी अनुवाद, भावार्थ और प्राचीन टीकाकारों (गोविन्दराज, कतक, महेश्वर तीर्थ आदि) की भावना में लिखे टीका-संकेतों के साथ पढ़ें।</p>
+        <p lang="en">Maharshi Valmiki’s Ramayana is the adi-kavya, the first poem of Sanskrit. Read every sarga verse by verse — Devanagari, IAST, English translation, a reflection and notes in the spirit of the classical commentators.</p>
+      </div>
+      <div class="grid grid-2" style="gap:1.2rem;margin-top:1.6rem">
+        {
+          kands.map((k, i) => (
+            <a class="card kand-card" href={`/valmiki-ramayan/${k.slug}/`}>
+              <div class="card-body">
+                <div class="eyebrow">काण्ड {hiNum(i + 1)} · Book {i + 1}</div>
+                <h2 style="margin:.2rem 0 .4rem">{k.hi} <span class="muted" style="font-size:.7em">{k.en}</span></h2>
+                <p style="margin:0 0 .5rem">{HI[k.slug]}</p>
+                <p class="small muted" style="margin:0">{hiNum(k.sargas.length)} सर्ग · {k.sargas.reduce((m, s) => m + s.count, 0).toLocaleString('en-IN')} श्लोक <Icon name="arrow-right" size={16} /></p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <ScriptureNote kind="valmiki" />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .kand-card {
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .kand-card:hover {
+    border-color: var(--c-accent);
+    transform: translateY(-2px);
+  }
+</style>

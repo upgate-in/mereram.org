@@ -1,0 +1,67 @@
+---
+import PageHero from './PageHero.astro';
+import BlogCard from './BlogCard.astro';
+import { CATEGORIES, type CategoryId } from '@/data/blog-categories';
+import { lp, t, type Lang } from '@/i18n';
+import type { Post } from '@/lib/blog';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  page: number;
+  pages: number;
+  /** base path without language prefix, e.g. /blog/ or /blog/category/hanuman/ */
+  base: string;
+  category?: CategoryId;
+  counts: Record<string, number>;
+  total: number;
+}
+const { lang, posts, page, pages, base, category, counts, total } = Astro.props;
+const hi = lang === 'hi';
+const cat = category ? CATEGORIES[category] : undefined;
+const pageHref = (n: number) => lp(lang, n === 1 ? base : `${base}page/${n}/`);
+const crumbs = cat ? [{ name: t(lang, 'blog'), href: lp(lang, '/blog/') }, { name: cat.label[lang] }] : [{ name: t(lang, 'blog') }];
+---
+<PageHero
+  lang={lang}
+  title={cat ? cat.label[lang] : t(lang, 'blog')}
+  lead={cat ? cat.intro[lang] : hi ? 'श्रीराम की कथाएँ, मानस के पात्र, पर्व, तीर्थ और जीवन-संदेश — सरल भाषा में।' : 'Stories of Shri Ram, characters of the Manas, festivals, holy places and lessons for life — in simple words.'}
+  bgWord={cat ? cat.word : 'कथा'}
+  crumbs={crumbs}
+/>
+<section class="section">
+  <div class="container">
+    <nav class="chips" aria-label={hi ? 'श्रेणियाँ' : 'Categories'} style="justify-content:center;margin-bottom:1.8rem">
+      <a class="chip" href={lp(lang, '/blog/')} aria-current={!cat ? 'page' : undefined}>{hi ? 'सभी' : 'All'} ({total})</a>
+      {
+        (Object.keys(CATEGORIES) as CategoryId[])
+          .filter((c) => counts[c])
+          .map((c) => (
+            <a class="chip" href={lp(lang, `/blog/category/${c}/`)} aria-current={c === category ? 'page' : undefined}>
+              {CATEGORIES[c].label[lang]} ({counts[c]})
+            </a>
+          ))
+      }
+    </nav>
+    {
+      posts.length ? (
+        <div class="grid grid-3">
+          {posts.map((p) => (
+            <BlogCard post={p} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <p style="text-align:center">{hi ? 'जल्द ही नए लेख आएँगे।' : 'New articles are on their way.'}</p>
+      )
+    }
+    {
+      pages > 1 && (
+        <nav class="pagination" aria-label={hi ? 'पृष्ठ' : 'Pages'}>
+          {page > 1 && <a href={pageHref(page - 1)} rel="prev">‹ {t(lang, 'previous')}</a>}
+          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (n === page ? <span aria-current="page">{n}</span> : <a href={pageHref(n)}>{n}</a>))}
+          {page < pages && <a href={pageHref(page + 1)} rel="next">{t(lang, 'next')} ›</a>}
+        </nav>
+      )
+    }
+  </div>
+</section>

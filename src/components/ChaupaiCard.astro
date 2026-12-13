@@ -1,0 +1,155 @@
+---
+import Icon from './Icon.astro';
+import { chaupaiForDay, groupLabel, readerHref, type Chaupai } from '@/lib/chaupai';
+import { SITE } from '@/config/site';
+import { formatDate, lp, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  /** show this item instead of "today" (archive pages) */
+  item?: Chaupai;
+  heading?: string;
+  compact?: boolean;
+}
+const { lang, item, compact = false } = Astro.props;
+const c = item ?? chaupaiForDay();
+const hi = lang === 'hi';
+const heading = Astro.props.heading ?? (hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥");
+const src = `${hi ? 'श्रीरामचरितमानस' : 'Shri Ramcharitmanas'} — ${hi ? c.kh : c.ke}, ${groupLabel(c.g, lang)}`;
+const strings = {
+  heading: hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥",
+  person: hi ? "रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi'",
+  org: SITE.org[lang],
+  phone: SITE.phoneDisplay,
+  manas: hi ? 'श्रीरामचरितमानस' : 'Shri Ramcharitmanas',
+  doha: hi ? 'दोहा' : 'Doha',
+  mangal: hi ? 'मंगलाचरण' : 'Mangalacharan',
+  copied: hi ? 'कॉपी हो गया' : 'Copied',
+  shareText: item ? (hi ? 'श्रीरामचरितमानस की चौपाई' : 'A chaupai from the Ramcharitmanas') : hi ? 'आज की चौपाई' : "Today's Chaupai",
+  imgHeading: item ? (hi ? '॥ मानस चौपाई ॥' : '॥ Manas Chaupai ॥') : hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥",
+  url: item ? lp(lang, `/katha-chaupai/#c-${c.n}`) : lp(lang, '/daily-chaupai/'),
+};
+---
+<article class="chaupai-card" id={item ? `c-${c.n}` : undefined} data-chaupai-card data-daily={item ? undefined : ''} data-lang={lang} data-strings={JSON.stringify(strings)} data-n={c.n}>
+  <div class="label">{heading}</div>
+  {!item && <div class="small muted" data-date>{formatDate(lang, new Date())}</div>}
+  <p class="chaupai-text deva" lang="hi" data-lines>{c.l.join('\n')}</p>
+  <p class="chaupai-meaning" lang="hi" data-hi>{c.hi}</p>
+  {!compact && <p class="chaupai-meaning en" lang="en" data-en>{c.en}</p>}
+  <p class="chaupai-src">
+    <a href={readerHref(c)} data-src>{src}</a>
+  </p>
+  <div class="chaupai-actions">
+    <button class="btn btn-saffron btn-sm" type="button" data-share-image><Icon name="image" /> {hi ? 'चित्र के रूप में साझा करें' : 'Share as image'}</button>
+    <button class="btn btn-outline btn-sm" type="button" data-download><Icon name="download" /> {hi ? 'डाउनलोड' : 'Download'}</button>
+    <a class="btn btn-wa btn-sm" href="#" target="_blank" rel="noopener" data-wa><Icon name="whatsapp" /> WhatsApp</a>
+    <button class="btn btn-outline btn-sm" type="button" data-copy><Icon name="copy" /> {hi ? 'कॉपी' : 'Copy'}</button>
+    {compact && <a class="btn btn-light btn-sm" href={lp(lang, '/daily-chaupai/')}>{hi ? 'और चौपाइयाँ' : 'More chaupais'} <Icon name="arrow-right" size={16} /></a>}
+  </div>
+</article>
+
+<script>
+  import { drawCard, canvasToFile } from '@/scripts/share-card';
+  import { istDayNumber } from '@/lib/panchang';
+
+  type C = { n: number; k: string; kh: string; ke: string; g: string; l: string[]; hi: string; en: string };
+  let all: Promise<C[]> | null = null;
+  function loadAll() {
+    if (!all) all = fetch('/data/chaupais.json').then((r) => r.json());
+    return all;
+  }
+  const grp = (g: string, hi: boolean) =>
+    g === 'mangalacharan' ? (hi ? 'मंगलाचरण' : 'Mangalacharan') : g === 'samapan' ? (hi ? 'समापन' : 'Conclusion') : `${hi ? 'दोहा' : 'Doha'} ${g}`;
+  const slug = (g: string) => (g === 'mangalacharan' || g === 'samapan' ? g : `doha-${g}`);
+
+  document.querySelectorAll<HTMLElement>('[data-chaupai-card]').forEach(async (card) => {
+    const lang = card.dataset.lang as 'hi' | 'en';
+    const hi = lang === 'hi';
+    const S = JSON.parse(card.dataset.strings || '{}');
+    let cur: C | null = null;
+
+    const srcLabel = (c: C) => `${S.manas} — ${hi ? c.kh : c.ke}, ${grp(c.g, hi)}`;
+    const text = (c: C) => `${S.shareText}\n\n${c.l.join('\n')}\n\n${hi ? c.hi : c.en}\n— ${srcLabel(c)}\n\n${location.origin}${S.url}`;
+    function setWa(c: C) {
+      const a = card.querySelector<HTMLAnchorElement>('[data-wa]');
+      if (a) a.href = `https://wa.me/?text=${encodeURIComponent(text(c))}`;
+    }
+
+    if (card.dataset.daily !== undefined) {
+      try {
+        const list = await loadAll();
+        const c = list[istDayNumber() % list.length];
+        cur = c;
+        if (String(c.n) !== card.dataset.n) {
+          card.querySelector('[data-lines]')!.textContent = c.l.join('\n');
+          card.querySelector('[data-hi]')!.textContent = c.hi;
+          const en = card.querySelector('[data-en]');
+          if (en) en.textContent = c.en;
+          const s = card.querySelector<HTMLAnchorElement>('[data-src]')!;
+          s.textContent = srcLabel(c);
+          s.href = `/ramcharitmanas/${c.k}/${slug(c.g)}/`;
+          card.dataset.n = String(c.n);
+        }
+        const d = card.querySelector('[data-date]');
+        if (d) d.textContent = new Intl.DateTimeFormat(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
+      } catch {}
+    }
+    if (!cur) {
+      const list = await loadAll().catch(() => null);
+      cur = list?.find((x) => String(x.n) === card.dataset.n) ?? null;
+    }
+    if (!cur) return;
+    setWa(cur);
+
+    async function makeFile() {
+      const c = cur!;
+      const cv = await drawCard({
+        lines: c.l,
+        meaning: hi ? c.hi : c.en,
+        meaningEn: hi ? undefined : undefined,
+        source: srcLabel(c),
+        dateLabel: new Intl.DateTimeFormat(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date()),
+        heading: S.imgHeading,
+        person: S.person,
+        org: S.org,
+        phone: S.phone,
+        site: location.host,
+      });
+      return canvasToFile(cv, `chaupai-${c.n}.png`);
+    }
+    card.querySelector('[data-share-image]')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.disabled = true;
+      try {
+        const file = await makeFile();
+        const data = { files: [file], text: text(cur!), title: S.shareText };
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share(data).catch(() => {});
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(file);
+          a.download = file.name;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    card.querySelector('[data-download]')?.addEventListener('click', async () => {
+      const file = await makeFile();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+    card.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      await navigator.clipboard?.writeText(text(cur!)).catch(() => {});
+      const old = btn.innerHTML;
+      btn.textContent = S.copied + ' ✓';
+      setTimeout(() => (btn.innerHTML = old), 1600);
+    });
+  });
+</script>

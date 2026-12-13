@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { VIDEOS } from '@/data/videos';
+import { formatDate, langPaths, lp, t, type Lang } from '@/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? "वीडियो — श्रीराम कथा, सुन्दरकाण्ड और प्रवचन | रवि जी 'समदर्शी'" : "Videos — Shri Ram Katha, Sundar Kand and pravachan | Ravi Ji 'Samdarshi'";
+const description = hi
+  ? "रवि जी 'समदर्शी' की श्रीराम कथा, सुन्दरकाण्ड पाठ, भजन और प्रवचन के वीडियो — यूट्यूब चैनल \"मेरे राम समदर्शी\" से।"
+  : "Videos of Ravi Ji 'Samdarshi''s Shri Ram Katha, Sundar Kand path, bhajans and pravachan — from the YouTube channel “Mere Ram Samdarshi”.";
+const ld = VIDEOS.filter((v) => v.date).map((v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.title[lang],
+  description: `${v.title[lang]} — ${SITE.person[lang]}`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+  uploadDate: v.date,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+}));
+---
+<BaseLayout lang={lang} dual title={title} fullTitle={title} description={description} jsonLd={ld}>
+  <PageHero lang={lang} title={t(lang, 'videos')} lead={hi ? 'कथा का आनंद — कहीं भी, कभी भी।' : 'The joy of katha — anywhere, any time.'} bgWord="श्रवण" crumbs={[{ name: t(lang, 'gallery'), href: lp(lang, '/gallery/') }, { name: t(lang, 'videos') }]} />
+  <section class="section">
+    <div class="container">
+      {
+        VIDEOS.length ? (
+          <div class="grid grid-3 video-grid">
+            {VIDEOS.map((v) => (
+              <article class="card">
+                <button class="yt" type="button" data-yt={v.id} aria-label={`${hi ? 'चलाएँ' : 'Play'}: ${v.title[lang]}`}>
+                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+                  <span class="yt-play" aria-hidden="true">▶</span>
+                </button>
+                <div class="card-body">
+                  <h3 style="font-size:1.05rem;margin:0">{v.title[lang]}</h3>
+                  {v.date && <p class="small muted" style="margin:.3rem 0 0">{formatDate(lang, v.date)}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="empty card">
+            <div class="card-body" style="text-align:center;padding:2.4rem 1.4rem">
+              <div style="font-size:3rem;line-height:1" aria-hidden="true">🎬</div>
+              <h2 style="margin:.6rem 0 .4rem">{hi ? 'वीडियो शीघ्र ही यहाँ' : 'Videos coming here soon'}</h2>
+              <p style="max-width:620px;margin:0 auto 1.2rem">
+                {hi
+                  ? `कथा, सुन्दरकाण्ड और प्रवचन के वीडियो यूट्यूब पर "${SITE.social.youtubeName}" नाम से और फ़ेसबुक पेज पर उपलब्ध हैं। चुने हुए वीडियो जल्द ही इस पेज पर जोड़े जाएँगे।`
+                  : `Katha, Sundar Kand and pravachan videos are on YouTube under the name “${SITE.social.youtubeName}” and on the Facebook page. Selected videos will be added to this page soon.`}
+              </p>
+              <div class="btn-row center">
+                <a class="btn btn-saffron" href={SITE.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" /> YouTube</a>
+                <a class="btn btn-outline" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
+              </div>
+            </div>
+          </div>
+        )
+      }
+      <div class="grid grid-2" style="margin-top:2rem;gap:1.2rem">
+        <a class="card card-link" href="/ramcharitmanas/sundar-kand/">
+          <div class="card-body">
+            <h3 style="margin-top:0">{hi ? 'सुन्दरकाण्ड पढ़ें' : 'Read the Sundar Kand'}</h3>
+            <p class="muted" style="margin:0">{hi ? 'हर मंगलवार के पाठ के लिए पूरा सुन्दरकाण्ड, अर्थ सहित।' : 'The complete Sundar Kand with meaning, for your Tuesday path.'}</p>
+          </div>
+        </a>
+        <a class="card card-link" href={lp(lang, '/book-katha/')}>
+          <div class="card-body">
+            <h3 style="margin-top:0">{t(lang, 'bookKatha')}</h3>
+            <p class="muted" style="margin:0">{hi ? 'अपने गाँव, नगर या संस्था में श्रीराम कथा का आयोजन करें।' : 'Host a Shri Ram Katha in your village, town or institution.'}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .yt {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+    padding: 0;
+    background: #000;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .yt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+  }
+  .yt-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    border-radius: 12px;
+    background: #c4302b;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+  }
+  .yt iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = b.getAttribute('aria-label') || 'YouTube';
+      b.replaceChildren(f);
+    }, { once: true }),
+  );
+</script>

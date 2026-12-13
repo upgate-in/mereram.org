@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ReaderToolbar from '@/components/ReaderToolbar.astro';
+import ScriptureNote from '@/components/ScriptureNote.astro';
+import Icon from '@/components/Icon.astro';
+import { valmikiKand, VALMIKI_ORDER, plain, iastFmt, type ValmikiSarga } from '@/lib/scripture';
+import { hiNum } from '@/i18n';
+import { abs, graph } from '@/lib/schema';
+
+type Ref = { kand: string; kandHi: string; n: number; title: string } | null;
+export function getStaticPaths() {
+  const all: { kand: string; kandHi: string; kandEn: string; s: ValmikiSarga; total: number }[] = [];
+  VALMIKI_ORDER.forEach((slug) => {
+    const k = valmikiKand(slug);
+    k.sargas.forEach((s) => all.push({ kand: slug, kandHi: k.hi, kandEn: k.en, s, total: k.sargas.length }));
+  });
+  return all.map((x, i) => {
+    const ref = (y?: typeof x): Ref => (y ? { kand: y.kand, kandHi: y.kandHi, n: y.s.n, title: y.s.title } : null);
+    return { params: { kand: x.kand, sarga: `sarga-${x.s.n}` }, props: { ...x, prev: ref(all[i - 1]), next: ref(all[i + 1]) } };
+  });
+}
+const { kand, kandHi, kandEn, s, total, prev, next } = Astro.props as {
+  kand: string; kandHi: string; kandEn: string; s: ValmikiSarga; total: number; prev: Ref; next: Ref;
+};
+const fullTitle = `वाल्मीकि रामायण ${kandHi} सर्ग ${s.n} — ${plain(s.title)} | Valmiki Ramayana ${kandEn} Sarga ${s.n}`;
+const firstLine = s.verses[0]?.x.split('\n')[0] ?? '';
+const description = `${firstLine} — वाल्मीकि रामायण ${kandHi} सर्ग ${s.n}: ${s.verses.length} श्लोक संस्कृत, IAST व अंग्रेज़ी अर्थ सहित। ${plain(s.summary ?? s.title).slice(0, 140)}`;
+const url = abs(Astro.site, `/valmiki-ramayan/${kand}/sarga-${s.n}/`);
+const ld = graph({
+  '@type': 'CreativeWork',
+  name: `${kandEn} Sarga ${s.n}: ${s.title}`,
+  alternateName: `${kandHi} सर्ग ${s.n}`,
+  url,
+  inLanguage: ['sa', 'en'],
+  position: s.n,
+  isPartOf: { '@type': 'Book', '@id': abs(Astro.site, '/valmiki-ramayan/') + '#book', name: 'श्रीमद् वाल्मीकि रामायण', author: { '@type': 'Person', name: 'महर्षि वाल्मीकि' } },
+  abstract: s.summary,
+});
+---
+<BaseLayout lang="hi" dual={false} fullTitle={fullTitle} title={`${kandHi} सर्ग ${s.n}`} description={description} image="/images/og/valmiki-hi.jpg" type="article" jsonLd={ld}>
+  <PageHero lang="hi" title={`${kandHi} — सर्ग ${hiNum(s.n)}`} eyebrow={`वाल्मीकि रामायण · ${kandEn} · Sarga ${s.n} of ${total}`} bgWord="रामायण" crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: kandHi, href: `/valmiki-ramayan/${kand}/` }, { name: `सर्ग ${s.n}` }]}>
+    <p class="lead" lang="en" style="margin-top:.2rem">{s.title}</p>
+  </PageHero>
+  <section class="section" style="padding-top:1.6rem">
+    <div class="container reader">
+      {s.summary && <div class="notice" lang="en" style="margin-bottom:1rem">{s.summary}</div>}
+      <ReaderToolbar info={`${s.verses.length} श्लोक · verses`} />
+      {
+        s.verses.map((v) => (
+          <div class="verse shlok" id={`s${v.n}`}>
+            <span class="verse-type">श्लोक {s.n}.{v.n}</span>
+            <p class="verse-text" lang="sa">{v.x}</p>
+            {v.iast && <p class="verse-iast" lang="sa-Latn">{iastFmt(v.iast)}</p>}
+            {v.en && (
+              <div class="verse-en" lang="en">
+                <span class="lbl">Translation</span>
+                <p>{v.en}</p>
+              </div>
+            )}
+            {(v.sp || v.cm?.length) && (
+              <details>
+                <summary>भाव और टीका · Reflection & commentary</summary>
+                <div lang="en">
+                  {v.sp && (
+                    <p class="cm">
+                      <span class="src">Reflection — </span>
+                      {v.sp.replace(/\*/g, '')}
+                    </p>
+                  )}
+                  {v.cm?.map(([src, text]) => (
+                    <p class="cm">
+                      <span class="src">{src} — </span>
+                      {text.replace(/\*/g, '')}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        ))
+      }
+      <nav class="reader-nav" aria-label="सर्ग क्रम" data-pagefind-ignore>
+        {prev && (
+          <a href={`/valmiki-ramayan/${prev.kand}/sarga-${prev.n}/`} rel="prev">
+            <span class="lbl">← {prev.kand !== kand ? prev.kandHi + ' · ' : ''}सर्ग {prev.n}</span>
+            <span lang="en">{prev.title}</span>
+          </a>
+        )}
+        {next && (
+          <a class="next" href={`/valmiki-ramayan/${next.kand}/sarga-${next.n}/`} rel="next">
+            <span class="lbl">{next.kand !== kand ? next.kandHi + ' · ' : ''}सर्ग {next.n} →</span>
+            <span lang="en">{next.title}</span>
+          </a>
+        )}
+      </nav>
+      <div class="btn-row center" data-pagefind-ignore>
+        <a class="btn btn-outline btn-sm" href={`/valmiki-ramayan/${kand}/`}><Icon name="book" /> {kandHi} — सभी सर्ग</a>
+        <a class="btn btn-light btn-sm" href="/ramcharitmanas/">श्रीरामचरितमानस</a>
+        <a class="btn btn-saffron btn-sm" href="/book-katha/"><Icon name="calendar" /> कथा बुक करें</a>
+      </div>
+      <ScriptureNote kind="valmiki" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '@/config/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const waText = encodeURIComponent(
+  lang === 'hi' ? 'जय श्री राम 🙏 मैं श्रीराम कथा के आयोजन के बारे में जानकारी चाहता/चाहती हूँ।' : 'Jai Shri Ram 🙏 I would like to know about organising a Shri Ram Katha.',
+);
+---
+<div class="fab-stack">
+  <a class="fab fab-wa" href={`https://wa.me/${SITE.whatsapp}?text=${waText}`} target="_blank" rel="noopener" aria-label={t(lang, 'whatsapp')}><Icon name="whatsapp" /></a>
+  <a class="fab fab-call" href={`tel:${SITE.phone}`} aria-label={`${t(lang, 'callNow')} ${SITE.phoneDisplay}`}><Icon name="phone" /></a>
+  <button class="fab fab-book" type="button" data-open-booking><Icon name="calendar" /> <span>{t(lang, 'bookKatha')}</span></button>
+</div>
+<nav class="mobile-bar" aria-label={lang === 'hi' ? 'त्वरित संपर्क' : 'Quick contact'}>
+  <a href={`tel:${SITE.phone}`}><Icon name="phone" /> <span>{t(lang, 'callNow')}</span></a>
+  <a class="mb-wa" href={`https://wa.me/${SITE.whatsapp}?text=${waText}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> <span>{t(lang, 'whatsapp')}</span></a>
+  <button class="mb-book" type="button" data-open-booking><Icon name="calendar" /> <span>{t(lang, 'bookKatha')}</span></button>
+</nav>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import BookingForm from '@/components/BookingForm.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { BOOKING_FAQ } from '@/data/faq';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { faqSchema, graph, organizationSchema } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? "श्रीराम कथा बुकिंग — रवि जी 'समदर्शी' की कथा अपने नगर में कराएँ" : "Book a Shri Ram Katha — host Ravi Ji 'Samdarshi' in your town";
+const description = hi
+  ? "रवि जी 'समदर्शी' की नौ दिवसीय/सात दिवसीय श्रीराम कथा, संगीतमय सुन्दरकाण्ड या प्रवचन की बुकिंग — ऑनलाइन फ़ॉर्म भरें या +91 94110 48839 पर कॉल/व्हाट्सऐप करें।"
+  : "Book a nine-day or seven-day Shri Ram Katha, a musical Sundar Kand or a pravachan by Ravi Ji 'Samdarshi' — fill the online form or call/WhatsApp +91 94110 48839.";
+const steps = hi
+  ? [
+      ['फ़ॉर्म भरें या कॉल करें', 'आयोजन का प्रकार, संभावित तिथि और स्थान बताएँ।'],
+      ['संस्थान संपर्क करेगा', 'तिथि की उपलब्धता देखकर प्रतिनिधि आपसे फ़ोन पर बात करेंगे।'],
+      ['रूपरेखा तय होगी', 'कलश यात्रा, कथा का समय, दैनिक प्रसंग और व्यवस्थाएँ तय की जाएँगी।'],
+      ['कथा से सेवा', 'कथा के साथ सेवा का संकल्प — रक्तदान, शिक्षा या अन्य सेवा प्रकल्प भी जोड़े जा सकते हैं।'],
+    ]
+  : [
+      ['Fill the form or call', 'Tell us the kind of programme, preferred dates and place.'],
+      ['The Sansthan calls back', 'After checking availability, a representative will speak with you.'],
+      ['Plan the outline', 'The kalash yatra, timings, daily episodes and arrangements are agreed.'],
+      ['From katha to seva', 'A seva resolve can be added to the katha — blood donation, education and more.'],
+    ];
+---
+<BaseLayout
+  lang={lang}
+  dual
+  title={title}
+  description={description}
+  image={`/images/og/booking-${lang}.jpg`}
+  jsonLd={graph(organizationSchema(lang, Astro.site), faqSchema(BOOKING_FAQ.map((f) => ({ q: f.q[lang], a: f.a[lang] }))))}
+>
+  <PageHero lang={lang} title={t(lang, 'bookKatha')} lead={hi ? 'अपने गाँव, नगर या संस्था में श्रीराम कथा, सुन्दरकाण्ड पाठ या प्रवचन का आयोजन करें।' : 'Host a Shri Ram Katha, Sundar Kand path or pravachan in your village, town or institution.'} bgWord="कथा" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'bookKatha') }]} />
+
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2rem" data-book-grid>
+      <div class="card"><div class="card-body" style="padding:clamp(1.2rem,3vw,2rem)">
+        <h2 style="margin-top:0">{hi ? 'कथा बुकिंग फ़ॉर्म' : 'Katha booking form'}</h2>
+        <p class="muted">{hi ? '* वाले खाने आवश्यक हैं। फ़ॉर्म भेजते ही विवरण संस्थान तक पहुँच जाता है।' : 'Fields marked * are required. Your details reach the Sansthan as soon as you submit.'}</p>
+        <BookingForm lang={lang} idp="bp" />
+      </div></div>
+      <aside class="grid" style="gap:1rem;align-content:start">
+        <div class="card"><div class="card-body">
+          <h3>{hi ? 'सीधे बात करें' : 'Talk to us directly'}</h3>
+          <p><a class="btn btn-dark" style="width:100%" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a></p>
+          <p><a class="btn btn-wa" style="width:100%" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(hi ? 'जय श्री राम 🙏 मैं श्रीराम कथा का आयोजन करना चाहता/चाहती हूँ।' : 'Jai Shri Ram 🙏 I would like to organise a Shri Ram Katha.')}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a></p>
+          <p class="small muted"><Icon name="pin" size={16} /> {SITE.address[lang]}</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>{hi ? 'आगे क्या होगा?' : 'What happens next?'}</h3>
+          <ol>
+            {steps.map(([a, b]) => <li><strong>{a}</strong> — {b}</li>)}
+          </ol>
+        </div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-warm">
+    <div class="container container-narrow">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>{hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}</h2>
+        <div class="ornament"></div>
+      </div>
+      <div class="faq">
+        {BOOKING_FAQ.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q[lang]}</summary>
+            <div>{f.a[lang]}</div>
+          </details>
+        ))}
+      </div>
+      <p class="center" style="margin-top:1.4rem"><a href={lp(lang, '/ram-katha/')}>{hi ? 'श्रीराम कथा के नौ दिनों का सामान्य क्रम देखें →' : 'See the usual nine-day outline of a Ram Katha →'}</a></p>
+    </div>
+  </section>
+  <style>
+    @media (max-width: 900px) {
+      [data-book-grid] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</BaseLayout>

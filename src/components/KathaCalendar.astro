@@ -1,0 +1,119 @@
+---
+import { PAST_KATHAS, UPCOMING_KATHAS } from '@/data/kathas';
+import { SITE } from '@/config/site';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const events = [...UPCOMING_KATHAS, ...PAST_KATHAS]
+  .filter((k) => k.start && !k.approx)
+  .map((k) => ({ id: k.id, t: k.title[lang], p: `${k.place[lang]}, ${k.district[lang]}`, s: k.start, e: k.end ?? k.start, ph: !!k.placeholder }));
+const S = {
+  months: hi
+    ? ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
+    : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  dows: hi ? ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  sk: hi ? 'सुन्दरकाण्ड पाठ' : 'Sundar Kand path',
+  pu: hi ? 'पूर्णिमा — देवी यज्ञ हवन (लगभग)' : 'Purnima — Devi Yagya Havan (approx.)',
+  puShort: hi ? 'पूर्णिमा हवन' : 'Purnima havan',
+  ashram: `${SITE.ashram[lang]}, ${hi ? 'उझानी' : 'Ujhani'}`,
+  sample: hi ? 'नमूना' : 'sample',
+  none: hi ? 'इस माह कोई कथा घोषित नहीं — साप्ताहिक सुन्दरकाण्ड और पूर्णिमा हवन जारी।' : 'No katha announced this month — the weekly Sundar Kand and Purnima havan continue.',
+  today: hi ? 'आज' : 'Today',
+};
+---
+<div class="cal" data-cal data-events={JSON.stringify(events)} data-s={JSON.stringify(S)} data-lang={lang}>
+  <div class="cal-head">
+    <h2 data-cal-title aria-live="polite">&nbsp;</h2>
+    <div class="cal-nav">
+      <button type="button" data-cal-prev aria-label={hi ? 'पिछला माह' : 'Previous month'}>‹</button>
+      <button type="button" data-cal-today>{S.today}</button>
+      <button type="button" data-cal-next aria-label={hi ? 'अगला माह' : 'Next month'}>›</button>
+    </div>
+  </div>
+  <div class="cal-grid" data-cal-grid role="grid"></div>
+  <div class="cal-legend">
+    <span style="--sw:#fbe1cf">{hi ? 'श्रीराम कथा' : 'Ram Katha'}</span>
+    <span style="--sw:#fde8c8">{S.sk} ({hi ? 'प्रत्येक मंगलवार' : 'every Tuesday'})</span>
+    <span style="--sw:#ece6f7">{S.puShort}</span>
+    <span style="--sw:#fff;outline:1px dashed #d1a27b">{hi ? 'नमूना प्रविष्टि' : 'Sample entry'}</span>
+  </div>
+</div>
+<div class="card" style="margin-top:1.2rem"><div class="card-body">
+  <h3 data-cal-list-title style="margin-top:0"></h3>
+  <ul data-cal-list style="margin:0;padding-left:1.1rem"></ul>
+</div></div>
+
+<script>
+  import { purnimas, tuesdays, istISO } from '@/lib/panchang';
+
+  type Ev = { id: string; t: string; p: string; s: string; e: string; ph: boolean };
+  document.querySelectorAll<HTMLElement>('[data-cal]').forEach((cal) => {
+    const events: Ev[] = JSON.parse(cal.dataset.events || '[]');
+    const S = JSON.parse(cal.dataset.s || '{}');
+    const grid = cal.querySelector<HTMLElement>('[data-cal-grid]')!;
+    const title = cal.querySelector<HTMLElement>('[data-cal-title]')!;
+    const list = cal.parentElement!.querySelector<HTMLElement>('[data-cal-list]')!;
+    const listTitle = cal.parentElement!.querySelector<HTMLElement>('[data-cal-list-title]')!;
+    const todayISO = istISO(new Date());
+    let y = +todayISO.slice(0, 4);
+    let m = +todayISO.slice(5, 7) - 1;
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    function render() {
+      title.textContent = `${S.months[m]} ${y}`;
+      listTitle.textContent = `${S.months[m]} ${y}`;
+      const first = new Date(Date.UTC(y, m, 1));
+      const start = new Date(first);
+      start.setUTCDate(1 - first.getUTCDay());
+      const end = new Date(start);
+      end.setUTCDate(start.getUTCDate() + 41);
+      const pu = new Set(purnimas(new Date(start.getTime() - 86400000), new Date(end.getTime() + 86400000)));
+      const tu = new Set(tuesdays(start, end));
+      let html = S.dows.map((d: string) => `<div class="cal-dow" role="columnheader">${d}</div>`).join('');
+      const items: string[] = [];
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(start);
+        d.setUTCDate(start.getUTCDate() + i);
+        const iso = d.toISOString().slice(0, 10);
+        const other = d.getUTCMonth() !== m;
+        const evs: string[] = [];
+        for (const e of events) {
+          if (iso >= e.s && iso <= e.e) {
+            evs.push(`<span class="cal-ev katha${e.ph ? ' placeholder' : ''}" title="${e.t} — ${e.p}">${e.t}${e.ph ? ' (' + S.sample + ')' : ''}</span>`);
+            if (!other && iso === e.s) items.push(`<li><strong>${+iso.slice(8)} ${S.months[m]}${e.e !== e.s ? '–' + +e.e.slice(8) + ' ' + S.months[+e.e.slice(5, 7) - 1] : ''}</strong>: ${e.t} — ${e.p}${e.ph ? ' <em>(' + S.sample + ')</em>' : ''}</li>`);
+          }
+        }
+        if (tu.has(iso)) evs.push(`<span class="cal-ev sundarkand" title="${S.sk} — ${S.ashram}">${S.sk}</span>`);
+        if (pu.has(iso)) {
+          evs.push(`<span class="cal-ev purnima" title="${S.pu} — ${S.ashram}">${S.puShort}</span>`);
+          if (!other) items.push(`<li><strong>${+iso.slice(8)} ${S.months[m]}</strong>: ${S.pu} — ${S.ashram}</li>`);
+        }
+        html += `<div class="cal-day${other ? ' other' : ''}${iso === todayISO ? ' today' : ''}" role="gridcell"><span class="num">${d.getUTCDate()}</span>${evs.join('')}</div>`;
+      }
+      grid.innerHTML = html;
+      const tues = [...tu].filter((t) => +t.slice(5, 7) - 1 === m).map((t) => +t.slice(8));
+      items.push(`<li><strong>${tues.join(', ')} ${S.months[m]}</strong>: ${S.sk} — ${S.ashram}</li>`);
+      list.innerHTML = items.join('') || `<li>${S.none}</li>`;
+    }
+    cal.querySelector('[data-cal-prev]')!.addEventListener('click', () => {
+      m--;
+      if (m < 0) (m = 11), y--;
+      render();
+    });
+    cal.querySelector('[data-cal-next]')!.addEventListener('click', () => {
+      m++;
+      if (m > 11) (m = 0), y++;
+      render();
+    });
+    cal.querySelector('[data-cal-today]')!.addEventListener('click', () => {
+      y = +todayISO.slice(0, 4);
+      m = +todayISO.slice(5, 7) - 1;
+      render();
+    });
+    render();
+  });
+</script>

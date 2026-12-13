@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import SevaGrid from '@/components/SevaGrid.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { graph, organizationSchema } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? 'मेरे राम सेवा संस्थान, उझानी (बदायूँ) — सेवा प्रकल्प' : 'Mere Ram Seva Sansthan, Ujhani (Budaun) — Seva Projects';
+const description = hi
+  ? 'मेरे राम सेवा संस्थान (उत्तर प्रदेश) — सेवा और संस्कार को समर्पित। देवी यज्ञ हवन, सुन्दरकाण्ड, कथा प्रवचन, निशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, होम्योपैथिक चिकित्सालय और पुस्तकालय।'
+  : 'Mere Ram Seva Sansthan (Uttar Pradesh) — dedicated to service and sanskar: Devi Yagya Havan, Sundar Kand, katha, a free education centre, blood donation, yoga, a homeopathic clinic and a library.';
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Budaun, Uttar Pradesh 243639')}&output=embed`;
+---
+<BaseLayout lang={lang} dual title={title} description={description} image="/images/banner-mere-ram-seva-sansthan.jpg" jsonLd={graph(organizationSchema(lang, Astro.site))}>
+  <PageHero lang={lang} title={SITE.org[lang]} lead={`${SITE.motto[lang]} — ${SITE.tagline[lang]}`} bgWord="सेवा" crumbs={[{ name: t(lang, 'about') }, { name: SITE.org[lang] }]} />
+
+  <section class="section">
+    <div class="container split" style="align-items:center">
+      <div class="prose">
+        {
+          hi ? (
+            <>
+              <p class="lead">मेरे राम सेवा संस्थान की स्थापना श्रीराम कथा वाचक रवि जी 'समदर्शी' ने की। संस्थान का केंद्र उझानी (बदायूँ) में बदायूँ रोड बाईपास पर स्थित मेरे राम सेवा आश्रम है।</p>
+              <p>संस्थान का विश्वास है कि राम कथा का फल सेवा है। जैसे गंगा जहाँ से बहती है वहाँ जीवन देती है, वैसे ही कथा से जागी श्रद्धा समाज में सेवा बनकर बहे — इसी भाव से संस्थान "कथा से सेवा की गंगा" का संकल्प लेकर कार्य करता है।</p>
+              <p>मानस कहता है — <em>"पर हित सरिस धर्म नहिं भाई।"</em> दूसरों की भलाई के समान कोई धर्म नहीं। संस्थान के आठ सेवा प्रकल्प इसी धर्म का व्यावहारिक रूप हैं।</p>
+            </>
+          ) : (
+            <>
+              <p class="lead">Mere Ram Seva Sansthan was founded by Shri Ram Katha vachak Ravi Ji 'Samdarshi'. Its centre is Mere Ram Seva Ashram on the Budaun Road bypass in Ujhani (Budaun).</p>
+              <p>The Sansthan believes that the fruit of Ram Katha is seva. As the Ganga gives life wherever it flows, the devotion awakened by katha should flow into society as service — this is the resolve behind its motto, “from katha flows the Ganga of seva”.</p>
+              <p>The Manas says: <em>“para hita sarisa dharma nahiṃ bhāī”</em> — there is no dharma equal to doing good to others. The Sansthan’s eight seva projects are that dharma put into practice.</p>
+            </>
+          )
+        }
+      </div>
+      <figure class="card" style="margin:0">
+        <img src="/images/banner-mere-ram-seva-sansthan.webp" width="1458" height="778" alt={hi ? 'मेरे राम सेवा संस्थान का बैनर' : 'Banner of Mere Ram Seva Sansthan'} loading="lazy" />
+        <figcaption class="card-body small muted">{hi ? 'संस्थान का परिचय बैनर' : 'The Sansthan’s introduction banner'}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="seva">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">{SITE.orgState[lang]}</div>
+        <h2>{hi ? 'आठ सेवा प्रकल्प' : 'Eight seva projects'}</h2>
+        <div class="ornament"></div>
+      </div>
+      <SevaGrid lang={lang} detailed />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>{hi ? 'सेवा में जुड़ें' : 'Join the seva'}</h2>
+        <p>{hi ? 'रक्तदाता के रूप में पंजीकरण, बच्चों को पढ़ाने में समय देना, पुस्तकालय के लिए पुस्तकें, हवन या सुन्दरकाण्ड में सहभागिता — किसी भी रूप में आप संस्थान से जुड़ सकते हैं।' : 'Register as a blood donor, give time to teach children, donate books to the library, or take part in the havan and Sundar Kand — you can join the Sansthan in many ways.'}</p>
+        <ul class="footer-contact" style="color:inherit">
+          <li><a href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a></li>
+          <li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a></li>
+          <li><a href={SITE.mapsUrl} target="_blank" rel="noopener"><Icon name="pin" /> {SITE.address[lang]}</a></li>
+        </ul>
+        <div class="btn-row" style="margin-top:1rem">
+          <a class="btn btn-dark" href={lp(lang, '/contact/')}>{t(lang, 'contactUs')}</a>
+          <a class="btn btn-outline" href={lp(lang, '/upcoming-kathas/')}>{t(lang, 'calendar')}</a>
+        </div>
+      </div>
+      <div class="card" style="min-height:320px">
+        <iframe title={hi ? 'उझानी, बदायूँ का नक्शा' : 'Map of Ujhani, Budaun'} src={mapSrc} width="100%" height="360" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

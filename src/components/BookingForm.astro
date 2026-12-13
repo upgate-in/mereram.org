@@ -1,0 +1,212 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '@/config/site';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  /** id prefix, so two forms can live on one page */
+  idp?: string;
+  compact?: boolean;
+  /** 'contact' shows only name, phone, e-mail and message */
+  mode?: 'booking' | 'contact';
+}
+const { lang, idp = 'bk', compact = false, mode = 'booking' } = Astro.props;
+const booking = mode === 'booking';
+const hi = lang === 'hi';
+const L = (h: string, e: string) => (hi ? h : e);
+
+const types = [
+  ['ram-katha-9', L('श्रीराम कथा — 9 दिवसीय (नवाह्न)', 'Shri Ram Katha — 9 days (Navahn)')],
+  ['ram-katha-7', L('श्रीराम कथा — 7 दिवसीय', 'Shri Ram Katha — 7 days')],
+  ['ram-katha-short', L('श्रीराम कथा — 1 से 3 दिवसीय', 'Shri Ram Katha — 1 to 3 days')],
+  ['sundarkand', L('सुन्दरकाण्ड पाठ / संगीतमय सुन्दरकाण्ड', 'Sundar Kand path (musical)')],
+  ['pravachan', L('प्रवचन / सत्संग / विशेष व्याख्यान', 'Pravachan / Satsang / Talk')],
+  ['havan', L('यज्ञ–हवन अनुष्ठान', 'Yagya–Havan')],
+  ['other', L('अन्य (संदेश में लिखें)', 'Other (write in message)')],
+];
+const audience = [
+  ['', L('चुनें (वैकल्पिक)', 'Select (optional)')],
+  ['<500', L('500 से कम', 'Under 500')],
+  ['500-2000', '500 – 2,000'],
+  ['2000-5000', '2,000 – 5,000'],
+  ['5000+', L('5,000 से अधिक', 'Over 5,000')],
+];
+const msgs = {
+  sending: L('भेजा जा रहा है…', 'Sending…'),
+  ok: L(
+    'जय श्री राम! आपका संदेश हमें मिल गया है। संस्थान की ओर से शीघ्र ही आपसे संपर्क किया जाएगा।',
+    'Jai Shri Ram! Your message has reached us. The Sansthan will contact you shortly.',
+  ),
+  err: L(
+    'क्षमा करें, अभी अनुरोध ई-मेल से नहीं जा सका। कृपया नीचे दिए बटन से व्हाट्सऐप पर भेजें या सीधे कॉल करें।',
+    'Sorry, the request could not be e-mailed right now. Please send it on WhatsApp using the button below, or call us.',
+  ),
+  wa: L(
+    'आपका विवरण व्हाट्सऐप पर खुल गया है — कृपया वहाँ "Send" दबाएँ। व्हाट्सऐप न खुले तो सीधे कॉल करें।',
+    'Your details have opened in WhatsApp — please press "Send" there. If WhatsApp does not open, call us directly.',
+  ),
+  invalid: L('कृपया लाल चिह्नित आवश्यक जानकारी भरें।', 'Please fill in the required fields.'),
+  waBtn: L('व्हाट्सऐप पर भेजें', 'Send on WhatsApp'),
+  head: booking ? L('🙏 जय श्री राम — कथा बुकिंग अनुरोध', '🙏 Jai Shri Ram — Katha booking request') : L('🙏 जय श्री राम — वेबसाइट से संदेश', '🙏 Jai Shri Ram — message from the website'),
+  subject: booking ? L('नई कथा बुकिंग', 'New Katha booking') : L('वेबसाइट संदेश', 'Website message'),
+};
+const today = new Date().toISOString().slice(0, 10);
+---
+<form
+  class="booking-form"
+  data-booking-form
+  data-provider={SITE.booking.provider}
+  data-email={SITE.booking.email}
+  data-key={SITE.booking.web3formsKey}
+  data-wa={SITE.whatsapp}
+  data-msgs={JSON.stringify(msgs)}
+  data-mode={mode}
+  novalidate
+>
+  <div class="form-grid">
+    <div class="field">
+      <label for={`${idp}-name`}>{L('आपका नाम', 'Your name')} <span class="req">*</span></label>
+      <input id={`${idp}-name`} name="name" data-label={L('नाम', 'Name')} required autocomplete="name" maxlength="80" />
+    </div>
+    <div class="field">
+      <label for={`${idp}-phone`}>{L('मोबाइल / व्हाट्सऐप नंबर', 'Mobile / WhatsApp number')} <span class="req">*</span></label>
+      <input id={`${idp}-phone`} name="phone" data-label={L('मोबाइल', 'Mobile')} type="tel" inputmode="tel" required autocomplete="tel" pattern="[0-9+\-\s()]{10,16}" maxlength="16" />
+    </div>
+    {booking && <div class="field">
+      <label for={`${idp}-type`}>{L('आयोजन का प्रकार', 'Type of programme')} <span class="req">*</span></label>
+      <select id={`${idp}-type`} name="katha_type" data-label={L('आयोजन', 'Programme')} required>
+        {types.map(([v, l]) => <option value={l}>{l}</option>)}
+      </select>
+    </div>}
+    {booking && <div class="field">
+      <label for={`${idp}-date`}>{L('संभावित तिथि', 'Preferred start date')}</label>
+      <input id={`${idp}-date`} name="preferred_date" data-label={L('तिथि', 'Date')} type="date" min={today} />
+      <span class="hint">{L('तिथि तय न हो तो महीना संदेश में लिखें', 'Not fixed yet? Mention the month in the message')}</span>
+    </div>}
+    {booking && <div class="field">
+      <label for={`${idp}-place`}>{L('कथा स्थल — गाँव / नगर', 'Venue — village / town')} <span class="req">*</span></label>
+      <input id={`${idp}-place`} name="venue" data-label={L('स्थान', 'Venue')} required maxlength="120" autocomplete="address-level2" />
+    </div>}
+    {booking && <div class="field">
+      <label for={`${idp}-district`}>{L('ज़िला व राज्य', 'District & state')}</label>
+      <input id={`${idp}-district`} name="district" data-label={L('ज़िला/राज्य', 'District/State')} maxlength="80" placeholder={L('जैसे: बदायूँ, उत्तर प्रदेश', 'e.g. Budaun, Uttar Pradesh')} />
+    </div>}
+    <div class="field">
+      <label for={`${idp}-email`}>{L('ई-मेल (वैकल्पिक)', 'E-mail (optional)')}</label>
+      <input id={`${idp}-email`} name="email" data-label={L('ई-मेल', 'E-mail')} type="email" autocomplete="email" maxlength="100" />
+    </div>
+    {booking && <div class="field">
+      <label for={`${idp}-aud`}>{L('अनुमानित श्रोता', 'Expected audience')}</label>
+      <select id={`${idp}-aud`} name="audience" data-label={L('श्रोता', 'Audience')}>
+        {audience.map(([v, l]) => <option value={v}>{l}</option>)}
+      </select>
+    </div>}
+    <div class="field full">
+      <label for={`${idp}-msg`}>{booking ? L('संदेश / आयोजन समिति का विवरण', 'Message / organising committee details') : L('आपका संदेश', 'Your message')} {!booking && <span class="req">*</span>}</label>
+      <textarea id={`${idp}-msg`} name="message" data-label={L('संदेश', 'Message')} rows={compact ? 2 : 4} maxlength="1500" required={!booking}></textarea>
+    </div>
+    <div class="hp-field" aria-hidden="true">
+      <label>Leave empty <input name="_honey" tabindex="-1" autocomplete="off" /></label>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:1.1rem">
+    <button class="btn btn-saffron" type="submit"><Icon name={booking ? 'calendar' : 'mail'} /> {booking ? L('कथा बुकिंग अनुरोध भेजें', 'Send booking request') : L('संदेश भेजें', 'Send message')}</button>
+    <a class="btn btn-outline" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+  </div>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+  <p class="small muted" style="margin:.6rem 0 0">
+    {L(
+      'आपकी जानकारी केवल आपसे संपर्क करने के लिए उपयोग होगी।',
+      'Your details are used only to get back to you.',
+    )}
+  </p>
+</form>
+
+<script>
+  type Msgs = Record<string, string>;
+  function compose(form: HTMLFormElement, head: string) {
+    const lines = [head];
+    form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[data-label]').forEach((el) => {
+      const v = el.value.trim();
+      if (v) lines.push(`${el.dataset.label}: ${v}`);
+    });
+    lines.push(`— ${location.origin}${location.pathname}`);
+    return lines.join('\n');
+  }
+  function setStatus(el: HTMLElement, kind: 'ok' | 'err' | 'info', text: string, waHref?: string, waLabel?: string) {
+    el.hidden = false;
+    el.className = `form-status ${kind}`;
+    el.textContent = text;
+    if (waHref) {
+      const a = document.createElement('a');
+      a.href = waHref;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'btn btn-wa btn-sm';
+      a.style.marginTop = '.6rem';
+      a.textContent = waLabel ?? 'WhatsApp';
+      el.append(document.createElement('br'), a);
+    }
+  }
+  document.querySelectorAll<HTMLFormElement>('[data-booking-form]').forEach((form) => {
+    const msgs: Msgs = JSON.parse(form.dataset.msgs || '{}');
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if ((form.elements.namedItem('_honey') as HTMLInputElement)?.value) return;
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        const first = form.querySelector<HTMLElement>(':invalid');
+        first?.focus();
+        setStatus(status, 'err', msgs.invalid);
+        return;
+      }
+      const text = compose(form, msgs.head);
+      const waHref = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      const provider = form.dataset.provider;
+      const email = form.dataset.email;
+      const key = form.dataset.key;
+      const data: Record<string, string> = {};
+      new FormData(form).forEach((v, k) => {
+        if (k !== '_honey') data[k] = String(v);
+      });
+      const canMail = (provider === 'formsubmit' && email) || (provider === 'web3forms' && key);
+      if (!canMail) {
+        window.open(waHref, '_blank', 'noopener');
+        setStatus(status, 'info', msgs.wa, waHref, msgs.waBtn);
+        return;
+      }
+      btn.disabled = true;
+      setStatus(status, 'info', msgs.sending);
+      try {
+        let res: Response;
+        if (provider === 'web3forms') {
+          res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: key, subject: `${msgs.subject}: ${data.venue} — ${data.name}`, from_name: data.name, ...data }),
+          });
+        } else {
+          res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email!)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ _subject: `${msgs.subject}: ${data.venue} — ${data.name}`, _template: 'table', _captcha: 'false', ...data, page: location.href }),
+          });
+        }
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === 'false') throw new Error('send failed');
+        setStatus(status, 'ok', msgs.ok, waHref, msgs.waBtn);
+        try {
+          if (form.dataset.mode === 'booking') localStorage.setItem('mrBooked', new Date().toISOString());
+        } catch {}
+        form.reset();
+      } catch {
+        setStatus(status, 'err', msgs.err, waHref, msgs.waBtn);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

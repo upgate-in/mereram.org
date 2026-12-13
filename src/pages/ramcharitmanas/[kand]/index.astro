@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ScriptureNote from '@/components/ScriptureNote.astro';
+import { manasIndex, MANAS_ORDER, manasGroupSlug, manasGroupLabel, type ManasIndexKand } from '@/lib/scripture';
+import { abs, graph } from '@/lib/schema';
+
+export function getStaticPaths() {
+  return MANAS_ORDER.map((slug, i) => ({ params: { kand: slug }, props: { k: manasIndex().find((x) => x.slug === slug)!, i } }));
+}
+const { k, i } = Astro.props as { k: ManasIndexKand; i: number };
+const ids = k.groups.map((g) => g.id);
+const num = (id: string) => (/^\d+$/.test(id) ? Number(id) : id === 'mangalacharan' ? 0 : 1e9);
+// assign each group to the section that starts at or before it
+const secs = k.sections.map((s, si) => {
+  const start = Number(s.g) || 0;
+  const end = si + 1 < k.sections.length ? Number(k.sections[si + 1].g) - 1 : 1e9;
+  return { ...s, groups: k.groups.filter((g) => num(g.id) >= (si === 0 ? -1 : start) && num(g.id) <= end) };
+});
+const assigned = new Set(secs.flatMap((s) => s.groups.map((g) => g.id)));
+const rest = k.groups.filter((g) => !assigned.has(g.id));
+const dohas = ids.filter((x) => /^\d+$/.test(x)).length;
+const title = `${k.hi} — सम्पूर्ण ${k.hi} अर्थ सहित | ${k.en} with meaning`;
+const description = `श्रीरामचरितमानस का ${k.hi} (${k.en}) — ${dohas} दोहे, सभी चौपाइयाँ IAST, अंग्रेज़ी अर्थ, शब्दार्थ और टीका-संकेत सहित, प्रसंग-वार। ${k.summary.slice(0, 120)}…`;
+const ld = graph({
+  '@type': 'Chapter',
+  name: `${k.hi} (${k.en})`,
+  position: i + 1,
+  isPartOf: { '@type': 'Book', '@id': abs(Astro.site, '/ramcharitmanas/') + '#book', name: 'श्रीरामचरितमानस' },
+  url: abs(Astro.site, `/ramcharitmanas/${k.slug}/`),
+  description: k.summary,
+});
+const prev = i > 0 ? manasIndex().find((x) => x.slug === MANAS_ORDER[i - 1]) : undefined;
+const next = i < MANAS_ORDER.length - 1 ? manasIndex().find((x) => x.slug === MANAS_ORDER[i + 1]) : undefined;
+---
+<BaseLayout lang="hi" dual={false} fullTitle={title} title={k.hi} description={description} image="/images/og/manas-hi.jpg" type="book" jsonLd={ld}>
+  <PageHero lang="hi" title={k.hi} eyebrow={`श्रीरामचरितमानस · ${k.en}`} bgWord="मानस" crumbs={[{ name: 'श्रीरामचरितमानस', href: '/ramcharitmanas/' }, { name: k.hi }]}>
+    <a class="btn btn-saffron" href={`/ramcharitmanas/${k.slug}/${manasGroupSlug(k.groups[0].id)}/`}>पाठ आरंभ करें · Start reading</a>
+  </PageHero>
+  <section class="section">
+    <div class="container" style="max-width:1000px">
+      <p lang="en" class="lead" style="font-size:1.05rem">{k.summary}</p>
+      <nav class="toc" style="margin:1.4rem 0" aria-label="प्रसंग">
+        <strong>प्रसंग · Episodes</strong>
+        <ol style="margin:.5rem 0 0;padding-left:1.3rem;columns:2 280px">
+          {secs.map((s, si) => <li><a href={`#p-${si + 1}`}>{s.title}</a></li>)}
+        </ol>
+      </nav>
+      {
+        secs.map((s, si) => (
+          <section id={`p-${si + 1}`} style="scroll-margin-top:110px">
+            <h2 class="prasang" lang="en">{si + 1}. {s.title}</h2>
+            <p lang="en" class="muted">{s.summary}</p>
+            <ul class="group-list">
+              {s.groups.map((g) => (
+                <li>
+                  <a href={`/ramcharitmanas/${k.slug}/${manasGroupSlug(g.id)}/`}>
+                    <span class="gl-n">{manasGroupLabel(g.id, 'hi')}</span>
+                    <span class="gl-t deva">{g.first.replace(/॥[०-९\d]+॥/g, '').slice(0, 70)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      {
+        rest.length > 0 && (
+          <ul class="group-list">
+            {rest.map((g) => (
+              <li>
+                <a href={`/ramcharitmanas/${k.slug}/${manasGroupSlug(g.id)}/`}>
+                  <span class="gl-n">{manasGroupLabel(g.id, 'hi')}</span>
+                  <span class="gl-t deva">{g.first.slice(0, 70)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <nav class="reader-nav" aria-label="काण्ड">
+        {prev && <a href={`/ramcharitmanas/${prev.slug}/`}><span class="lbl">← पिछला काण्ड</span>{prev.hi}</a>}
+        {next && <a class="next" href={`/ramcharitmanas/${next.slug}/`}><span class="lbl">अगला काण्ड →</span>{next.hi}</a>}
+      </nav>
+      <ScriptureNote kind="manas" />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .group-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 1.6rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.45rem;
+  }
+  .group-list a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: 8px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--c-text);
+  }
+  .group-list a:hover {
+    border-color: var(--c-accent);
+    background: var(--c-accent-soft);
+  }
+  .gl-n {
+    flex: none;
+    font-weight: 700;
+    color: var(--c-accent-strong);
+    font-size: 0.9rem;
+    min-width: 5.2em;
+  }
+  .gl-t {
+    font-size: 0.98rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

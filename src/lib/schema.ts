@@ -1,0 +1,111 @@
+import { SITE } from '@/config/site';
+import type { Lang } from '@/i18n';
+import { lp } from '@/i18n';
+
+export const abs = (site: URL | string | undefined, path: string) =>
+  new URL(path, site ?? 'https://www.ravijisamdarshi.com').toString();
+
+export function orgId(site?: URL) {
+  return abs(site, '/#organization');
+}
+export function personId(site?: URL) {
+  return abs(site, '/#ravi-ji-samdarshi');
+}
+
+export function organizationSchema(lang: Lang, site?: URL) {
+  return {
+    '@type': ['NGO', 'Organization'],
+    '@id': orgId(site),
+    name: SITE.org[lang],
+    alternateName: [SITE.org.hi, SITE.org.en, SITE.ashram.hi, 'Mere Ram Seva Samiti'],
+    url: abs(site, lp(lang, '/')),
+    logo: abs(site, '/images/logo-512.png'),
+    image: abs(site, '/images/banner-mere-ram-seva-sansthan.jpg'),
+    slogan: SITE.tagline[lang],
+    description:
+      lang === 'hi'
+        ? 'उझानी (बदायूँ) स्थित मेरे राम सेवा संस्थान — श्रीराम कथा, सुन्दरकाण्ड पाठ, देवी यज्ञ हवन, निशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, निशुल्क होम्योपैथिक चिकित्सालय एवं आध्यात्मिक पुस्तकालय।'
+        : 'Mere Ram Seva Sansthan, Ujhani (Budaun) — Shri Ram Katha, Sundar Kand path, Devi Yagya Havan, free education & sanskar centre, blood donation, meditation, free homeopathic clinic and a spiritual library.',
+    founder: { '@id': personId(site) },
+    telephone: SITE.phone,
+    address: postalAddress(),
+    areaServed: ['Budaun', 'Uttar Pradesh', 'India'],
+    sameAs: [SITE.social.facebook],
+  };
+}
+
+export function postalAddress() {
+  const a = SITE.addressParts;
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.locality,
+    addressRegion: a.region,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  };
+}
+
+export function personSchema(lang: Lang, site?: URL) {
+  return {
+    '@type': 'Person',
+    '@id': personId(site),
+    name: SITE.person[lang],
+    alternateName: ['Ravi Ji Samdarshi', 'रवि जी समदर्शी', 'Samdarshi Ravi Maharaj', 'रवि महाराज समदर्शी'],
+    jobTitle: lang === 'hi' ? 'श्रीराम कथा वाचक' : 'Shri Ram Katha Vachak (narrator)',
+    description:
+      lang === 'hi'
+        ? "रवि जी 'समदर्शी' उझानी (बदायूँ) के श्रीराम कथा वाचक एवं मेरे राम सेवा संस्थान के संस्थापक हैं।"
+        : "Ravi Ji 'Samdarshi' is a Shri Ram Katha narrator from Ujhani (Budaun) and founder of Mere Ram Seva Sansthan.",
+    image: abs(site, '/images/ravi-ji-samdarshi.jpg'),
+    url: abs(site, lp(lang, '/ravi-ji-samdarshi/')),
+    telephone: SITE.phone,
+    knowsAbout: ['Ramcharitmanas', 'Ram Katha', 'Sundar Kand', 'Valmiki Ramayana', 'Hindu dharma'],
+    worksFor: { '@id': orgId(site) },
+    homeLocation: { '@type': 'Place', name: 'Ujhani, Budaun, Uttar Pradesh', address: postalAddress() },
+    sameAs: [SITE.social.facebook],
+  };
+}
+
+export function websiteSchema(lang: Lang, site?: URL) {
+  return {
+    '@type': 'WebSite',
+    '@id': abs(site, lp(lang, '/') + '#website'),
+    url: abs(site, lp(lang, '/')),
+    name: SITE.siteName[lang],
+    inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
+    publisher: { '@id': orgId(site) },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: abs(site, lp(lang, '/search/')) + '?q={search_term_string}' },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; url: string }[], site?: URL) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: abs(site, it.url),
+    })),
+  };
+}
+
+export function faqSchema(items: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+export function graph(...nodes: object[]) {
+  return { '@context': 'https://schema.org', '@graph': nodes };
+}

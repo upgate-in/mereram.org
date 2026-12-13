@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { GLOSSARY, GLOSSARY_INTRO } from '@/data/glossary';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { abs } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const terms = [...GLOSSARY].sort((a, b) => (hi ? a.term.localeCompare(b.term, 'hi') : a.roman.localeCompare(b.roman, 'en')));
+const letters = [...new Set(terms.map((x) => (hi ? x.term : x.roman).charAt(0).toUpperCase()))];
+const title = hi ? 'राम कथा शब्दकोश — कथा में आने वाले शब्दों के अर्थ' : 'Ram Katha glossary — words you hear in a katha, explained';
+const description = hi
+  ? 'चौपाई, दोहा, काण्ड, व्यासपीठ, नवधा भक्ति, नवाह्न पारायण… राम कथा और रामचरितमानस में आने वाले शब्दों के सरल अर्थ।'
+  : 'Chaupai, doha, kand, vyas-peeth, navadha bhakti, navahn parayan… simple meanings of the words used in Ram Katha and the Ramcharitmanas.';
+const pageUrl = abs(Astro.site, lp(lang, '/glossary/'));
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': pageUrl + '#terms',
+  name: title,
+  inLanguage: hi ? 'hi-IN' : 'en-IN',
+  hasDefinedTerm: terms.map((x) => ({ '@type': 'DefinedTerm', name: hi ? x.term : x.roman, alternateName: hi ? x.roman : x.term, description: x[lang], url: `${pageUrl}#${encodeURIComponent(x.roman.toLowerCase().replace(/\s+/g, '-'))}` })),
+};
+const linkFor = (l?: string) => (!l ? undefined : l.startsWith('/ramcharitmanas') || l.startsWith('/valmiki') ? l : lp(lang, l));
+---
+<BaseLayout lang={lang} dual title={title} description={description} jsonLd={ld}>
+  <PageHero lang={lang} title={t(lang, 'glossary')} lead={GLOSSARY_INTRO[lang]} bgWord="शब्द" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'glossary') }]} />
+  <section class="section">
+    <div class="container" style="max-width:920px">
+      <nav class="chips" aria-label={hi ? 'अक्षर' : 'Letters'} style="justify-content:center;margin-bottom:1.6rem">
+        {letters.map((l) => <a class="chip" href={`#l-${encodeURIComponent(l)}`}>{l}</a>)}
+      </nav>
+      <dl class="glossary">
+        {
+          terms.map((x, i) => {
+            const L = (hi ? x.term : x.roman).charAt(0).toUpperCase();
+            const first = i === 0 || (hi ? terms[i - 1].term : terms[i - 1].roman).charAt(0).toUpperCase() !== L;
+            const href = linkFor(x.link);
+            return (
+              <div class="g-item" id={x.roman.toLowerCase().replace(/\s+/g, '-')}>
+                {first && <span id={`l-${encodeURIComponent(L)}`} class="g-anchor" />}
+                <dt>
+                  <span class="deva" lang="hi">{x.term}</span> <span class="muted">· {x.roman}</span>
+                </dt>
+                <dd>
+                  {x[lang]} {href && <a href={href}>{hi ? 'पढ़ें →' : 'Read →'}</a>}
+                </dd>
+              </div>
+            );
+          })
+        }
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .glossary {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .g-item {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: 12px;
+    padding: 0.9rem 1.15rem;
+    scroll-margin-top: 110px;
+    position: relative;
+  }
+  .g-anchor {
+    position: absolute;
+    top: -110px;
+  }
+  .g-item dt {
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--c-accent-strong);
+  }
+  .g-item dd {
+    margin: 0.3rem 0 0;
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config/site';
+import { ALBUMS, PHOTOS } from '@/data/gallery';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+import { abs } from '@/lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? "फ़ोटो गैलरी — श्रीराम कथा, सेवा प्रकल्प व आश्रम | रवि जी 'समदर्शी'" : "Photo gallery — Shri Ram Katha, seva projects and the ashram | Ravi Ji 'Samdarshi'";
+const description = hi
+  ? "रवि जी 'समदर्शी' की श्रीराम कथाओं, मेरे राम सेवा संस्थान के सेवा प्रकल्पों और आश्रम की तस्वीरें।"
+  : "Photos from Ravi Ji 'Samdarshi''s Shri Ram Kathas, the seva projects of Mere Ram Seva Sansthan and the ashram at Ujhani.";
+const albums = Object.entries(ALBUMS).filter(([id]) => PHOTOS.some((p) => p.album === id));
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: title,
+  url: abs(Astro.site, lp(lang, '/gallery/')),
+  image: PHOTOS.filter((p) => !p.symbolic).map((p) => ({ '@type': 'ImageObject', contentUrl: abs(Astro.site, p.src), caption: (p.caption ?? p.alt)[lang], width: p.w, height: p.h })),
+};
+---
+<BaseLayout lang={lang} dual title={title} fullTitle={title} description={description} jsonLd={ld}>
+  <PageHero lang={lang} title={t(lang, 'photos')} lead={hi ? 'कथा, सेवा और सत्संग के क्षण।' : 'Moments of katha, seva and satsang.'} bgWord="दर्शन" crumbs={[{ name: t(lang, 'gallery') }]} />
+  <section class="section">
+    <div class="container">
+      <div class="chips" role="toolbar" aria-label={hi ? 'एल्बम चुनें' : 'Choose an album'} style="justify-content:center;margin-bottom:1.6rem" data-filters>
+        <button class="chip" type="button" data-filter="all" aria-current="page">{hi ? 'सभी' : 'All'} ({PHOTOS.length})</button>
+        {albums.map(([id, label]) => <button class="chip" type="button" data-filter={id}>{label[lang]} ({PHOTOS.filter((p) => p.album === id).length})</button>)}
+      </div>
+      <div class="gallery" data-gallery>
+        {
+          PHOTOS.map((p, i) => (
+            <figure data-album={p.album} data-i={i} data-full={p.src} data-cap={(p.caption ?? p.alt)[lang] + (p.symbolic ? (hi ? ' (प्रतीकात्मक चित्र)' : ' (illustration)') : '')} tabindex="0" role="button" aria-label={(p.caption ?? p.alt)[lang]}>
+              <img src={p.thumb ?? p.src} alt={p.alt[lang]} width={p.thumb ? 800 : p.w} height={p.thumb ? 450 : p.h} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+              <figcaption>
+                {(p.caption ?? p.alt)[lang]}
+                {p.symbolic && <span class="badge badge-gray" style="margin-left:.4rem">{hi ? 'प्रतीकात्मक' : 'Illustration'}</span>}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="notice" style="margin-top:1.6rem;text-align:center">
+        {hi ? 'कथाओं की और तस्वीरें फ़ेसबुक पेज पर देखें। आपके पास कथा या सेवा कार्य की तस्वीरें हों तो व्हाट्सऐप पर भेजें — हम उन्हें यहाँ जोड़ेंगे।' : 'See more katha photos on the Facebook page. If you have photos of a katha or seva programme, send them on WhatsApp and we will add them here.'}
+        <div class="btn-row center" style="margin-top:.8rem">
+          <a class="btn btn-outline btn-sm" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
+          <a class="btn btn-wa btn-sm" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+          <a class="btn btn-light btn-sm" href={lp(lang, '/videos/')}>{t(lang, 'videos')} <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="lightbox" data-lightbox aria-label={hi ? 'चित्र' : 'Photo'}>
+    <img alt="" data-lb-img />
+    <p data-lb-cap></p>
+    <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label={t(lang, 'previous')}>‹</button>
+    <button class="lb-btn lb-next" type="button" data-lb-next aria-label={t(lang, 'next')}>›</button>
+    <button class="lb-btn lb-close" type="button" data-lb-close aria-label={t(lang, 'close')}>×</button>
+  </dialog>
+</BaseLayout>
+<script>
+  const gal = document.querySelector<HTMLElement>('[data-gallery]');
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (gal && dlg) {
+    const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+    const figs = () => [...gal.querySelectorAll<HTMLElement>('figure')].filter((f) => !f.hidden);
+    let cur = 0;
+    const show = (i: number) => {
+      const list = figs();
+      cur = (i + list.length) % list.length;
+      const f = list[cur];
+      img.src = f.dataset.full!;
+      img.alt = f.querySelector('img')!.alt;
+      cap.textContent = f.dataset.cap || '';
+    };
+    gal.addEventListener('click', (e) => {
+      const f = (e.target as HTMLElement).closest<HTMLElement>('figure');
+      if (!f) return;
+      show(figs().indexOf(f));
+      dlg.showModal();
+    });
+    gal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const f = (e.target as HTMLElement).closest<HTMLElement>('figure');
+      if (!f) return;
+      e.preventDefault();
+      show(figs().indexOf(f));
+      dlg.showModal();
+    });
+    dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(cur - 1));
+    dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(cur + 1));
+    dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    let x0 = 0;
+    dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const a = b.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((x) => x.removeAttribute('aria-current'));
+        b.setAttribute('aria-current', 'page');
+        gal.querySelectorAll<HTMLElement>('figure').forEach((f) => (f.hidden = a !== 'all' && f.dataset.album !== a));
+      }),
+    );
+  }
+</script>

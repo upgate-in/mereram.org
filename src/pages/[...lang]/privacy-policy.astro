@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { SITE } from '@/config/site';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const title = hi ? 'गोपनीयता नीति' : 'Privacy Policy';
+const description = hi ? 'मेरे राम सेवा संस्थान की वेबसाइट पर आपकी जानकारी कैसे ली और उपयोग की जाती है।' : 'How the Mere Ram Seva Sansthan website collects and uses your information.';
+---
+<BaseLayout lang={lang} dual title={title} description={description}>
+  <PageHero lang={lang} title={t(lang, 'privacy')} bgWord="विश्वास" crumbs={[{ name: t(lang, 'privacy') }]} />
+  <section class="section">
+    <div class="container prose" style="max-width:820px">
+      {
+        hi ? (
+          <>
+            <p class="muted">अंतिम अद्यतन: 13 दिसंबर 2026</p>
+            <p>यह वेबसाइट {SITE.org.hi}, उझानी (बदायूँ) द्वारा संचालित है। हम आपकी निजता का सम्मान करते हैं और केवल उतनी ही जानकारी लेते हैं जितनी आपसे संपर्क करने के लिए आवश्यक है।</p>
+            <h2>हम कौन-सी जानकारी लेते हैं</h2>
+            <ul>
+              <li><strong>कथा बुकिंग व संपर्क फ़ॉर्म:</strong> नाम, मोबाइल नंबर, ईमेल (वैकल्पिक), कथा का स्थान, संभावित तिथि और आपका संदेश।</li>
+              <li><strong>व्हाट्सऐप या फ़ोन:</strong> यदि आप व्हाट्सऐप या कॉल से संपर्क करते हैं तो आपका नंबर और संदेश उसी सेवा के माध्यम से हम तक पहुँचता है।</li>
+              <li><strong>ब्राउज़र में संग्रह:</strong> बुकिंग पॉपअप बार-बार न दिखे, इसके लिए आपके ब्राउज़र में एक छोटी-सी प्रविष्टि (localStorage/sessionStorage) रखी जाती है। इसमें कोई व्यक्तिगत जानकारी नहीं होती।</li>
+            </ul>
+            <h2>जानकारी का उपयोग</h2>
+            <p>आपकी जानकारी का उपयोग केवल कथा आयोजन, सेवा कार्य या आपके प्रश्न के संबंध में आपसे संपर्क करने के लिए होता है। हम आपकी जानकारी बेचते, किराये पर देते या विज्ञापन के लिए साझा नहीं करते।</p>
+            <h2>तृतीय-पक्ष सेवाएँ</h2>
+            <ul>
+              <li>फ़ॉर्म का संदेश ईमेल द्वारा पहुँचाने के लिए एक फ़ॉर्म-सेवा (जैसे FormSubmit या Web3Forms) का उपयोग होता है।</li>
+              <li>नक्शा Google Maps से और वीडियो YouTube से दिखाए जाते हैं; इन्हें खोलने पर उन सेवाओं की अपनी नीतियाँ लागू होती हैं।</li>
+              <li>"साझा करें" से बनने वाला चौपाई-चित्र आपके ही ब्राउज़र में बनता है; वह हमारे सर्वर पर नहीं जाता।</li>
+            </ul>
+            <h2>आपके अधिकार</h2>
+            <p>आप कभी भी अपनी दी गई जानकारी हटाने या सुधारने का अनुरोध कर सकते हैं। इसके लिए {SITE.phoneDisplay} पर कॉल या व्हाट्सऐप करें।</p>
+            <h2>संपर्क</h2>
+            <p>{SITE.address.hi}<br />फ़ोन / व्हाट्सऐप: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
+          </>
+        ) : (
+          <>
+            <p class="muted">Last updated: 13 December 2026</p>
+            <p>This website is run by {SITE.org.en}, Ujhani (Budaun). We respect your privacy and collect only what we need to get back to you.</p>
+            <h2>What we collect</h2>
+            <ul>
+              <li><strong>Katha booking and contact forms:</strong> your name, mobile number, email (optional), the katha venue, a likely date and your message.</li>
+              <li><strong>WhatsApp or phone:</strong> if you reach us on WhatsApp or by phone, your number and message come to us through that service.</li>
+              <li><strong>Browser storage:</strong> so that the booking pop-up does not keep reappearing, a small flag is kept in your browser (localStorage/sessionStorage). It holds no personal data.</li>
+            </ul>
+            <h2>How we use it</h2>
+            <p>We use your details only to contact you about a katha, a seva programme or your question. We never sell, rent or share your information for advertising.</p>
+            <h2>Third-party services</h2>
+            <ul>
+              <li>A form service (such as FormSubmit or Web3Forms) delivers form messages to us by email.</li>
+              <li>Maps are shown from Google Maps and videos from YouTube; their own policies apply when you use them.</li>
+              <li>The chaupai image made by “Share” is drawn inside your own browser and is never uploaded to us.</li>
+            </ul>
+            <h2>Your rights</h2>
+            <p>You may ask us at any time to correct or delete the details you gave us — call or WhatsApp {SITE.phoneDisplay}.</p>
+            <h2>Contact</h2>
+            <p>{SITE.address.en}<br />Phone / WhatsApp: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
+          </>
+        )
+      }
+      <p><a href={lp(lang, '/contact/')}>{t(lang, 'contactUs')} →</a></p>
+    </div>
+  </section>
+</BaseLayout>

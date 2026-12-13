@@ -1,0 +1,31 @@
+---
+interface Props {
+  info?: string;
+  notes?: boolean;
+  iastLabel?: string;
+}
+const { info, notes = true, iastLabel = 'IAST' } = Astro.props;
+---
+<div class="reader-toolbar" data-pagefind-ignore>
+  <span class="muted small">{info}</span>
+  <span style="display:flex;gap:1rem;flex-wrap:wrap">
+    <label><input type="checkbox" data-toggle="hide-iast" checked /> {iastLabel}</label>
+    <label><input type="checkbox" data-toggle="hide-en" checked /> English</label>
+    {notes && <label><input type="checkbox" data-toggle="hide-notes" checked /> टीका / Notes</label>}
+  </span>
+</div>
+<script>
+  const r = document.querySelector('.reader');
+  document.querySelectorAll<HTMLInputElement>('[data-toggle]').forEach((cb) => {
+    const cls = cb.dataset.toggle!;
+    const key = 'mr-' + cls;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = false;
+      r?.classList.add(cls);
+    }
+    cb.addEventListener('change', () => {
+      r?.classList.toggle(cls, !cb.checked);
+      localStorage.setItem(key, cb.checked ? '0' : '1');
+    });
+  });
+</script>

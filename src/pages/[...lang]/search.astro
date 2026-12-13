@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { langPaths, lp, t, type Lang } from '@/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const suggestions = hi
+  ? ['हनुमान', 'सीता', 'केवट', 'भरत', 'शबरी', 'मंगल भवन', 'सुन्दरकाण्ड', 'कथा बुक']
+  : ['Hanuman', 'Sita', 'Kevat', 'Bharat', 'Shabari', 'Sundar Kand', 'Ram Navami', 'book katha'];
+---
+<BaseLayout lang={lang} dual title={t(lang, 'search')} description={hi ? 'साइट पर कथा, ब्लॉग, चौपाई और ग्रंथ खोजें।' : 'Search kathas, blog posts, chaupais and scriptures on the site.'} noindex>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <PageHero lang={lang} title={t(lang, 'search')} bgWord="खोज" crumbs={[{ name: t(lang, 'search') }]} />
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <div id="search" data-lang={lang}></div>
+      <noscript><p>{hi ? 'खोज के लिए JavaScript आवश्यक है।' : 'Search needs JavaScript.'}</p></noscript>
+      <div class="chips" style="margin-top:1.2rem" aria-label={hi ? 'सुझाव' : 'Suggestions'}>
+        {suggestions.map((s) => <a class="chip" href={`?q=${encodeURIComponent(s)}`}>{s}</a>)}
+      </div>
+      <p class="small muted" style="margin-top:1.4rem">
+        {hi ? 'पूरी मानस या वाल्मीकि रामायण में पढ़ना हो तो सीधे ग्रंथ खोलें:' : 'To browse the full scriptures, open them directly:'} <a href="/ramcharitmanas/">{t(lang, 'manas')}</a> · <a href="/valmiki-ramayan/">{t(lang, 'valmiki')}</a> · <a href={lp(lang, '/blog/')}>{t(lang, 'blogShort')}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  (function () {
+    var el = document.getElementById('search');
+    if (!el || !window.PagefindUI) {
+      if (el) el.innerHTML = '<p>Search index is built during deployment (npm run build).</p>';
+      return;
+    }
+    var hi = el.dataset.lang === 'hi';
+    var ui = new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      translations: hi
+        ? { placeholder: 'कथा, पात्र, चौपाई या विषय लिखें…', zero_results: '"[SEARCH_TERM]" के लिए कुछ नहीं मिला', many_results: '"[SEARCH_TERM]" के लिए [COUNT] परिणाम', one_result: '"[SEARCH_TERM]" के लिए [COUNT] परिणाम', load_more: 'और परिणाम', clear_search: 'साफ़ करें', search_label: 'साइट पर खोजें' }
+        : { placeholder: 'Search a story, character, chaupai or topic…' },
+    });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  })();
+</script>
+<style is:global>
+  #search {
+    --pagefind-ui-primary: #8a5a32;
+    --pagefind-ui-text: #2b2118;
+    --pagefind-ui-border: #e6dccf;
+    --pagefind-ui-tag: #f4ebe1;
+    --pagefind-ui-font: inherit;
+    --pagefind-ui-border-radius: 10px;
+  }
+</style>

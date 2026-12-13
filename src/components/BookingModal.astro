@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import BookingForm from './BookingForm.astro';
+import { SITE } from '@/config/site';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  auto?: boolean;
+}
+const { lang, auto = false } = Astro.props;
+const hi = lang === 'hi';
+---
+<dialog class="modal" id="booking-modal" aria-labelledby="booking-modal-title" data-auto={auto ? '1' : '0'}>
+  <div class="modal-head">
+    <div class="hand">॥ जय श्री राम ॥</div>
+    <h2 id="booking-modal-title">{hi ? 'अपने नगर में श्रीराम कथा कराएँ' : 'Host a Shri Ram Katha in your town'}</h2>
+    <p>
+      {hi
+        ? "रवि जी 'समदर्शी' की श्रीराम कथा, सुन्दरकाण्ड या प्रवचन हेतु विवरण भेजें — संस्थान शीघ्र संपर्क करेगा।"
+        : "Send your details for a Shri Ram Katha, Sundar Kand or pravachan by Ravi Ji 'Samdarshi' — the Sansthan will call you back."}
+    </p>
+    <button class="modal-close" type="button" data-close-booking aria-label={t(lang, 'close')}>×</button>
+  </div>
+  <div class="modal-body">
+    <div class="quick-contact">
+      <a class="btn btn-dark btn-sm" href={`tel:${SITE.phone}`}><Icon name="phone" /> {t(lang, 'callNow')}: {SITE.phoneDisplay}</a>
+      <a class="btn btn-wa btn-sm" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t(lang, 'whatsapp')}</a>
+    </div>
+    <BookingForm lang={lang} idp="bm" compact />
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('booking-modal') as HTMLDialogElement | null;
+  if (dlg) {
+    const open = () => {
+      if (!dlg.open) dlg.showModal();
+      try {
+        sessionStorage.setItem('mrPopupShown', '1');
+      } catch {}
+    };
+    document.addEventListener('click', (e) => {
+      const trg = (e.target as HTMLElement).closest('[data-open-booking]');
+      if (trg) {
+        e.preventDefault();
+        open();
+      }
+    });
+    dlg.querySelector('[data-close-booking]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    if (location.hash === '#book') open();
+    let seen = false;
+    try {
+      seen = !!sessionStorage.getItem('mrPopupShown') || !!localStorage.getItem('mrBooked');
+    } catch {}
+    if (dlg.dataset.auto === '1' && !seen) {
+      window.setTimeout(() => {
+        if (!document.querySelector('dialog[open]')) open();
+      }, 7000);
+    }
+  }
+</script>

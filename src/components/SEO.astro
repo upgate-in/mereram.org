@@ -1,0 +1,75 @@
+---
+import { SITE } from '@/config/site';
+import type { Lang } from '@/i18n';
+import { switchPath } from '@/i18n';
+
+export interface SeoProps {
+  title?: string;
+  /** exact <title>, without the site-name suffix */
+  fullTitle?: string;
+  description: string;
+  lang: Lang;
+  /** true when the page exists in both languages (hi at /x/, en at /en/x/) */
+  dual?: boolean;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article' | 'profile' | 'book';
+  published?: string;
+  modified?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: object | object[];
+  noindex?: boolean;
+  /** override alternates (e.g. blog posts whose slugs match across languages) */
+  alternates?: Partial<Record<Lang, string>>;
+}
+const p = Astro.props as SeoProps;
+const site = Astro.site!;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).toString();
+const fullTitle = p.fullTitle ?? (p.title ? `${p.title} | ${SITE.shortTitle[p.lang]}` : SITE.siteName[p.lang]);
+const img = new URL(p.image ?? (p.lang === 'en' ? '/images/og-default-en.jpg' : '/images/og-default.jpg'), site).toString();
+let alternates: Partial<Record<Lang, string>> | undefined = p.alternates;
+if (!alternates && p.dual) {
+  alternates = { hi: switchPath(path, 'hi'), en: switchPath(path, 'en') };
+}
+const locale = p.lang === 'hi' ? 'hi_IN' : 'en_IN';
+const ld = p.jsonLd ? (Array.isArray(p.jsonLd) ? p.jsonLd : [p.jsonLd]) : [];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={p.description} />
+<link rel="canonical" href={canonical} />
+{p.noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+{
+  alternates && (
+    <>
+      {alternates.hi && <link rel="alternate" hreflang="hi-IN" href={new URL(alternates.hi, site).toString()} />}
+      {alternates.en && <link rel="alternate" hreflang="en-IN" href={new URL(alternates.en, site).toString()} />}
+      <link rel="alternate" hreflang="x-default" href={new URL(alternates.hi ?? alternates.en!, site).toString()} />
+    </>
+  )
+}
+<meta property="og:site_name" content={SITE.siteName[p.lang]} />
+<meta property="og:type" content={p.type ?? 'website'} />
+<meta property="og:title" content={p.title ?? p.fullTitle ?? SITE.siteName[p.lang]} />
+<meta property="og:description" content={p.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={img} />
+<meta property="og:image:alt" content={p.imageAlt ?? p.title ?? SITE.siteName[p.lang]} />
+<meta property="og:locale" content={locale} />
+<meta property="og:locale:alternate" content={p.lang === 'hi' ? 'en_IN' : 'hi_IN'} />
+{p.published && <meta property="article:published_time" content={p.published} />}
+{p.modified && <meta property="article:modified_time" content={p.modified} />}
+{p.section && <meta property="article:section" content={p.section} />}
+{p.tags?.map((tg) => <meta property="article:tag" content={tg} />)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={p.title ?? SITE.siteName[p.lang]} />
+<meta name="twitter:description" content={p.description} />
+<meta name="twitter:image" content={img} />
+<meta name="geo.region" content="IN-UP" />
+<meta name="geo.placename" content="Ujhani, Budaun" />
+<meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
+<meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
+{SITE.verification.google && <meta name="google-site-verification" content={SITE.verification.google} />}
+{SITE.verification.bing && <meta name="msvalidate.01" content={SITE.verification.bing} />}
+{ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
