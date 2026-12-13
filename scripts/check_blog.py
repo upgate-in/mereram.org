@@ -87,7 +87,7 @@ def main():
             words = len(body.split())
             if words < 380:
                 print(f"[{lang}] {f}: only {words} words"); problems += 1
-            if len(meta.get("description", "")) > 200:
+            if len(meta.get("description", "")) > 185:
                 print(f"[{lang}] {f}: description is {len(meta['description'])} chars")
             for v in verse_lines(meta, body):
                 for part in re.split(r"(?<=॥)\s*", v):
