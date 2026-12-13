@@ -6,6 +6,7 @@ import { SITE } from '@/config/site';
 import { ALBUMS, PHOTOS } from '@/data/gallery';
 import { langPaths, lp, t, type Lang } from '@/i18n';
 import { abs } from '@/lib/schema';
+import { withBase } from '@/lib/base';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -34,7 +35,7 @@ const ld = {
       <div class="gallery" data-gallery>
         {
           PHOTOS.map((p, i) => (
-            <figure data-album={p.album} data-i={i} data-full={p.src} data-cap={(p.caption ?? p.alt)[lang] + (p.symbolic ? (hi ? ' (प्रतीकात्मक चित्र)' : ' (illustration)') : '')} tabindex="0" role="button" aria-label={(p.caption ?? p.alt)[lang]}>
+            <figure data-album={p.album} data-i={i} data-full={withBase(p.src)} data-cap={(p.caption ?? p.alt)[lang] + (p.symbolic ? (hi ? ' (प्रतीकात्मक चित्र)' : ' (illustration)') : '')} tabindex="0" role="button" aria-label={(p.caption ?? p.alt)[lang]}>
               <img src={p.thumb ?? p.src} alt={p.alt[lang]} width={p.thumb ? 800 : p.w} height={p.thumb ? 450 : p.h} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
               <figcaption>
                 {(p.caption ?? p.alt)[lang]}

@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import { langPaths, lp, t, type Lang } from '@/i18n';
+import { BASE } from '@/lib/base';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -15,7 +16,7 @@ const suggestions = hi
   <PageHero lang={lang} title={t(lang, 'search')} bgWord="खोज" crumbs={[{ name: t(lang, 'search') }]} />
   <section class="section">
     <div class="container" style="max-width:860px">
-      <div id="search" data-lang={lang}></div>
+      <div id="search" data-lang={lang} data-base={BASE + '/'}></div>
       <noscript><p>{hi ? 'खोज के लिए JavaScript आवश्यक है।' : 'Search needs JavaScript.'}</p></noscript>
       <div class="chips" style="margin-top:1.2rem" aria-label={hi ? 'सुझाव' : 'Suggestions'}>
         {suggestions.map((s) => <a class="chip" href={`?q=${encodeURIComponent(s)}`}>{s}</a>)}
@@ -37,6 +38,8 @@ const suggestions = hi
     var hi = el.dataset.lang === 'hi';
     var ui = new PagefindUI({
       element: '#search',
+      // results are indexed as /blog/x/; on GitHub Pages the site lives under /ramkatha/
+      baseUrl: el.dataset.base || '/',
       showSubResults: true,
       showImages: false,
       resetStyles: false,

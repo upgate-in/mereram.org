@@ -8,7 +8,9 @@ import { z } from 'astro/zod';
  * link to each other (hreflang).
  */
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  // IDs come from the file path ('hi/kevat-prasang', 'en/kevat-prasang'): by default the
+  // loader would use the shared `slug` and keep only one language of each article.
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

@@ -32,6 +32,6 @@ The king was struck like a tree by lightning. With folded hands he pleaded: “�
 - **The poison of bad company works slowly.** Kaikeyi, who loved Ram most, was changed by a maid’s whispers. That is why the Manas sings so often of satsang.
 - **Never decide in anger.** The decision taken in the chamber of anger brought grief to the whole family.
 - **Give your word with care.** The king swore without hearing the request and was then bound by his own promise.
-- **The divine plan.** Kathavachaks point out that Kaikeyi’s hard decision opened the way to Ravan’s end and to Ram Rajya — which is why Ram never blamed her. (Read: [Kaikeyi — villain, or instrument of destiny?](/en/blog/kaikeyi-ka-charitra/))
+- **The divine plan.** Kathavachaks point out that Kaikeyi’s hard decision opened the way to Ravan’s end and to Ram Rajya — which is why Ram never blamed her.
 
 Read the original text from [Ayodhya Kand Doha 12](/ramcharitmanas/ayodhya-kand/doha-12/) to [Doha 34](/ramcharitmanas/ayodhya-kand/doha-34/). The story continues: [the decision of exile](/en/blog/ram-vanvas-ka-nirnay/).

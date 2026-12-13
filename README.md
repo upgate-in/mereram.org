@@ -34,6 +34,7 @@ npm run dev          # local preview at http://localhost:4321
 npm run build        # production build into dist/ + search index (Pagefind)
 npm run preview      # serve the built site
 npm run check:blog   # check blog posts (both languages, length, quoted verses)
+npm run check:links  # after a build: every internal link, image and stylesheet exists
 npm run images       # regenerate images, icons and social cards (needs Chromium/Playwright)
 ```
 
@@ -63,8 +64,35 @@ All in **`src/config/site.ts`** unless noted:
 
 ## Deploying
 
-Any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages): build command
-`npm run build`, output folder `dist`, environment variable `SITE_URL=https://your-domain/`.
+### GitHub Pages (set up in this repository)
+
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main`.
+One-time setup on GitHub:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** The other option,
+   "Deploy from a branch", runs Jekyll, which cannot build this site and fails with
+   "Invalid YAML front matter".
+2. **Settings → General → Default branch: `main`.** GitHub Pages only accepts deployments
+   from the branches its `github-pages` environment allows, normally the default branch.
+
+The site is then at `https://<account>.github.io/<repository>/`. The workflow passes that
+address to the build (`SITE_URL` and `BASE_PATH`), so links, canonical URLs, the sitemap and
+search all include the `/<repository>/` folder. To use your own domain, add it under
+Settings → Pages → Custom domain and point the DNS at GitHub; the next deployment switches
+every URL to the new domain on its own.
+
+### Any other static host
+
+Netlify, Vercel, Cloudflare Pages and others work too: build command `npm run build`, output
+folder `dist`, environment variable `SITE_URL=https://your-domain` (add `BASE_PATH=/folder`
+only if the site lives in a sub-folder).
+
+### Checks
+
+- `npm run check:links` — after a build, checks that every internal link, image and
+  stylesheet in `dist/` exists (run it with the same `BASE_PATH` as the build).
+- `npm run check:blog` — checks that every post exists in both languages and that every
+  quoted chaupai matches the Manas text.
 
 ## Text sources and licences
 

@@ -1,6 +1,7 @@
 ---
 import { breadcrumbSchema } from '@/lib/schema';
 import { lp, t, type Lang } from '@/i18n';
+import { stripBase } from '@/lib/base';
 
 interface Props {
   lang: Lang;
@@ -9,7 +10,7 @@ interface Props {
 const { lang, items } = Astro.props;
 const all = [{ name: t(lang, 'home'), href: lp(lang, '/') }, ...items];
 const ld = breadcrumbSchema(
-  all.map((i) => ({ name: i.name, url: i.href ?? Astro.url.pathname })),
+  all.map((i) => ({ name: i.name, url: i.href ?? stripBase(Astro.url.pathname) })),
   Astro.site,
 );
 ---

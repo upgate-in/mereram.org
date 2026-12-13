@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { chaupaiForDay, groupLabel, readerHref, type Chaupai } from '@/lib/chaupai';
 import { SITE } from '@/config/site';
 import { formatDate, lp, type Lang } from '@/i18n';
+import { withBase } from '@/lib/base';
 
 interface Props {
   lang: Lang;
@@ -27,7 +28,7 @@ const strings = {
   copied: hi ? 'कॉपी हो गया' : 'Copied',
   shareText: item ? (hi ? 'श्रीरामचरितमानस की चौपाई' : 'A chaupai from the Ramcharitmanas') : hi ? 'आज की चौपाई' : "Today's Chaupai",
   imgHeading: item ? (hi ? '॥ मानस चौपाई ॥' : '॥ Manas Chaupai ॥') : hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥",
-  url: item ? lp(lang, `/katha-chaupai/#c-${c.n}`) : lp(lang, '/daily-chaupai/'),
+  url: withBase(item ? lp(lang, `/katha-chaupai/#c-${c.n}`) : lp(lang, '/daily-chaupai/')),
 };
 ---
 <article class="chaupai-card" id={item ? `c-${c.n}` : undefined} data-chaupai-card data-daily={item ? undefined : ''} data-lang={lang} data-strings={JSON.stringify(strings)} data-n={c.n}>
@@ -51,11 +52,12 @@ const strings = {
 <script>
   import { drawCard, canvasToFile } from '@/scripts/share-card';
   import { istDayNumber } from '@/lib/panchang';
+  import { withBase } from '@/lib/base';
 
   type C = { n: number; k: string; kh: string; ke: string; g: string; l: string[]; hi: string; en: string };
   let all: Promise<C[]> | null = null;
   function loadAll() {
-    if (!all) all = fetch('/data/chaupais.json').then((r) => r.json());
+    if (!all) all = fetch(withBase('/data/chaupais.json')).then((r) => r.json());
     return all;
   }
   const grp = (g: string, hi: boolean) =>
@@ -87,7 +89,7 @@ const strings = {
           if (en) en.textContent = c.en;
           const s = card.querySelector<HTMLAnchorElement>('[data-src]')!;
           s.textContent = srcLabel(c);
-          s.href = `/ramcharitmanas/${c.k}/${slug(c.g)}/`;
+          s.href = withBase(`/ramcharitmanas/${c.k}/${slug(c.g)}/`);
           card.dataset.n = String(c.n);
         }
         const d = card.querySelector('[data-date]');
@@ -113,7 +115,7 @@ const strings = {
         person: S.person,
         org: S.org,
         phone: S.phone,
-        site: location.host,
+        site: location.host + withBase('/').replace(/\/$/, ''),
       });
       return canvasToFile(cv, `chaupai-${c.n}.png`);
     }

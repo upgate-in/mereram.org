@@ -1,3 +1,5 @@
+import { withBase } from '@/lib/base';
+
 /**
  * Draws a branded 1080×1350 image of a chaupai in the browser (canvas) so it can be
  * shared on WhatsApp / Instagram / Facebook or downloaded.
@@ -61,7 +63,7 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
     document.fonts.load('400 32px "Mukta"', 'राम'),
     document.fonts.load('700 48px "Kalam"', 'राम'),
   ]).catch(() => {});
-  if (!figure) figure = await loadImage('/images/ravi-ji-cutout.webp').catch(() => null);
+  if (!figure) figure = await loadImage(withBase('/images/ravi-ji-cutout.webp')).catch(() => null);
 
   const cv = document.createElement('canvas');
   cv.width = W;

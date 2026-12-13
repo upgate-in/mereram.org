@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { NAV, type NavItem } from '@/config/nav';
 import { SITE } from '@/config/site';
 import { lp, switchPath, t, type Lang } from '@/i18n';
+import { stripBase } from '@/lib/base';
 
 interface Props {
   lang: Lang;
@@ -10,7 +11,7 @@ interface Props {
   alternates?: Partial<Record<Lang, string>>;
 }
 const { lang, dual = true, alternates } = Astro.props;
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const other: Lang = lang === 'hi' ? 'en' : 'hi';
 const switchHref = alternates?.[other] ?? (dual ? switchPath(path, other) : lp(other, '/'));
 const bare = path.replace(/^\/en(\/|$)/, '/');

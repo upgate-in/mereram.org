@@ -50,4 +50,4 @@ chaupai: "प्रभु करि कृपा पाँवरीं दीन
 
 जो भरत जी का चरित्र नियम और आदर से सुनते हैं, उन्हें सीता-राम के चरणों में प्रेम और संसार के रस से वैराग्य अवश्य होता है।
 
-पिछला प्रसंग — [चित्रकूट में भरत मिलाप](/blog/bharat-milap-chitrakoot/)। आगे पढ़ें — [शूर्पणखा प्रसंग](/blog/shurpanakha-prasang/)। मूल पाठ [अयोध्याकाण्ड दोहा 316](/ramcharitmanas/ayodhya-kand/doha-316/) और [दोहा 324](/ramcharitmanas/ayodhya-kand/doha-324/) पर पढ़ें।
+पिछला प्रसंग — [चित्रकूट में भरत मिलाप](/blog/bharat-milap-chitrakoot/)। मूल पाठ [अयोध्याकाण्ड दोहा 316](/ramcharitmanas/ayodhya-kand/doha-316/) और [दोहा 324](/ramcharitmanas/ayodhya-kand/doha-324/) पर पढ़ें।

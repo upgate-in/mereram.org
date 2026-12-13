@@ -1,9 +1,11 @@
 import { SITE } from '@/config/site';
 import type { Lang } from '@/i18n';
 import { lp } from '@/i18n';
+import { withBase } from '@/lib/base';
 
+/** Absolute URL for a root-relative path, including the base path (see lib/base.ts). */
 export const abs = (site: URL | string | undefined, path: string) =>
-  new URL(path, site ?? 'https://www.ravijisamdarshi.com').toString();
+  new URL(withBase(path), site ?? 'https://www.ravijisamdarshi.com').toString();
 
 export function orgId(site?: URL) {
   return abs(site, '/#organization');

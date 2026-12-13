@@ -50,4 +50,4 @@ The last sortha of the Ayodhya Kand names the fruit of hearing this story:
 
 “Whoever listens to Bharat’s story with discipline and reverence will surely gain love for the feet of Sita and Ram, and freedom from the pull of worldly pleasures.”
 
-Previous: [Bharat meets Ram at Chitrakoot](/en/blog/bharat-milap-chitrakoot/). Next: [Shurpanakha](/en/blog/shurpanakha-prasang/). Read the original text at [Ayodhya Kand Doha 316](/ramcharitmanas/ayodhya-kand/doha-316/) and [Doha 324](/ramcharitmanas/ayodhya-kand/doha-324/).
+Previous: [Bharat meets Ram at Chitrakoot](/en/blog/bharat-milap-chitrakoot/). Read the original text at [Ayodhya Kand Doha 316](/ramcharitmanas/ayodhya-kand/doha-316/) and [Doha 324](/ramcharitmanas/ayodhya-kand/doha-324/).
