@@ -20,7 +20,7 @@ OUT = Path(__file__).resolve().parent.parent / 'public/images/paintings'
 
 CROPS = {
     'valmiki-krauncha': ('FS-6987_02', (0.195, 0.158, 0.722, 0.76), 900),
-    'shiva-ganga': ('FS-S2018.1.18_001crop', (0.03, 0.02, 0.97, 0.97), 1000),
+    'chitrakoot-van': ('FS-6992_02', (0.085, 0.018, 0.90, 0.40), 1200),
     'payas': ('FS-6988_01', (0.29, 0.262, 0.885, 0.795), 1000),
     'vishwamitra': ('FS-S2018.1.9_001crop', (0.17, 0.27, 0.76, 0.93), 1400),
     'dhanush': ('FS-6990_03', (0.11, 0.362, 0.885, 0.56), 1200),

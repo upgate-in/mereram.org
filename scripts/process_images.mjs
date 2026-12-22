@@ -125,7 +125,7 @@ const cards = {
   'blog-festivals': { art: P('rajyabhishek'), hi: ['पर्व और उत्सव', 'राम नवमी, दीपावली, विवाह पंचमी'], en: ['Festivals', 'Ram Navami, Diwali, Vivah Panchami'] },
   'blog-teachings': { art: P('ashram'), hi: ['जीवन संदेश', 'घर-परिवार के लिए राम कथा की सीख'], en: ['Life Lessons', 'What the Ram Katha teaches a family'] },
   'blog-places': { art: P('chitrakoot'), hi: ['राम तीर्थ', 'अयोध्या से रामेश्वरम् तक'], en: ['Sacred Places', 'From Ayodhya to Rameshwaram'] },
-  'blog-sadhana': { art: P('shiva-ganga'), hi: ['साधना और भक्ति', 'नाम जप, पाठ और व्रत'], en: ['Sadhana and Bhakti', 'Naam jap, recitation and vows'] },
+  'blog-sadhana': { art: P('chitrakoot-van'), hi: ['साधना और भक्ति', 'नाम जप, पाठ और व्रत'], en: ['Sadhana and Bhakti', 'Naam jap, recitation and vows'] },
 };
 // one card for every article, with the painting that data/post-art.ts gives it
 const artFile = Object.fromEntries([...(await fs.readFile(path.join(root, 'src/data/art.ts'), 'utf8')).matchAll(/^ {2}(\w+): (?:\{ \.\.\.)?p\('([\w-]+)'/gm)].map((m) => [m[1], m[2]]));

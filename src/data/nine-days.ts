@@ -13,7 +13,7 @@ export const NINE_DAYS: { day: L10n; title: L10n; text: L10n; art: ArtId }[] = [
     day: { hi: 'दूसरा दिन', en: 'Day two' },
     title: { hi: 'सती का संशय, शिव विवाह', en: 'Sati’s doubt and Shiva’s wedding' },
     text: { hi: 'सती जी के मन में शंका उठती है, पार्वती जी तप करती हैं और शिव जी की अनोखी बारात निकलती है।', en: 'Sati doubts, Parvati does penance, and Shiva’s strange and joyful wedding procession sets out.' },
-    art: 'shiva',
+    art: 'van',
   },
   {
     day: { hi: 'तीसरा दिन', en: 'Day three' },

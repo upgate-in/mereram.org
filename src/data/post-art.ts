@@ -24,7 +24,7 @@ const BY_CATEGORY: Record<CategoryId, ArtId> = {
   festivals: 'rajya',
   teachings: 'ashram',
   places: 'chitrakoot',
-  sadhana: 'shiva',
+  sadhana: 'van',
 };
 
 export function postArt(slug: string, category: CategoryId): Painting {

@@ -12,7 +12,7 @@ export interface Painting {
   h: number;
   /** what the picture shows; used as alt text */
   alt: L10n;
-  source: 'freer' | 'pahari' | 'pahari-ashram' | 'kangra' | 'ravi-varma';
+  source: 'freer' | 'pahari' | 'pahari-ashram' | 'ravi-varma';
 }
 
 export const SOURCES: Record<Painting['source'], { work: L10n; made: L10n; holder: L10n; url?: string }> = {
@@ -34,12 +34,6 @@ export const SOURCES: Record<Painting['source'], { work: L10n; made: L10n; holde
     holder: { hi: 'नेशनल म्यूज़ियम ऑफ़ एशियन आर्ट, स्मिथसोनियन (CC0)', en: 'National Museum of Asian Art, Smithsonian (CC0)' },
     url: 'https://asia.si.edu/object/S2018.1.10/',
   },
-  kangra: {
-    work: { hi: 'गंगा अवतरण', en: 'The Descent of the Ganges' },
-    made: { hi: 'काँगड़ा, लगभग 1800', en: 'Kangra, about 1800' },
-    holder: { hi: 'नेशनल म्यूज़ियम ऑफ़ एशियन आर्ट, स्मिथसोनियन (CC0)', en: 'National Museum of Asian Art, Smithsonian (CC0)' },
-    url: 'https://asia.si.edu/object/S2018.1.18/',
-  },
   'ravi-varma': {
     work: { hi: 'राम दरबार, पुरानी रंगीन छपाई (ओलियोग्राफ़)', en: 'Ram Darbar, old colour print (oleograph)' },
     made: { hi: 'भारत, बीसवीं सदी का आरंभ', en: 'India, early 20th century' },
@@ -58,7 +52,7 @@ const p = (name: string, w: number, h: number, source: Painting['source'], hi: s
 
 export const ART = {
   valmiki: p('valmiki-krauncha', 900, 1646, 'freer', 'नदी तट पर वाल्मीकि जी, पास में घायल क्रौंच पक्षी और बहेलिया', 'Valmiki at the river as a hunter strikes down a krauncha bird'),
-  shiva: p('shiva-ganga', 1000, 1492, 'kangra', 'शिव जी की जटाओं से उतरती गंगा', 'The Ganga descending through Shiva’s hair'),
+  van: p('chitrakoot-van', 1200, 900, 'freer', 'चित्रकूट का वन: पहाड़ से उतरता झरना, हिरण और पक्षी', 'The forest of Chitrakoot: a waterfall coming down the hill, deer and birds'),
   payas: p('payas', 1000, 1433, 'freer', 'यज्ञ की अग्नि से प्रकट देव राजा दशरथ को पायस का पात्र देते हुए, नीचे रानियाँ', 'King Dasharatha receives the bowl of payas from the yagya fire while the queens watch'),
   vishwamitra: p('vishwamitra', 1400, 1045, 'pahari', 'विश्वामित्र मुनि के सामने हाथ जोड़े राम और लक्ष्मण', 'Rama and Lakshman with folded hands before the sage Vishvamitra'),
   dhanush: p('dhanush', 1200, 491, 'freer', 'जनक की सभा में शिव धनुष खींचते श्रीराम', 'Rama draws Shiva’s bow in Janaka’s court'),
