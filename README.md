@@ -49,10 +49,8 @@ All in **`src/config/site.ts`** unless noted:
    `formsubmit` the first booking sends a one-time activation mail; click it once and every later
    booking arrives by e-mail. (Or use `web3forms` with a free access key.) Until an e-mail is set,
    the form sends the booking on WhatsApp to +91 94110 48839.
-3. **YouTube** — paste the channel id (starts with `UC`) into `social.youtubeChannelId`. The videos
-   page then plays every upload of the channel, lists the latest fifteen, and every YouTube link on
-   the site opens the channel. Until then the links open a YouTube search for "मेरे राम समदर्शी".
-   `social.x` is also only a search link until the real profile URL is filled in.
+3. **YouTube** is connected: `social.youtube` and `social.youtubeChannelId` hold Ravi Ji's channel.
+   `social.x` is still only a search link until the real profile URL is filled in.
 4. **Search Console / Bing** — paste verification codes into `verification`.
 
 ## Updating content
@@ -60,8 +58,11 @@ All in **`src/config/site.ts`** unless noted:
 - **Kathas** (past, upcoming, calendar): `src/data/kathas.ts`. `UPCOMING_KATHAS` is
   empty until a date is fixed. `approx: true` shows only the month and year.
 - **Photos**: copy images to `public/images/gallery/` and add them at the top of `src/data/gallery.ts`.
-- **Videos**: they come from the YouTube channel by themselves once its id is set. To pin one at the
-  top, add its id to `src/data/videos.ts`.
+- **Videos**: every build reads the channel's latest uploads, and `src/data/youtube.json` holds the full
+  list. `npm run videos` refreshes that list from the channel; run it about once a month, because
+  YouTube's feed only carries the latest 15. In the JSON, `name` gives a video a better title and
+  `kind` (`bhajan`, `katha`, `prasang`, `other`) moves it to another section. A katha in a new place
+  gets its own day-by-day card once its place is added to `SERIES` in `src/data/videos.ts`.
 - **Paintings**: `src/data/art.ts` lists them with their sources; `src/data/post-art.ts` says which one
   goes with which article. `scripts/paintings.py` and `scripts/hero_layers.py` cut them from the
   museum files.

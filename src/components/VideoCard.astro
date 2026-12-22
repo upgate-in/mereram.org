@@ -1,0 +1,24 @@
+---
+/** A video: opens on YouTube, or plays in place when scripts run (see videos.astro). */
+import Icon from './Icon.astro';
+import { formatDate, type Lang } from '@/i18n';
+import type { Video } from '@/data/videos';
+
+interface Props {
+  v: Video;
+  lang: Lang;
+}
+const { v, lang } = Astro.props;
+const short = v.tab === 'short';
+const meta = [v.date && formatDate(lang, v.date), v.length].filter(Boolean).join(', ');
+---
+<li class:list={['vc', { short }]} data-stage>
+  <a class="yt" href={`https://www.youtube.com/${short ? 'shorts/' : 'watch?v='}${v.id}`} data-yt={v.id} target="_blank" rel="noopener">
+    <span class="yt-box">
+      <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+      <span class="yt-play" aria-hidden="true"><Icon name="play" size={20} /></span>
+    </span>
+    <span class="vc-title" lang={/[\u0900-\u097f]/.test(v.title[lang]) ? 'hi' : undefined}>{v.title[lang]}</span>
+  </a>
+  {meta && <p class="small muted">{meta}</p>}
+</li>

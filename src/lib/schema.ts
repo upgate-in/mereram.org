@@ -8,8 +8,8 @@ import { youtubeUrl } from '@/lib/youtube';
 export const abs = (site: URL | string | undefined, path: string) =>
   new URL(withBase(path), site ?? 'https://mereram.org').toString();
 
-/** Only real profile pages: the YouTube link counts once the channel id is known. */
-const SAME_AS = [SITE.social.facebook, ...(SITE.social.youtubeChannelId ? [youtubeUrl] : [])];
+/** Real profile pages only. */
+const SAME_AS = [SITE.social.facebook, youtubeUrl];
 
 export function orgId(site?: URL) {
   return abs(site, '/#organization');

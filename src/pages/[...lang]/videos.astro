@@ -2,19 +2,21 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
+import VideoCard from '@/components/VideoCard.astro';
 import { SITE } from '@/config/site';
-import { ART } from '@/data/art';
 import { formatDate, langPaths, lp, t, type Lang } from '@/i18n';
-import { allVideos, uploadsPlaylist, youtubeUrl } from '@/lib/youtube';
+import { allVideos, playAllUrl, sections, youtubeUrl } from '@/lib/youtube';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
 const videos = await allVideos();
+const { series, bhajan, prasang, katha, other, short, old, latest } = sections(videos);
+const oldCount = old.reduce((n, [, list]) => n + list.length, 0);
 const title = hi ? "रवि जी 'समदर्शी' की रामकथा के वीडियो" : "Ram Katha videos of Ravi Ji 'Samdarshi'";
 const description = hi
-  ? 'यूट्यूब चैनल "मेरे राम समदर्शी" पर रवि जी \'समदर्शी\' की श्रीराम कथा, सुन्दरकाण्ड, भजन और प्रवचन के वीडियो देखिए।'
-  : "Watch Ravi Ji 'Samdarshi' tell the Shri Ram Katha, with Sundar Kand, bhajans and pravachan, from the YouTube channel “Mere Ram Samdarshi”.";
+  ? "रवि जी 'समदर्शी' के यूट्यूब चैनल के सारे वीडियो: आगरा, प्रयागराज, बरेली, एटा और उझानी की नौ दिन की श्रीराम कथा, भजन और प्रसंग।"
+  : "Every video from Ravi Ji 'Samdarshi' on YouTube: nine-day Shri Ram Kathas in Agra, Prayagraj, Bareilly, Etah and Ujhani, bhajans and stories.";
 const ld = videos
   .filter((v) => v.date)
   .map((v) => ({
@@ -27,61 +29,103 @@ const ld = videos
     embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
     contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
   }));
-const a = ART.bhai;
+const when = (w: string) => (w.length === 4 ? w : formatDate(lang, w, { day: false }));
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const grids = [
+  { id: 'bhajan', title: hi ? 'भजन' : 'Bhajans', list: bhajan, first: 9, more: hi ? 'बाक़ी भजन' : 'More bhajans' },
+  { id: 'prasang', title: hi ? 'कथा के प्रसंग' : 'Stories from the katha', list: prasang, first: 9, more: hi ? 'बाक़ी प्रसंग' : 'More stories' },
+  { id: 'aur-kathayen', title: hi ? 'और कथाएँ' : 'More kathas', list: [...katha, ...other], first: 6, more: hi ? 'बाक़ी वीडियो' : 'More videos' },
+  { id: 'chhote', title: hi ? 'छोटे वीडियो' : 'Short videos', list: short, first: 12, more: hi ? 'बाक़ी छोटे वीडियो' : 'More short videos' },
+].filter((g) => g.list.length);
 ---
 <BaseLayout lang={lang} dual title={title} fullTitle={title} description={description} jsonLd={ld}>
   <PageHero lang={lang} title={t(lang, 'videos')} lead={hi ? 'जो कथा छूट गई, यहाँ सुन लीजिए।' : 'Missed a katha? Listen to it here.'} crumbs={[{ name: t(lang, 'gallery'), href: lp(lang, '/gallery/') }, { name: t(lang, 'videos') }]} />
   <section class="section">
-    <div class="container">
-      {
-        uploadsPlaylist ? (
-          <>
-            <button class="yt yt-main" type="button" data-yt={`videoseries?list=${uploadsPlaylist}`} aria-label={hi ? 'चैनल की सारी कथाएँ चलाएँ' : 'Play every katha on the channel'}>
-              <img src={videos[0] ? `https://i.ytimg.com/vi/${videos[0].id}/hqdefault.jpg` : a.src} alt="" width="1280" height="720" decoding="async" />
-              <span class="yt-play" aria-hidden="true"><Icon name="youtube" size={34} /></span>
-            </button>
-            <div class="yt-note">
-              <p>{hi ? 'चैनल की सारी कथाएँ एक के बाद एक चलेंगी। कोई ख़ास वीडियो चुनना हो तो चलाने के बाद ऊपर दाईं ओर की सूची खोलिए।' : 'Every katha on the channel plays one after another. To pick one, start the player and open the list at its top right.'}</p>
-              <a class="btn btn-ink" href={`${youtubeUrl}/videos`} target="_blank" rel="noopener"><Icon name="youtube" /> {hi ? 'यूट्यूब पर चैनल' : 'The channel on YouTube'}</a>
+    <div class="container" data-videos>
+      <div class="yt-top">
+        <p>{hi ? `चैनल के सारे ${videos.length} वीडियो यहाँ हैं। पूरी कथा सुननी हो तो जगह चुनिए और पहले दिन से शुरू कीजिए।` : `All ${videos.length} videos of the channel are here. To hear a whole katha, choose a place and start from the first day.`}</p>
+        <div class="btn-row">
+          <a class="btn btn-saffron" href={youtubeUrl} target="_blank" rel="noopener"><Icon name="youtube" /> {hi ? 'यूट्यूब चैनल' : 'YouTube channel'}</a>
+          <a class="btn btn-ink" href={playAllUrl} target="_blank" rel="noopener">{hi ? 'सारे वीडियो लगातार चलाएँ' : 'Play everything in a row'}</a>
+        </div>
+        <nav aria-label={hi ? 'वीडियो के भाग' : 'Video sections'}>
+          <ul class="yt-jump">
+            <li><a href="#poori-katha">{hi ? 'पूरी कथा' : 'Whole kathas'}</a></li>
+            {grids.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+            {oldCount > 0 && <li><a href="#purane">{hi ? 'पुराने वीडियो' : 'Older videos'}</a></li>}
+          </ul>
+        </nav>
+      </div>
+
+      {latest.length > 0 && (
+        <>
+          <h2>{hi ? 'नए वीडियो' : 'Latest videos'}</h2>
+          <ul class="yt-list">{latest.map((v) => <VideoCard v={v} lang={lang} />)}</ul>
+        </>
+      )}
+
+      <h2 id="poori-katha">{hi ? 'पूरी कथा, दिन के हिसाब से' : 'Whole kathas, day by day'}</h2>
+      <p>{hi ? 'हर अंक कथा का एक दिन है। "ख" का मतलब है उसी दिन का दूसरा वीडियो।' : 'Each number is a day of the katha. “b” is a second video from the same day.'}</p>
+      <ul class="yt-list series">
+        {series.map((s) => (
+          <li class="vc" data-stage>
+            <a class="yt" href={watch(s.days[0].v.id)} data-yt={s.days[0].v.id} target="_blank" rel="noopener">
+              <span class="yt-box">
+                <img src={`https://i.ytimg.com/vi/${s.days[0].v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+                <span class="yt-play" aria-hidden="true"><Icon name="play" size={20} /></span>
+              </span>
+              <span class="vc-title">{s.place[lang]}</span>
+            </a>
+            {s.when && <p class="small muted">{when(s.when)}</p>}
+            <p class="days-label">{hi ? 'दिन चुनिए' : 'Choose a day'}</p>
+            <ol class="days">
+              {s.days.map(({ n, v }, i) => {
+                const again = i > 0 && s.days[i - 1].n === n;
+                return (
+                  <li>
+                    <a href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`${s.place[lang]}, ${hi ? 'दिन' : 'day'} ${n}${again ? (hi ? ', दूसरा वीडियो' : ', second video') : ''}, ${v.length}`} title={v.length}>
+                      {n}{again && <small>{hi ? 'ख' : 'b'}</small>}
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </li>
+        ))}
+      </ul>
+
+      {grids.map((g) => (
+        <>
+          <h2 id={g.id}>{g.title}</h2>
+          <ul class:list={['yt-list', { shorts: g.id === 'chhote' }]}>{g.list.slice(0, g.first).map((v) => <VideoCard v={v} lang={lang} />)}</ul>
+          {g.list.length > g.first && (
+            <details class="yt-more">
+              <summary>{g.more} ({g.list.length - g.first})</summary>
+              <ul class:list={['yt-list', { shorts: g.id === 'chhote' }]}>{g.list.slice(g.first).map((v) => <VideoCard v={v} lang={lang} />)}</ul>
+            </details>
+          )}
+        </>
+      ))}
+
+      {oldCount > 0 && (
+        <>
+          <h2 id="purane">{hi ? 'पुराने वीडियो, 2023' : 'Older videos, 2023'}</h2>
+          <p>{hi ? 'इन वीडियो का यूट्यूब पर कोई नाम नहीं है, सिर्फ़ तारीख़ है। हर तारीख़ के आगे वीडियो की लंबाई लिखी है।' : 'These videos have no name on YouTube, only a date. Each button shows how long the video is.'}</p>
+          <details class="yt-more">
+            <summary>{hi ? 'पुराने वीडियो खोलें' : 'Open the older videos'} ({oldCount})</summary>
+            <div data-stage class="old-stage">
+              <dl class="old">
+                {old.map(([day, list]) => (
+                  <div>
+                    <dt>{formatDate(lang, day)}</dt>
+                    {list.map((v) => <dd><a href={watch(v.id)} data-yt={v.id} target="_blank" rel="noopener" aria-label={`${formatDate(lang, day)}, ${v.length}`}>{v.length}</a></dd>)}
+                  </div>
+                ))}
+              </dl>
             </div>
-          </>
-        ) : (
-          <div class="split">
-            <img src={a.src} srcset={`${a.thumb} 640w, ${a.src} ${a.w}w`} sizes="(max-width: 860px) 90vw, 560px" width={a.w} height={a.h} alt={a.alt[lang]} class="folio" decoding="async" />
-            <div>
-              <h2>{hi ? `यूट्यूब पर "${SITE.social.youtubeName}"` : `“${SITE.social.youtubeName}” on YouTube`}</h2>
-              <p>
-                {hi
-                  ? 'रवि जी की कथा, सुन्दरकाण्ड, भजन और प्रवचन के वीडियो यूट्यूब और फ़ेसबुक पर हैं। नीचे के बटन से वहीं जाकर देखिए।'
-                  : 'Videos of Ravi Ji’s katha, Sundar Kand, bhajans and pravachan are on YouTube and Facebook. The buttons below take you there.'}
-              </p>
-              <div class="btn-row">
-                <a class="btn btn-saffron" href={youtubeUrl} target="_blank" rel="noopener"><Icon name="youtube" /> {hi ? 'यूट्यूब पर खोजें' : 'Find it on YouTube'}</a>
-                <a class="btn btn-ink" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> {hi ? 'फ़ेसबुक पेज' : 'Facebook page'}</a>
-              </div>
-            </div>
-          </div>
-        )
-      }
-      {
-        videos.length > 0 && (
-          <>
-            <h2 class="yt-head">{hi ? 'नए वीडियो' : 'Latest videos'}</h2>
-            <ul class="yt-list">
-              {videos.map((v) => (
-                <li>
-                  <button class="yt" type="button" data-yt={v.id} aria-label={`${hi ? 'चलाएँ' : 'Play'}: ${v.title[lang]}`}>
-                    <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
-                    <span class="yt-play" aria-hidden="true"><Icon name="youtube" size={26} /></span>
-                  </button>
-                  <h3>{v.title[lang]}</h3>
-                  {v.date && <p class="small muted">{formatDate(lang, v.date)}</p>}
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
+          </details>
+        </>
+      )}
     </div>
   </section>
   <section class="section section-sand">
@@ -95,97 +139,239 @@ const a = ART.bhai;
     </div>
   </section>
 </BaseLayout>
-<style>
-  .folio {
-    border: solid var(--sindoor);
-    border-width: 12px 0;
+<style is:global>
+  .yt-top > p {
+    max-width: 40em;
   }
-  .yt {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16/9;
-    border: 0;
-    padding: 0;
-    background: var(--kajal);
-    cursor: pointer;
-    overflow: hidden;
-  }
-  .yt-main {
-    border: solid var(--sindoor);
-    border-width: 12px 0;
-    aspect-ratio: auto;
-    height: min(660px, 56vw);
-  }
-  .yt img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .yt-play {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    padding: 0.7rem 1.1rem;
-    border-radius: var(--radius);
-    background: var(--sindoor);
-    color: #fff;
-    display: grid;
-  }
-  .yt :global(iframe) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .yt-note {
+  .yt-jump {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 1.2rem;
+    gap: 0.4rem 1.6rem;
+    margin: 1.8rem 0 0;
+    padding: 0;
   }
-  .yt-note p {
-    max-width: 40em;
-    margin: 0;
+  .yt-jump a {
+    display: inline-block;
+    padding: 0.4rem 0;
+    font-weight: 600;
   }
-  .yt-head {
-    margin-top: 3rem;
+  [data-videos] h2 {
+    margin-top: 3.6rem;
+    scroll-margin-top: 7rem;
   }
   .yt-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    grid-auto-flow: dense;
     gap: 2rem 1.4rem;
   }
-  .yt-list h3 {
-    font-family: var(--font-body);
+  .yt-list.shorts {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.6rem 1rem;
+  }
+  .vc p {
+    margin: 0.15rem 0 0;
+  }
+  .yt {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .yt-box {
+    position: relative;
+    display: block;
+    aspect-ratio: 16/9;
+    background: var(--kajal);
+    overflow: hidden;
+  }
+  .short .yt-box {
+    aspect-ratio: 9/16;
+  }
+  .yt-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .yt-play {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: grid;
+    padding: 0.5rem 0.7rem;
+    background: var(--sindoor);
+    color: #fff;
+  }
+  .vc-title {
+    display: block;
+    margin-top: 0.6rem;
     font-size: 1.08rem;
     font-weight: 600;
-    margin: 0.7rem 0 0.1rem;
+    line-height: 1.5;
   }
-  .yt-list p {
+  .yt:hover .vc-title {
+    color: var(--sindoor-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .series .vc-title {
+    font-size: 1.3rem;
+  }
+  .days-label {
+    font-weight: 600;
+  }
+  .days {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+  }
+  .days a,
+  .old a {
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    align-items: baseline;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--kajal);
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .days a:hover,
+  .old a:hover {
+    background: var(--haldi-pale);
+  }
+  .days a[aria-current],
+  .old a[aria-current] {
+    background: var(--sindoor);
+    border-color: var(--sindoor);
+    color: #fff;
+  }
+  .yt-more {
+    margin-top: 1.8rem;
+  }
+  .yt-more summary {
+    width: fit-content;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--kajal);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .yt-more[open] summary {
+    margin-bottom: 1.8rem;
+  }
+  .old {
     margin: 0;
+  }
+  .old > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid #cfd8dc;
+  }
+  .old dt {
+    flex: 0 0 9.5rem;
+    font-weight: 600;
+  }
+  .old dd {
+    margin: 0;
+  }
+  /* on a phone the picture stands beside the title, so the long lists stay short */
+  @media (max-width: 600px) {
+    .yt-list:not(.series, .shorts) {
+      gap: 1.1rem;
+    }
+    .yt-list:not(.series, .shorts) .vc:not(.playing) {
+      position: relative;
+      min-height: 5.2rem;
+      padding-left: 10rem;
+    }
+    .yt-list:not(.series, .shorts) .vc:not(.playing) .yt-box {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 9.2rem;
+    }
+    .yt-list:not(.series, .shorts) .vc-title {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+    .yt-list:not(.series, .shorts) .yt-play {
+      padding: 0.3rem 0.45rem;
+    }
+  }
+  /* the card that plays takes the whole row */
+  .playing {
+    grid-column: 1 / -1;
+  }
+  .playing > .yt .yt-box {
+    display: none;
+  }
+  .screen {
+    scroll-margin-top: 7rem;
+  }
+  .screen iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    max-height: 78vh;
+    border: 0;
+    background: var(--kajal);
+  }
+  .short .screen iframe {
+    width: min(100%, 44vh);
+    aspect-ratio: 9/16;
+  }
+  .screen a {
+    display: inline-block;
+    padding: 0.5rem 0;
   }
 </style>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((b) =>
-    b.addEventListener(
-      'click',
-      () => {
-        const f = document.createElement('iframe');
-        const v = b.dataset.yt!;
-        f.src = `https://www.youtube-nocookie.com/embed/${v}${v.includes('?') ? '&' : '?'}autoplay=1&rel=0`;
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        f.allowFullscreen = true;
-        f.title = b.getAttribute('aria-label') || 'YouTube';
-        b.replaceChildren(f);
-      },
-      { once: true },
-    ),
-  );
+  const box = document.querySelector<HTMLElement>('[data-videos]');
+  const hi = document.documentElement.lang === 'hi';
+  let playing: HTMLElement | null = null;
+  const stop = () => {
+    playing?.classList.remove('playing');
+    playing?.querySelector('.screen')?.remove();
+    playing?.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  };
+  box?.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt]');
+    // without a plain click (new tab, middle button) the link simply opens YouTube
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    const stage = a.closest<HTMLElement>('[data-stage]')!;
+    e.preventDefault();
+    stop();
+    const screen = document.createElement('div');
+    screen.className = 'screen';
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.title = a.getAttribute('aria-label') || a.textContent!.trim();
+    const link = document.createElement('a');
+    link.href = a.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = hi ? 'यूट्यूब पर खोलें' : 'Open on YouTube';
+    screen.append(f, link);
+    stage.prepend(screen);
+    stage.classList.add('playing');
+    // the picture of a katha plays its first day, so mark that day
+    [...stage.querySelectorAll('.days a, .old a')].find((x) => (x as HTMLElement).dataset.yt === a.dataset.yt)?.setAttribute('aria-current', 'true');
+    playing = stage;
+    screen.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 </script>

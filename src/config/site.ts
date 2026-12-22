@@ -50,16 +50,12 @@ export const SITE = {
 
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61571865200458',
-    // Replace with the channel URL (e.g. https://www.youtube.com/@handle) once confirmed.
-    youtube: 'https://www.youtube.com/results?search_query=%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87+%E0%A4%B0%E0%A4%BE%E0%A4%AE+%E0%A4%B8%E0%A4%AE%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A5%80',
+    youtube: 'https://www.youtube.com/@mereramsamdarshi',
     // Replace with the X/Twitter profile URL once confirmed.
     x: 'https://x.com/search?q=%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%B8%E0%A4%AE%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A5%80',
     youtubeName: 'मेरे राम समदर्शी',
-    /**
-     * YouTube channel id (starts with UC…, see youtube.com/account_advanced). Once it is set, the
-     * videos page plays every upload of the channel and new kathas appear there by themselves.
-     */
-    youtubeChannelId: '' as string,
+    /** The id behind the channel address above (starts with UC…). New uploads are read with it. */
+    youtubeChannelId: 'UCakSkUuiJGbVlO3UtNysMlA',
   },
 
   /** Paste your Google Search Console / Bing verification codes here. */
