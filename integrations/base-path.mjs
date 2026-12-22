@@ -2,7 +2,7 @@
 //
 // On GitHub Pages without a custom domain the site is served from a sub-folder
 // (https://user.github.io/ramkatha/), but the code writes links as '/blog/'. Astro adds
-// the base only to its own assets, so after the build this rewrites href, src, srcset,
+// the base only to its own assets, so after the build this rewrites href, src, srcset, imagesrcset,
 // action, poster and CSS url() values that start with a single '/'.
 // With no base (a site on its own domain) it does nothing.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,7 @@ export function makeRewriter(base) {
   const root = `\\/(?!\\/|${seg}(?:\\/|["')\\s]|$))`;
   const attr = new RegExp(`(\\s(?:href|src|action|formaction|poster)=["']?)${root}`, 'g');
   const cssUrl = new RegExp(`(url\\(\\s*["']?)${root}`, 'g');
-  const srcset = /(\ssrcset=)(["'])([^"']*)\2/g;
+  const srcset = /(\s(?:image)?srcset=)(["'])([^"']*)\2/g;
   const fix = (u) => (u.startsWith('/') && !u.startsWith('//') && !u.startsWith(base + '/') ? base + u : u);
   return {
     html: (s) =>

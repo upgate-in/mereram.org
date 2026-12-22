@@ -36,7 +36,7 @@ function target(path) {
 }
 
 const ATTR = /\s(?:href|src|action|formaction|poster)=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))/g;
-const SRCSET = /\ssrcset=(?:"([^"]*)"|'([^']*)')/g;
+const SRCSET = /\s(?:image)?srcset=(?:"([^"]*)"|'([^']*)')/g;
 const CSSURL = /url\(\s*["']?([^"')\s]+)/g;
 
 const problems = new Map(); // message -> [files]
