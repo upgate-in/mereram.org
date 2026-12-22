@@ -46,9 +46,9 @@ const info = [
   counts.s ? `${counts.s} सोरठा` : '',
   counts.ch ? `${counts.ch} छंद` : '',
   counts.sh ? `${counts.sh} श्लोक` : '',
-].filter(Boolean).join(' · ');
-const fullTitle = `${kandHi} ${labelHi}: ${firstShort} — अर्थ सहित | ${kandEn} ${labelEn}`;
-const description = `${first}… श्रीरामचरितमानस ${kandHi} ${labelHi} — मूल पाठ, IAST, अंग्रेज़ी अर्थ, शब्दार्थ व टीका। ${plain(kandEn)} ${labelEn} with English meaning: ${plain(enFirst).slice(0, 110)}`;
+].filter(Boolean).join(', ');
+const fullTitle = `${kandHi} ${labelHi}: ${firstShort} अर्थ सहित | ${kandEn} ${labelEn}`;
+const description = `${first}… श्रीरामचरितमानस ${kandHi} ${labelHi}: मूल पाठ, IAST, अंग्रेज़ी अर्थ, शब्दार्थ व टीका। ${plain(kandEn)} ${labelEn} with English meaning: ${plain(enFirst).slice(0, 110)}`;
 const url = abs(Astro.site, `/ramcharitmanas/${kand}/${manasGroupSlug(g.id)}/`);
 const ld = graph({
   '@type': 'CreativeWork',
@@ -61,19 +61,19 @@ const ld = graph({
 const unitLabel = (u: ManasGroup['units'][number]) => {
   const L = UNIT_LABEL[u.t];
   if (u.t === 'c') return `${L.hi}`;
-  if (u.t === 'ch') return `${L.hi}${u.ch ? ' · ' + u.ch : ''}`;
+  if (u.t === 'ch') return `${L.hi}${u.ch ? ', ' + u.ch : ''}`;
   return `${L.hi}${u.no ? ' ' + u.no : ''}`;
 };
 const cls = (t: string) => (t === 'd' ? 'doha' : t === 's' ? 'sortha' : t === 'ch' ? 'chhand' : t === 'sh' ? 'shlok' : 'chaupai');
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={fullTitle} title={`${kandHi} ${labelHi}`} description={description} image="/images/og/manas-hi.jpg" type="article" jsonLd={ld}>
-  <PageHero lang="hi" title={`${kandHi} — ${labelHi}`} eyebrow={`श्रीरामचरितमानस · ${kandEn} ${labelEn}`} bgWord="मानस" crumbs={[{ name: 'श्रीरामचरितमानस', href: '/ramcharitmanas/' }, { name: kandHi, href: `/ramcharitmanas/${kand}/` }, { name: labelHi }]} />
+  <PageHero lang="hi" title={`${kandHi}, ${labelHi}`} sub={`श्रीरामचरितमानस, ${kandEn} ${labelEn}`} crumbs={[{ name: 'श्रीरामचरितमानस', href: '/ramcharitmanas/' }, { name: kandHi, href: `/ramcharitmanas/${kand}/` }, { name: labelHi }]} />
   <section class="section" style="padding-top:1.6rem">
     <div class="container reader">
       {
         section && (
           <div class="notice" style="margin-bottom:1rem">
-            <strong lang="en">{sectionStart ? '' : 'प्रसंग · '}{section.title}</strong>
+            <strong lang="en">{sectionStart ? '' : 'प्रसंग: '}{section.title}</strong>
             {sectionStart && <p lang="en" style="margin:.35rem 0 0">{section.summary}</p>}
           </div>
         )
@@ -89,13 +89,13 @@ const cls = (t: string) => (t === 'd' ? 'doha' : t === 's' ? 'sortha' : t === 'c
               {tr?.iast && <p class="verse-iast" lang="sa-Latn">{iastFmt(tr.iast)}</p>}
               {tr?.en && (
                 <div class="verse-en" lang="en">
-                  <span class="lbl">Meaning{tr.who ? ` · ${tr.who}` : ''}</span>
+                  <span class="lbl">Meaning{tr.who ? `, ${tr.who}` : ''}</span>
                   <p>{tr.en}</p>
                 </div>
               )}
               {(tr?.sp || tr?.cm?.length || tr?.w?.length) && (
                 <details>
-                  <summary>शब्दार्थ, भाव और टीका · Words, reflection & commentary</summary>
+                  <summary>शब्दार्थ, भाव और टीका (Words, reflection and commentary)</summary>
                   <div lang="en">
                     {tr?.w?.length ? (
                       <div class="words">
@@ -108,13 +108,13 @@ const cls = (t: string) => (t === 'd' ? 'doha' : t === 's' ? 'sortha' : t === 'c
                     ) : null}
                     {tr?.sp && (
                       <p class="cm">
-                        <span class="src">Reflection — </span>
+                        <span class="src">Reflection: </span>
                         {tr.sp.replace(/\*/g, '')}
                       </p>
                     )}
                     {tr?.cm?.map(([src, text]) => (
                       <p class="cm">
-                        <span class="src">{src} — </span>
+                        <span class="src">{src}: </span>
                         {text.replace(/\*/g, '')}
                       </p>
                     ))}
@@ -128,19 +128,19 @@ const cls = (t: string) => (t === 'd' ? 'doha' : t === 's' ? 'sortha' : t === 'c
       <nav class="reader-nav" aria-label="पाठ क्रम" data-pagefind-ignore>
         {prev && (
           <a href={`/ramcharitmanas/${prev.kand}/${manasGroupSlug(prev.id)}/`} rel="prev">
-            <span class="lbl">← पिछला</span>
-            {prev.kand !== kand ? prev.kandHi + ' · ' : ''}{manasGroupLabel(prev.id, 'hi')}
+            <span class="lbl">पिछला</span>
+            {prev.kand !== kand ? prev.kandHi + ', ' : ''}{manasGroupLabel(prev.id, 'hi')}
           </a>
         )}
         {next && (
           <a class="next" href={`/ramcharitmanas/${next.kand}/${manasGroupSlug(next.id)}/`} rel="next">
-            <span class="lbl">अगला →</span>
-            {next.kand !== kand ? next.kandHi + ' · ' : ''}{manasGroupLabel(next.id, 'hi')}
+            <span class="lbl">अगला</span>
+            {next.kand !== kand ? next.kandHi + ', ' : ''}{manasGroupLabel(next.id, 'hi')}
           </a>
         )}
       </nav>
       <div class="btn-row center" data-pagefind-ignore>
-        <a class="btn btn-outline btn-sm" href={`/ramcharitmanas/${kand}/`}><Icon name="book" /> {kandHi} — सभी दोहे</a>
+        <a class="btn btn-outline btn-sm" href={`/ramcharitmanas/${kand}/`}><Icon name="book" /> {kandHi} के सभी दोहे</a>
         <a class="btn btn-light btn-sm" href="/daily-chaupai/">आज की चौपाई</a>
         <a class="btn btn-saffron btn-sm" href="/book-katha/"><Icon name="calendar" /> कथा बुक करें</a>
       </div>

@@ -16,7 +16,7 @@ const { lang, item, compact = false } = Astro.props;
 const c = item ?? chaupaiForDay();
 const hi = lang === 'hi';
 const heading = Astro.props.heading ?? (hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥");
-const src = `${hi ? 'श्रीरामचरितमानस' : 'Shri Ramcharitmanas'} — ${hi ? c.kh : c.ke}, ${groupLabel(c.g, lang)}`;
+const src = `${hi ? 'श्रीरामचरितमानस' : 'Shri Ramcharitmanas'}, ${hi ? c.kh : c.ke}, ${groupLabel(c.g, lang)}`;
 const strings = {
   heading: hi ? '॥ आज की चौपाई ॥' : "॥ Today's Chaupai ॥",
   person: hi ? "रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi'",
@@ -41,11 +41,11 @@ const strings = {
     <a href={readerHref(c)} data-src>{src}</a>
   </p>
   <div class="chaupai-actions">
-    <button class="btn btn-saffron btn-sm" type="button" data-share-image><Icon name="image" /> {hi ? 'चित्र के रूप में साझा करें' : 'Share as image'}</button>
-    <button class="btn btn-outline btn-sm" type="button" data-download><Icon name="download" /> {hi ? 'डाउनलोड' : 'Download'}</button>
+    <button class="btn btn-saffron btn-sm" type="button" data-share-image><Icon name="image" /> {hi ? 'चित्र बनाकर भेजें' : 'Share as a picture'}</button>
+    {!compact && <button class="btn btn-outline btn-sm" type="button" data-download><Icon name="download" /> {hi ? 'डाउनलोड' : 'Download'}</button>}
     <a class="btn btn-wa btn-sm" href="#" target="_blank" rel="noopener" data-wa><Icon name="whatsapp" /> WhatsApp</a>
-    <button class="btn btn-outline btn-sm" type="button" data-copy><Icon name="copy" /> {hi ? 'कॉपी' : 'Copy'}</button>
-    {compact && <a class="btn btn-light btn-sm" href={lp(lang, '/daily-chaupai/')}>{hi ? 'और चौपाइयाँ' : 'More chaupais'} <Icon name="arrow-right" size={16} /></a>}
+    {!compact && <button class="btn btn-outline btn-sm" type="button" data-copy><Icon name="copy" /> {hi ? 'कॉपी' : 'Copy'}</button>}
+    {compact && <a class="btn btn-ink btn-sm" href={lp(lang, '/daily-chaupai/')}>{hi ? 'और चौपाइयाँ' : 'More chaupais'}</a>}
   </div>
 </article>
 
@@ -70,8 +70,8 @@ const strings = {
     const S = JSON.parse(card.dataset.strings || '{}');
     let cur: C | null = null;
 
-    const srcLabel = (c: C) => `${S.manas} — ${hi ? c.kh : c.ke}, ${grp(c.g, hi)}`;
-    const text = (c: C) => `${S.shareText}\n\n${c.l.join('\n')}\n\n${hi ? c.hi : c.en}\n— ${srcLabel(c)}\n\n${location.origin}${S.url}`;
+    const srcLabel = (c: C) => `${S.manas}, ${hi ? c.kh : c.ke}, ${grp(c.g, hi)}`;
+    const text = (c: C) => `${S.shareText}\n\n${c.l.join('\n')}\n\n${hi ? c.hi : c.en}\n(${srcLabel(c)})\n\n${location.origin}${S.url}`;
     function setWa(c: C) {
       const a = card.querySelector<HTMLAnchorElement>('[data-wa]');
       if (a) a.href = `https://wa.me/?text=${encodeURIComponent(text(c))}`;
@@ -150,7 +150,7 @@ const strings = {
       const btn = e.currentTarget as HTMLButtonElement;
       await navigator.clipboard?.writeText(text(cur!)).catch(() => {});
       const old = btn.innerHTML;
-      btn.textContent = S.copied + ' ✓';
+      btn.textContent = S.copied;
       setTimeout(() => (btn.innerHTML = old), 1600);
     });
   });

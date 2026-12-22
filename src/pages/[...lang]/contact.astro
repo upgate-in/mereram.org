@@ -6,52 +6,51 @@ import Icon from '@/components/Icon.astro';
 import { SITE } from '@/config/site';
 import { langPaths, lp, t, type Lang } from '@/i18n';
 import { graph, organizationSchema } from '@/lib/schema';
+import { youtubeUrl } from '@/lib/youtube';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? 'संपर्क — मेरे राम सेवा आश्रम, उझानी (बदायूँ)' : 'Contact — Mere Ram Seva Ashram, Ujhani (Budaun)';
+const title = hi ? 'संपर्क: मेरे राम सेवा आश्रम, उझानी (बदायूँ)' : 'Contact Mere Ram Seva Ashram, Ujhani (Budaun)';
 const description = hi
-  ? "रवि जी 'समदर्शी' एवं मेरे राम सेवा संस्थान से संपर्क करें — फ़ोन/व्हाट्सऐप +91 94110 48839, पता: मेरे राम सेवा आश्रम, बाईपास, बदायूँ रोड, उझानी, बदायूँ (उ.प्र.) 243639।"
-  : "Contact Ravi Ji 'Samdarshi' and Mere Ram Seva Sansthan — phone/WhatsApp +91 94110 48839; Mere Ram Seva Ashram, Bypass, Budaun Road, Ujhani, Budaun (UP) 243639.";
+  ? "रवि जी 'समदर्शी' और मेरे राम सेवा संस्थान से बात करें। फ़ोन और व्हाट्सऐप +91 94110 48839। पता: बाईपास, बदायूँ रोड, उझानी, बदायूँ (उ.प्र.) 243639।"
+  : "Reach Ravi Ji 'Samdarshi' and Mere Ram Seva Sansthan by phone or WhatsApp on +91 94110 48839, or visit the ashram on the Budaun Road bypass, Ujhani, Budaun (UP) 243639.";
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Budaun, Uttar Pradesh 243639')}&output=embed`;
 ---
 <BaseLayout lang={lang} dual title={title} description={description} jsonLd={graph({ '@type': 'ContactPage', about: organizationSchema(lang, Astro.site) })}>
-  <PageHero lang={lang} title={t(lang, 'contactUs')} lead={hi ? 'कथा, सेवा प्रकल्प या किसी भी जानकारी के लिए हमसे जुड़ें।' : 'Get in touch about a katha, our seva projects or anything else.'} bgWord="संपर्क" crumbs={[{ name: t(lang, 'contactUs') }]} />
+  <PageHero lang={lang} title={t(lang, 'contactUs')} lead={hi ? 'कथा करानी हो, सेवा में जुड़ना हो या बस कुछ पूछना हो, फ़ोन कर लीजिए।' : 'To host a katha, join the seva or just ask something, give us a call.'} crumbs={[{ name: t(lang, 'contactUs') }]} />
   <section class="section">
-    <div class="container grid grid-3">
-      <a class="card hoverable" href={`tel:${SITE.phone}`}><div class="card-body center">
-        <div class="seva-icon" style="margin-inline:auto"><Icon name="phone" size={28} /></div>
-        <h3>{hi ? 'फ़ोन' : 'Phone'}</h3><p><strong>{SITE.phoneDisplay}</strong></p>
-      </div></a>
-      <a class="card hoverable" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><div class="card-body center">
-        <div class="seva-icon" style="margin-inline:auto"><Icon name="whatsapp" size={28} /></div>
-        <h3>WhatsApp</h3><p><strong>{SITE.phoneDisplay}</strong></p>
-      </div></a>
-      <a class="card hoverable" href={SITE.mapsUrl} target="_blank" rel="noopener"><div class="card-body center">
-        <div class="seva-icon" style="margin-inline:auto"><Icon name="pin" size={28} /></div>
-        <h3>{hi ? 'पता' : 'Address'}</h3><p>{SITE.address[lang]}</p>
-      </div></a>
-    </div>
-  </section>
-  <section class="section section-warm">
-    <div class="container split">
-      <div class="card"><div class="card-body" style="padding:clamp(1.2rem,3vw,2rem)">
-        <h2 style="margin-top:0">{hi ? 'संदेश भेजें' : 'Send a message'}</h2>
+    <div class="container split" style="align-items:start">
+      <div>
+        <h2>{hi ? 'फ़ोन और पता' : 'Phone and address'}</h2>
+        <ul class="rows">
+          <li>
+            <p class="kab">{hi ? 'फ़ोन' : 'Phone'}</p>
+            <p><strong><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></strong></p>
+          </li>
+          <li>
+            <p class="kab">{hi ? 'व्हाट्सऐप' : 'WhatsApp'}</p>
+            <p><strong><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">{SITE.phoneDisplay}</a></strong></p>
+          </li>
+          <li>
+            <p class="kab">{hi ? 'आश्रम' : 'Ashram'}</p>
+            <div>
+              <p>{SITE.address[lang]}</p>
+              <p><a href={SITE.mapsUrl} target="_blank" rel="noopener">{hi ? 'गूगल मैप पर रास्ता देखें' : 'Directions on Google Maps'}</a></p>
+            </div>
+          </li>
+        </ul>
+        <div class="btn-row" style="margin-top:1.6rem">
+          <a class="btn btn-ink" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
+          <a class="btn btn-ink" href={youtubeUrl} target="_blank" rel="noopener"><Icon name="youtube" /> YouTube</a>
+        </div>
+      </div>
+      <div>
+        <h2>{hi ? 'संदेश लिखें' : 'Write to us'}</h2>
         <BookingForm lang={lang} idp="ct" mode="contact" />
-        <p class="small" style="margin-top:1rem">{hi ? 'कथा बुक करनी है?' : 'Want to book a katha?'} <a href={lp(lang, '/book-katha/')}>{t(lang, 'bookKatha')} →</a></p>
-      </div></div>
-      <div class="card"><iframe title={hi ? 'उझानी, बदायूँ का नक्शा' : 'Map of Ujhani, Budaun'} src={mapSrc} width="100%" height="460" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container center">
-      <h2>{t(lang, 'followUs')}</h2>
-      <div class="btn-row center">
-        <a class="btn btn-outline" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
-        <a class="btn btn-outline" href={SITE.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" /> YouTube — {SITE.social.youtubeName}</a>
-        <a class="btn btn-outline" href={SITE.social.x} target="_blank" rel="noopener"><Icon name="x" /> X / Twitter</a>
+        <p style="margin-top:1rem">{hi ? 'कथा की तारीख़ लेनी है तो ' : 'To ask for katha dates, use the '}<a href={lp(lang, '/book-katha/')}>{hi ? 'बुकिंग का फ़ॉर्म' : 'booking form'}</a>{hi ? ' भरिए।' : '.'}</p>
       </div>
     </div>
   </section>
+  <iframe title={hi ? 'उझानी, बदायूँ का नक्शा' : 'Map of Ujhani, Budaun'} src={mapSrc} width="100%" height="420" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </BaseLayout>

@@ -11,8 +11,8 @@ export function getStaticPaths() {
 }
 const { k, i } = Astro.props as { k: ValmikiIndexKand; i: number };
 const total = k.sargas.reduce((m, s) => m + s.count, 0);
-const title = `वाल्मीकि रामायण ${k.hi} — सभी ${k.sargas.length} सर्ग अर्थ सहित | Valmiki Ramayana ${k.en}`;
-const description = `श्रीमद् वाल्मीकि रामायण का ${k.hi} (${k.en}) — ${k.sargas.length} सर्ग, ${total} श्लोक, संस्कृत मूल, IAST और अंग्रेज़ी अनुवाद सहित। ${k.summary.slice(0, 120)}…`;
+const title = `वाल्मीकि रामायण ${k.hi}: सभी ${k.sargas.length} सर्ग अर्थ सहित | Valmiki Ramayana ${k.en}`;
+const description = `श्रीमद् वाल्मीकि रामायण का ${k.hi} (${k.en}): ${k.sargas.length} सर्ग, ${total} श्लोक, संस्कृत मूल, IAST और अंग्रेज़ी अनुवाद सहित। ${k.summary.slice(0, 120)}…`;
 const ld = graph({
   '@type': 'Chapter',
   name: `${k.hi} (${k.en})`,
@@ -25,13 +25,13 @@ const prev = i > 0 ? valmikiIndex().find((x) => x.slug === VALMIKI_ORDER[i - 1])
 const next = i < VALMIKI_ORDER.length - 1 ? valmikiIndex().find((x) => x.slug === VALMIKI_ORDER[i + 1]) : undefined;
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={title} title={k.hi} description={description} image="/images/og/valmiki-hi.jpg" type="book" jsonLd={ld}>
-  <PageHero lang="hi" title={k.hi} eyebrow={`वाल्मीकि रामायण · ${k.en}`} bgWord="रामायण" crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: k.hi }]}>
-    <a class="btn btn-saffron" href={`/valmiki-ramayan/${k.slug}/sarga-1/`}>सर्ग १ से पढ़ें · Start with Sarga 1</a>
+  <PageHero lang="hi" title={k.hi} sub={`वाल्मीकि रामायण, ${k.en}`} crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: k.hi }]}>
+    <a class="btn btn-saffron" href={`/valmiki-ramayan/${k.slug}/sarga-1/`}>पहले सर्ग से पढ़ें (Start with Sarga 1)</a>
   </PageHero>
   <section class="section">
     <div class="container" style="max-width:1000px">
       <p lang="en" class="lead" style="font-size:1.05rem">{k.summary}</p>
-      <p class="small muted">{hiNum(k.sargas.length)} सर्ग · {total.toLocaleString('en-IN')} श्लोक</p>
+      <p class="small muted">{hiNum(k.sargas.length)} सर्ग, {total.toLocaleString('en-IN')} श्लोक</p>
       <ol class="sarga-list">
         {
           k.sargas.map((s) => (
@@ -46,8 +46,8 @@ const next = i < VALMIKI_ORDER.length - 1 ? valmikiIndex().find((x) => x.slug ==
         }
       </ol>
       <nav class="reader-nav" aria-label="काण्ड">
-        {prev && <a href={`/valmiki-ramayan/${prev.slug}/`}><span class="lbl">← पिछला काण्ड</span>{prev.hi}</a>}
-        {next && <a class="next" href={`/valmiki-ramayan/${next.slug}/`}><span class="lbl">अगला काण्ड →</span>{next.hi}</a>}
+        {prev && <a href={`/valmiki-ramayan/${prev.slug}/`}><span class="lbl">पिछला काण्ड</span>{prev.hi}</a>}
+        {next && <a class="next" href={`/valmiki-ramayan/${next.slug}/`}><span class="lbl">अगला काण्ड</span>{next.hi}</a>}
       </nav>
       <ScriptureNote kind="valmiki" />
     </div>

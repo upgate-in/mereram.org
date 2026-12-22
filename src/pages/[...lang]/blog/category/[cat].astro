@@ -21,7 +21,7 @@ const all = await postsFor(lang);
 const counts = all.reduce<Record<string, number>>((a, p) => ((a[p.data.category] = (a[p.data.category] ?? 0) + 1), a), {});
 const cat = CATEGORIES[c];
 const posts = all.filter((p) => p.data.category === c);
-const title = hi ? `${cat.label.hi} — लेख व कथाएँ | कथा सागर` : `${cat.label.en} — articles and stories | Katha Sagar`;
+const title = hi ? `${cat.label.hi} के लेख और कहानियाँ | कथा सागर` : `${cat.label.en}: articles and stories | Katha Sagar`;
 ---
 <BaseLayout lang={lang} dual fullTitle={title} title={cat.label[lang]} description={`${cat.intro[lang]} ${hi ? `${posts.length} लेख।` : `${posts.length} articles.`}`} image={`/images/og/blog-${c}-${lang}.jpg`}>
   <BlogList lang={lang} posts={posts} page={1} pages={1} base={`/blog/category/${c}/`} category={c} counts={counts} total={all.length} />

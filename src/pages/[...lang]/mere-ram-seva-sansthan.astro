@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import SevaGrid from '@/components/SevaGrid.astro';
+import SevaGanga from '@/components/SevaGanga.astro';
 import Icon from '@/components/Icon.astro';
 import { SITE } from '@/config/site';
 import { langPaths, lp, t, type Lang } from '@/i18n';
@@ -10,14 +10,14 @@ import { graph, organizationSchema } from '@/lib/schema';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? 'मेरे राम सेवा संस्थान, उझानी (बदायूँ) — सेवा प्रकल्प' : 'Mere Ram Seva Sansthan, Ujhani (Budaun) — Seva Projects';
+const title = hi ? 'मेरे राम सेवा संस्थान, उझानी (बदायूँ): आठ सेवा कार्य' : 'Mere Ram Seva Sansthan, Ujhani (Budaun): eight seva projects';
 const description = hi
-  ? 'मेरे राम सेवा संस्थान (उत्तर प्रदेश) — सेवा और संस्कार को समर्पित। देवी यज्ञ हवन, सुन्दरकाण्ड, कथा प्रवचन, निशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, होम्योपैथिक चिकित्सालय और पुस्तकालय।'
-  : 'Mere Ram Seva Sansthan (Uttar Pradesh) — dedicated to service and sanskar: Devi Yagya Havan, Sundar Kand, katha, a free education centre, blood donation, yoga, a homeopathic clinic and a library.';
+  ? 'उझानी के मेरे राम सेवा संस्थान में हर मंगलवार सुन्दरकाण्ड, हर पूर्णिमा हवन, बच्चों की निःशुल्क पढ़ाई, रक्तदान, ध्यान योग, होम्योपैथिक चिकित्सालय और पुस्तकालय चलते हैं।'
+  : 'Mere Ram Seva Sansthan in Ujhani runs a Tuesday Sundar Kand, a full-moon havan, free classes for children, blood donation, yoga, a homeopathic clinic and a library.';
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Budaun, Uttar Pradesh 243639')}&output=embed`;
 ---
 <BaseLayout lang={lang} dual title={title} description={description} image="/images/banner-mere-ram-seva-sansthan.jpg" jsonLd={graph(organizationSchema(lang, Astro.site))}>
-  <PageHero lang={lang} title={SITE.org[lang]} lead={`${SITE.motto[lang]} — ${SITE.tagline[lang]}`} bgWord="सेवा" crumbs={[{ name: t(lang, 'about') }, { name: SITE.org[lang] }]} />
+  <PageHero lang={lang} title={SITE.org[lang]} lead={SITE.tagline[lang]} crumbs={[{ name: t(lang, 'about') }, { name: SITE.org[lang] }]} />
 
   <section class="section">
     <div class="container split" style="align-items:center">
@@ -25,15 +25,15 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Buda
         {
           hi ? (
             <>
-              <p class="lead">मेरे राम सेवा संस्थान की स्थापना श्रीराम कथा वाचक रवि जी 'समदर्शी' ने की। संस्थान का केंद्र उझानी (बदायूँ) में बदायूँ रोड बाईपास पर स्थित मेरे राम सेवा आश्रम है।</p>
-              <p>संस्थान का विश्वास है कि राम कथा का फल सेवा है। जैसे गंगा जहाँ से बहती है वहाँ जीवन देती है, वैसे ही कथा से जागी श्रद्धा समाज में सेवा बनकर बहे — इसी भाव से संस्थान "कथा से सेवा की गंगा" का संकल्प लेकर कार्य करता है।</p>
-              <p>मानस कहता है — <em>"पर हित सरिस धर्म नहिं भाई।"</em> दूसरों की भलाई के समान कोई धर्म नहीं। संस्थान के आठ सेवा प्रकल्प इसी धर्म का व्यावहारिक रूप हैं।</p>
+              <p class="lead">मेरे राम सेवा संस्थान की स्थापना कथा वाचक रवि जी 'समदर्शी' ने की। इसका आश्रम उझानी में बदायूँ रोड बाईपास पर है।</p>
+              <p>गंगा जहाँ से गुज़रती है, वहाँ खेत हरे हो जाते हैं। संस्थान मानता है कि कथा का असर भी ऐसा ही होना चाहिए: सुनने वालों के मन में जो श्रद्धा जागे, वह किसी बच्चे की पढ़ाई, किसी मरीज़ की दवा या किसी ज़रूरतमंद के रक्त के काम आए।</p>
+              <p>मानस में लिखा है, <em>"पर हित सरिस धर्म नहिं भाई।"</em> दूसरे की भलाई से बड़ा कोई धर्म नहीं।</p>
             </>
           ) : (
             <>
-              <p class="lead">Mere Ram Seva Sansthan was founded by Shri Ram Katha vachak Ravi Ji 'Samdarshi'. Its centre is Mere Ram Seva Ashram on the Budaun Road bypass in Ujhani (Budaun).</p>
-              <p>The Sansthan believes that the fruit of Ram Katha is seva. As the Ganga gives life wherever it flows, the devotion awakened by katha should flow into society as service — this is the resolve behind its motto, “from katha flows the Ganga of seva”.</p>
-              <p>The Manas says: <em>“para hita sarisa dharma nahiṃ bhāī”</em> — there is no dharma equal to doing good to others. The Sansthan’s eight seva projects are that dharma put into practice.</p>
+              <p class="lead">Mere Ram Seva Sansthan was founded by katha vachak Ravi Ji 'Samdarshi'. Its ashram is on the Budaun Road bypass in Ujhani.</p>
+              <p>Where the Ganga passes, the fields turn green. The Sansthan believes a katha should work the same way: the faith it wakes should end up as a child’s lesson, a patient’s medicine or a unit of blood for someone who needs it.</p>
+              <p>The Manas says, <em>“para hita sarisa dharma nahiṃ bhāī”</em>. There is no dharma greater than doing good to others.</p>
             </>
           )
         }
@@ -48,11 +48,9 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Buda
   <section class="section section-warm" id="seva">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">{SITE.orgState[lang]}</div>
-        <h2>{hi ? 'आठ सेवा प्रकल्प' : 'Eight seva projects'}</h2>
-        <div class="ornament"></div>
+        <h2>{hi ? 'आठ सेवा कार्य' : 'Eight seva projects'}</h2>
       </div>
-      <SevaGrid lang={lang} detailed />
+      <SevaGanga lang={lang} />
     </div>
   </section>
 
@@ -60,7 +58,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent('Ujhani, Buda
     <div class="container split">
       <div>
         <h2>{hi ? 'सेवा में जुड़ें' : 'Join the seva'}</h2>
-        <p>{hi ? 'रक्तदाता के रूप में पंजीकरण, बच्चों को पढ़ाने में समय देना, पुस्तकालय के लिए पुस्तकें, हवन या सुन्दरकाण्ड में सहभागिता — किसी भी रूप में आप संस्थान से जुड़ सकते हैं।' : 'Register as a blood donor, give time to teach children, donate books to the library, or take part in the havan and Sundar Kand — you can join the Sansthan in many ways.'}</p>
+        <p>{hi ? 'रक्तदाता बनिए, बच्चों को पढ़ाइए, पुस्तकालय को किताबें दीजिए, या मंगलवार को सुन्दरकाण्ड में आकर बैठिए। बस एक फ़ोन कर दीजिए।' : 'Become a blood donor, teach the children, give books to the library, or simply come and sit in the Tuesday Sundar Kand. One phone call is enough.'}</p>
         <ul class="footer-contact" style="color:inherit">
           <li><a href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a></li>
           <li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a></li>

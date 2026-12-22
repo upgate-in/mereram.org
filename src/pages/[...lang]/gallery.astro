@@ -11,46 +11,46 @@ import { withBase } from '@/lib/base';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? "फ़ोटो गैलरी — श्रीराम कथा, सेवा प्रकल्प व आश्रम | रवि जी 'समदर्शी'" : "Photo gallery — Shri Ram Katha, seva projects and the ashram | Ravi Ji 'Samdarshi'";
+const title = hi ? "फ़ोटो गैलरी: रवि जी 'समदर्शी' की कथा और रामायण के पुराने चित्र" : "Photo gallery: Ravi Ji 'Samdarshi' and old Ramayana paintings";
 const description = hi
-  ? "रवि जी 'समदर्शी' की श्रीराम कथाओं, मेरे राम सेवा संस्थान के सेवा प्रकल्पों और आश्रम की तस्वीरें।"
-  : "Photos from Ravi Ji 'Samdarshi''s Shri Ram Kathas, the seva projects of Mere Ram Seva Sansthan and the ashram at Ujhani.";
+  ? "रवि जी 'समदर्शी' की कथा की तस्वीरें, और रामायण के वे चित्र जो सोलहवीं से उन्नीसवीं सदी के बीच बने।"
+  : "Photos of Ravi Ji 'Samdarshi' and his katha, and Ramayana paintings made between the 16th and 19th centuries.";
 const albums = Object.entries(ALBUMS).filter(([id]) => PHOTOS.some((p) => p.album === id));
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
   name: title,
   url: abs(Astro.site, lp(lang, '/gallery/')),
-  image: PHOTOS.filter((p) => !p.symbolic).map((p) => ({ '@type': 'ImageObject', contentUrl: abs(Astro.site, p.src), caption: (p.caption ?? p.alt)[lang], width: p.w, height: p.h })),
+  image: PHOTOS.map((p) => ({ '@type': 'ImageObject', contentUrl: abs(Astro.site, p.src), caption: (p.caption ?? p.alt)[lang], width: p.w, height: p.h })),
 };
 ---
 <BaseLayout lang={lang} dual title={title} fullTitle={title} description={description} jsonLd={ld}>
-  <PageHero lang={lang} title={t(lang, 'photos')} lead={hi ? 'कथा, सेवा और सत्संग के क्षण।' : 'Moments of katha, seva and satsang.'} bgWord="दर्शन" crumbs={[{ name: t(lang, 'gallery') }]} />
+  <PageHero lang={lang} title={t(lang, 'photos')} lead={hi ? 'कथा की तस्वीरें, और रामायण के सदियों पुराने चित्र।' : 'Photos of the katha, and Ramayana paintings that are centuries old.'} crumbs={[{ name: t(lang, 'gallery') }]} />
   <section class="section">
     <div class="container">
-      <div class="chips" role="toolbar" aria-label={hi ? 'एल्बम चुनें' : 'Choose an album'} style="justify-content:center;margin-bottom:1.6rem" data-filters>
+      <div class="chips" role="toolbar" aria-label={hi ? 'एल्बम चुनें' : 'Choose an album'} style="margin-bottom:1.6rem" data-filters>
         <button class="chip" type="button" data-filter="all" aria-current="page">{hi ? 'सभी' : 'All'} ({PHOTOS.length})</button>
         {albums.map(([id, label]) => <button class="chip" type="button" data-filter={id}>{label[lang]} ({PHOTOS.filter((p) => p.album === id).length})</button>)}
       </div>
       <div class="gallery" data-gallery>
         {
           PHOTOS.map((p, i) => (
-            <figure data-album={p.album} data-i={i} data-full={withBase(p.src)} data-cap={(p.caption ?? p.alt)[lang] + (p.symbolic ? (hi ? ' (प्रतीकात्मक चित्र)' : ' (illustration)') : '')} tabindex="0" role="button" aria-label={(p.caption ?? p.alt)[lang]}>
-              <img src={p.thumb ?? p.src} alt={p.alt[lang]} width={p.thumb ? 800 : p.w} height={p.thumb ? 450 : p.h} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+            <figure data-album={p.album} data-i={i} data-full={withBase(p.src)} data-cap={(p.caption ?? p.alt)[lang]} tabindex="0" role="button" aria-label={(p.caption ?? p.alt)[lang]}>
+              <img src={p.thumb ?? p.src} alt={p.alt[lang]} width={p.w} height={p.h} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
               <figcaption>
                 {(p.caption ?? p.alt)[lang]}
-                {p.symbolic && <span class="badge badge-gray" style="margin-left:.4rem">{hi ? 'प्रतीकात्मक' : 'Illustration'}</span>}
               </figcaption>
             </figure>
           ))
         }
       </div>
-      <div class="notice" style="margin-top:1.6rem;text-align:center">
-        {hi ? 'कथाओं की और तस्वीरें फ़ेसबुक पेज पर देखें। आपके पास कथा या सेवा कार्य की तस्वीरें हों तो व्हाट्सऐप पर भेजें — हम उन्हें यहाँ जोड़ेंगे।' : 'See more katha photos on the Facebook page. If you have photos of a katha or seva programme, send them on WhatsApp and we will add them here.'}
-        <div class="btn-row center" style="margin-top:.8rem">
-          <a class="btn btn-outline btn-sm" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
+      <div style="margin-top:2.4rem">
+        <p>
+        {hi ? 'कथाओं की और तस्वीरें फ़ेसबुक पेज पर हैं। आपके पास कोई तस्वीर हो तो व्हाट्सऐप पर भेज दीजिए, हम यहाँ लगा देंगे।' : 'See more katha photos on the Facebook page. If you have photos of a katha or seva programme, send them on WhatsApp and we will add them here.'}</p>
+        <div class="btn-row">
+          <a class="btn btn-ink btn-sm" href={SITE.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
           <a class="btn btn-wa btn-sm" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
-          <a class="btn btn-light btn-sm" href={lp(lang, '/videos/')}>{t(lang, 'videos')} <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-ink btn-sm" href={lp(lang, '/chitra-sabhar/')}>{hi ? 'चित्र कहाँ से आए' : 'Where the paintings come from'}</a>
         </div>
       </div>
     </div>

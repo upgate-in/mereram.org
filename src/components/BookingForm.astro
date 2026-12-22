@@ -17,12 +17,12 @@ const hi = lang === 'hi';
 const L = (h: string, e: string) => (hi ? h : e);
 
 const types = [
-  ['ram-katha-9', L('श्रीराम कथा — 9 दिवसीय (नवाह्न)', 'Shri Ram Katha — 9 days (Navahn)')],
-  ['ram-katha-7', L('श्रीराम कथा — 7 दिवसीय', 'Shri Ram Katha — 7 days')],
-  ['ram-katha-short', L('श्रीराम कथा — 1 से 3 दिवसीय', 'Shri Ram Katha — 1 to 3 days')],
+  ['ram-katha-9', L('श्रीराम कथा, 9 दिन (नवाह्न)', 'Shri Ram Katha, 9 days (Navahn)')],
+  ['ram-katha-7', L('श्रीराम कथा, 7 दिन', 'Shri Ram Katha, 7 days')],
+  ['ram-katha-short', L('श्रीराम कथा, 1 से 3 दिन', 'Shri Ram Katha, 1 to 3 days')],
   ['sundarkand', L('सुन्दरकाण्ड पाठ / संगीतमय सुन्दरकाण्ड', 'Sundar Kand path (musical)')],
   ['pravachan', L('प्रवचन / सत्संग / विशेष व्याख्यान', 'Pravachan / Satsang / Talk')],
-  ['havan', L('यज्ञ–हवन अनुष्ठान', 'Yagya–Havan')],
+  ['havan', L('यज्ञ और हवन', 'Yagya and havan')],
   ['other', L('अन्य (संदेश में लिखें)', 'Other (write in message)')],
 ];
 const audience = [
@@ -35,20 +35,20 @@ const audience = [
 const msgs = {
   sending: L('भेजा जा रहा है…', 'Sending…'),
   ok: L(
-    'जय श्री राम! आपका संदेश हमें मिल गया है। संस्थान की ओर से शीघ्र ही आपसे संपर्क किया जाएगा।',
-    'Jai Shri Ram! Your message has reached us. The Sansthan will contact you shortly.',
+    'जय श्री राम! आपका संदेश मिल गया है। संस्थान आपको फ़ोन करेगा।',
+    'Jai Shri Ram! Your message has reached us. The Sansthan will call you.',
   ),
   err: L(
-    'क्षमा करें, अभी अनुरोध ई-मेल से नहीं जा सका। कृपया नीचे दिए बटन से व्हाट्सऐप पर भेजें या सीधे कॉल करें।',
-    'Sorry, the request could not be e-mailed right now. Please send it on WhatsApp using the button below, or call us.',
+    'संदेश ई-मेल से नहीं जा सका। नीचे के बटन से व्हाट्सऐप पर भेज दीजिए या फ़ोन कर लीजिए।',
+    'The message could not be e-mailed. Send it on WhatsApp with the button below, or call us.',
   ),
   wa: L(
-    'आपका विवरण व्हाट्सऐप पर खुल गया है — कृपया वहाँ "Send" दबाएँ। व्हाट्सऐप न खुले तो सीधे कॉल करें।',
-    'Your details have opened in WhatsApp — please press "Send" there. If WhatsApp does not open, call us directly.',
+    'व्हाट्सऐप में आपका विवरण लिखा हुआ है, वहाँ "Send" दबा दीजिए। व्हाट्सऐप न खुले तो फ़ोन कर लीजिए।',
+    'Your details are ready in WhatsApp; press "Send" there. If WhatsApp does not open, please call.',
   ),
-  invalid: L('कृपया लाल चिह्नित आवश्यक जानकारी भरें।', 'Please fill in the required fields.'),
+  invalid: L('लाल निशान वाली जानकारी भर दीजिए।', 'Please fill in the fields marked in red.'),
   waBtn: L('व्हाट्सऐप पर भेजें', 'Send on WhatsApp'),
-  head: booking ? L('🙏 जय श्री राम — कथा बुकिंग अनुरोध', '🙏 Jai Shri Ram — Katha booking request') : L('🙏 जय श्री राम — वेबसाइट से संदेश', '🙏 Jai Shri Ram — message from the website'),
+  head: booking ? L('🙏 जय श्री राम! कथा बुकिंग का अनुरोध', '🙏 Jai Shri Ram! Katha booking request') : L('🙏 जय श्री राम! वेबसाइट से संदेश', '🙏 Jai Shri Ram! Message from the website'),
   subject: booking ? L('नई कथा बुकिंग', 'New Katha booking') : L('वेबसाइट संदेश', 'Website message'),
 };
 const today = new Date().toISOString().slice(0, 10);
@@ -74,22 +74,22 @@ const today = new Date().toISOString().slice(0, 10);
       <input id={`${idp}-phone`} name="phone" data-label={L('मोबाइल', 'Mobile')} type="tel" inputmode="tel" required autocomplete="tel" pattern="[0-9+\-\s()]{10,16}" maxlength="16" />
     </div>
     {booking && <div class="field">
-      <label for={`${idp}-type`}>{L('आयोजन का प्रकार', 'Type of programme')} <span class="req">*</span></label>
+      <label for={`${idp}-type`}>{L('क्या कराना है', 'What would you like?')} <span class="req">*</span></label>
       <select id={`${idp}-type`} name="katha_type" data-label={L('आयोजन', 'Programme')} required>
         {types.map(([v, l]) => <option value={l}>{l}</option>)}
       </select>
     </div>}
     {booking && <div class="field">
-      <label for={`${idp}-date`}>{L('संभावित तिथि', 'Preferred start date')}</label>
+      <label for={`${idp}-date`}>{L('किस तारीख़ से', 'Starting from')}</label>
       <input id={`${idp}-date`} name="preferred_date" data-label={L('तिथि', 'Date')} type="date" min={today} />
-      <span class="hint">{L('तिथि तय न हो तो महीना संदेश में लिखें', 'Not fixed yet? Mention the month in the message')}</span>
+      <span class="hint">{L('तारीख़ तय न हो तो नीचे महीना लिख दीजिए', 'Not fixed yet? Write the month below')}</span>
     </div>}
     {booking && <div class="field">
-      <label for={`${idp}-place`}>{L('कथा स्थल — गाँव / नगर', 'Venue — village / town')} <span class="req">*</span></label>
+      <label for={`${idp}-place`}>{L('गाँव या नगर', 'Village or town')} <span class="req">*</span></label>
       <input id={`${idp}-place`} name="venue" data-label={L('स्थान', 'Venue')} required maxlength="120" autocomplete="address-level2" />
     </div>}
     {booking && <div class="field">
-      <label for={`${idp}-district`}>{L('ज़िला व राज्य', 'District & state')}</label>
+      <label for={`${idp}-district`}>{L('ज़िला और राज्य', 'District and state')}</label>
       <input id={`${idp}-district`} name="district" data-label={L('ज़िला/राज्य', 'District/State')} maxlength="80" placeholder={L('जैसे: बदायूँ, उत्तर प्रदेश', 'e.g. Budaun, Uttar Pradesh')} />
     </div>}
     <div class="field">
@@ -97,13 +97,13 @@ const today = new Date().toISOString().slice(0, 10);
       <input id={`${idp}-email`} name="email" data-label={L('ई-मेल', 'E-mail')} type="email" autocomplete="email" maxlength="100" />
     </div>
     {booking && <div class="field">
-      <label for={`${idp}-aud`}>{L('अनुमानित श्रोता', 'Expected audience')}</label>
+      <label for={`${idp}-aud`}>{L('कितने लोग आएँगे', 'How many people?')}</label>
       <select id={`${idp}-aud`} name="audience" data-label={L('श्रोता', 'Audience')}>
         {audience.map(([v, l]) => <option value={v}>{l}</option>)}
       </select>
     </div>}
     <div class="field full">
-      <label for={`${idp}-msg`}>{booking ? L('संदेश / आयोजन समिति का विवरण', 'Message / organising committee details') : L('आपका संदेश', 'Your message')} {!booking && <span class="req">*</span>}</label>
+      <label for={`${idp}-msg`}>{booking ? L('और कुछ बताना हो तो', 'Anything else?') : L('आपका संदेश', 'Your message')} {!booking && <span class="req">*</span>}</label>
       <textarea id={`${idp}-msg`} name="message" data-label={L('संदेश', 'Message')} rows={compact ? 2 : 4} maxlength="1500" required={!booking}></textarea>
     </div>
     <div class="hp-field" aria-hidden="true">
@@ -111,14 +111,14 @@ const today = new Date().toISOString().slice(0, 10);
     </div>
   </div>
   <div class="btn-row" style="margin-top:1.1rem">
-    <button class="btn btn-saffron" type="submit"><Icon name={booking ? 'calendar' : 'mail'} /> {booking ? L('कथा बुकिंग अनुरोध भेजें', 'Send booking request') : L('संदेश भेजें', 'Send message')}</button>
-    <a class="btn btn-outline" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+    <button class="btn btn-saffron" type="submit"><Icon name={booking ? 'calendar' : 'mail'} /> {booking ? L('भेजें', 'Send') : L('संदेश भेजें', 'Send message')}</button>
+    <a class="btn btn-ink" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
   </div>
   <p class="form-status" role="status" aria-live="polite" hidden></p>
   <p class="small muted" style="margin:.6rem 0 0">
     {L(
-      'आपकी जानकारी केवल आपसे संपर्क करने के लिए उपयोग होगी।',
-      'Your details are used only to get back to you.',
+      'आपका नंबर सिर्फ़ आपको फ़ोन करने के काम आएगा।',
+      'We use your number only to call you back.',
     )}
   </p>
 </form>
@@ -131,7 +131,7 @@ const today = new Date().toISOString().slice(0, 10);
       const v = el.value.trim();
       if (v) lines.push(`${el.dataset.label}: ${v}`);
     });
-    lines.push(`— ${location.origin}${location.pathname}`);
+    lines.push(`${location.origin}${location.pathname}`);
     return lines.join('\n');
   }
   function setStatus(el: HTMLElement, kind: 'ok' | 'err' | 'info', text: string, waHref?: string, waLabel?: string) {
@@ -186,13 +186,13 @@ const today = new Date().toISOString().slice(0, 10);
           res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: key, subject: `${msgs.subject}: ${data.venue} — ${data.name}`, from_name: data.name, ...data }),
+            body: JSON.stringify({ access_key: key, subject: `${msgs.subject}: ${data.venue}, ${data.name}`, from_name: data.name, ...data }),
           });
         } else {
           res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email!)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ _subject: `${msgs.subject}: ${data.venue} — ${data.name}`, _template: 'table', _captcha: 'false', ...data, page: location.href }),
+            body: JSON.stringify({ _subject: `${msgs.subject}: ${data.venue}, ${data.name}`, _template: 'table', _captcha: 'false', ...data, page: location.href }),
           });
         }
         const json = await res.json().catch(() => ({}));

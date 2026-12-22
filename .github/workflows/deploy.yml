@@ -4,12 +4,16 @@
 # Source: "GitHub Actions". (The default "Deploy from a branch" runs Jekyll, which
 # cannot build this site.)
 #
-# Runs on every push to main; it can also be started by hand from the Actions tab.
+# Runs on every push to main and once a night, so that the next Sundar Kand and havan dates
+# and the latest YouTube videos stay current. (GitHub starts the nightly run only when main is
+# the default branch.) It can also be started by hand from the Actions tab.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '40 18 * * *' # 00:10 in India
   workflow_dispatch:
 
 permissions:
@@ -27,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
 
       - uses: actions/setup-node@v7
         with:

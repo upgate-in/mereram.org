@@ -2,10 +2,14 @@ import { SITE } from '@/config/site';
 import type { Lang } from '@/i18n';
 import { lp } from '@/i18n';
 import { withBase } from '@/lib/base';
+import { youtubeUrl } from '@/lib/youtube';
 
 /** Absolute URL for a root-relative path, including the base path (see lib/base.ts). */
 export const abs = (site: URL | string | undefined, path: string) =>
-  new URL(withBase(path), site ?? 'https://www.ravijisamdarshi.com').toString();
+  new URL(withBase(path), site ?? 'https://mereram.org').toString();
+
+/** Only real profile pages: the YouTube link counts once the channel id is known. */
+const SAME_AS = [SITE.social.facebook, ...(SITE.social.youtubeChannelId ? [youtubeUrl] : [])];
 
 export function orgId(site?: URL) {
   return abs(site, '/#organization');
@@ -26,13 +30,13 @@ export function organizationSchema(lang: Lang, site?: URL) {
     slogan: SITE.tagline[lang],
     description:
       lang === 'hi'
-        ? 'उझानी (बदायूँ) स्थित मेरे राम सेवा संस्थान — श्रीराम कथा, सुन्दरकाण्ड पाठ, देवी यज्ञ हवन, निशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, निशुल्क होम्योपैथिक चिकित्सालय एवं आध्यात्मिक पुस्तकालय।'
-        : 'Mere Ram Seva Sansthan, Ujhani (Budaun) — Shri Ram Katha, Sundar Kand path, Devi Yagya Havan, free education & sanskar centre, blood donation, meditation, free homeopathic clinic and a spiritual library.',
+        ? 'उझानी (बदायूँ) का मेरे राम सेवा संस्थान श्रीराम कथा, सुन्दरकाण्ड पाठ, देवी यज्ञ हवन, निःशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, निःशुल्क होम्योपैथिक चिकित्सालय और पुस्तकालय चलाता है।'
+        : 'Mere Ram Seva Sansthan in Ujhani (Budaun) holds Shri Ram Kathas, a weekly Sundar Kand and a full-moon havan, and runs a free school for children, blood donation, meditation and yoga, a free homeopathic clinic and a library.',
     founder: { '@id': personId(site) },
     telephone: SITE.phone,
     address: postalAddress(),
     areaServed: ['Budaun', 'Uttar Pradesh', 'India'],
-    sameAs: [SITE.social.facebook],
+    sameAs: SAME_AS,
   };
 }
 
@@ -59,13 +63,13 @@ export function personSchema(lang: Lang, site?: URL) {
       lang === 'hi'
         ? "रवि जी 'समदर्शी' उझानी (बदायूँ) के श्रीराम कथा वाचक एवं मेरे राम सेवा संस्थान के संस्थापक हैं।"
         : "Ravi Ji 'Samdarshi' is a Shri Ram Katha narrator from Ujhani (Budaun) and founder of Mere Ram Seva Sansthan.",
-    image: abs(site, '/images/ravi-ji-samdarshi.jpg'),
+    image: abs(site, '/images/ravi-ji-vyaspeeth.jpg'),
     url: abs(site, lp(lang, '/ravi-ji-samdarshi/')),
     telephone: SITE.phone,
     knowsAbout: ['Ramcharitmanas', 'Ram Katha', 'Sundar Kand', 'Valmiki Ramayana', 'Hindu dharma'],
     worksFor: { '@id': orgId(site) },
     homeLocation: { '@type': 'Place', name: 'Ujhani, Budaun, Uttar Pradesh', address: postalAddress() },
-    sameAs: [SITE.social.facebook],
+    sameAs: SAME_AS,
   };
 }
 

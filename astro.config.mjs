@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import basePath from './integrations/base-path.mjs';
 
-// Change SITE_URL (or set the SITE_URL env variable) to the real domain before going live.
+// The site's own address (the SITE_URL environment variable overrides it).
 // It is used for canonical URLs, hreflang, the sitemap, RSS and social share links.
-const SITE_URL = process.env.SITE_URL || 'https://www.ravijisamdarshi.com';
+const SITE_URL = process.env.SITE_URL || 'https://mereram.org';
 // Sub-folder the site is served from, e.g. BASE_PATH=/ramkatha for https://user.github.io/ramkatha/.
 // Leave empty on its own domain. The GitHub Pages workflow sets SITE_URL and BASE_PATH itself.
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/+$/, '');

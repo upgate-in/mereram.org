@@ -1,0 +1,51 @@
+---
+/** The nine days of a katha as one long painted scroll. */
+import Icon from './Icon.astro';
+import { ART } from '@/data/art';
+import { NINE_DAYS } from '@/data/nine-days';
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+---
+<div class="patti-wrap" data-patti>
+  <ol class="patti" tabindex="0" aria-label={hi ? 'नौ दिन की कथा का क्रम' : 'The nine days of the katha'}>
+    {
+      NINE_DAYS.map((d) => {
+        const a = ART[d.art];
+        const width = Math.round(Math.min(1.35, Math.max(0.68, a.w / a.h)) * 100) / 100;
+        return (
+          <li style={`--ar:${width}`}>
+            <img src={a.src} srcset={`${a.thumb} 640w, ${a.src} ${a.w}w`} sizes="(max-width: 760px) 78vw, 520px" width={a.w} height={a.h} alt={a.alt[lang]} loading="lazy" decoding="async" />
+            <div class="patti-text">
+              <p class="patti-day">{d.day[lang]}</p>
+              <h3>{d.title[lang]}</h3>
+              <p>{d.text[lang]}</p>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+  <div class="patti-nav container">
+    <button type="button" data-dir="-1" aria-label={t(lang, 'previous')}><Icon name="arrow-left" /></button>
+    <button type="button" data-dir="1" aria-label={t(lang, 'next')}><Icon name="arrow-right" /></button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-patti]').forEach((w) => {
+    const strip = w.querySelector<HTMLElement>('.patti')!;
+    const [prev, next] = [...w.querySelectorAll<HTMLButtonElement>('[data-dir]')];
+    const step = () => (strip.querySelector('li')?.getBoundingClientRect().width ?? 320) + 12;
+    const sync = () => {
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => strip.scrollBy({ left: +b.dataset.dir! * step(), behavior: 'smooth' })));
+    strip.addEventListener('scroll', sync, { passive: true });
+    sync();
+  });
+</script>

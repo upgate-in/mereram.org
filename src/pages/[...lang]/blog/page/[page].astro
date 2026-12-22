@@ -17,8 +17,8 @@ const { lang, n, pages } = Astro.props as { lang: Lang; n: number; pages: number
 const hi = lang === 'hi';
 const all = await postsFor(lang);
 const counts = all.reduce<Record<string, number>>((a, p) => ((a[p.data.category] = (a[p.data.category] ?? 0) + 1), a), {});
-const title = hi ? `कथा सागर — पृष्ठ ${n}` : `Katha Sagar — page ${n}`;
+const title = hi ? `कथा सागर, पृष्ठ ${n}` : `Katha Sagar, page ${n}`;
 ---
-<BaseLayout lang={lang} dual title={title} description={hi ? `राम कथा ब्लॉग के लेख — पृष्ठ ${n}` : `Ram Katha blog articles — page ${n}`} image={`/images/og/blog-ram-katha-${lang}.jpg`}>
+<BaseLayout lang={lang} dual title={title} description={hi ? `कथा सागर के लेख, पृष्ठ ${n}` : `Articles from Katha Sagar, page ${n}`} image={`/images/og/blog-ram-katha-${lang}.jpg`}>
   <BlogList lang={lang} posts={all.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE)} page={n} pages={pages} base="/blog/" counts={counts} total={all.length} />
 </BaseLayout>

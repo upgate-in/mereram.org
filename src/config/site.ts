@@ -12,7 +12,7 @@ export const SITE = {
   shortTitle: { hi: "रवि जी 'समदर्शी'", en: "Ravi Ji 'Samdarshi'" },
   tagline: { hi: 'कथा से सेवा की गंगा', en: 'From Katha flows the Ganga of Seva' },
   motto: { hi: 'सेवा और संस्कार को समर्पित', en: 'Dedicated to service and sanskar' },
-  role: { hi: 'श्रीराम कथा वाचक एवं संस्थापक — मेरे राम सेवा संस्थान', en: 'Shri Ram Katha Vachak & Founder, Mere Ram Seva Sansthan' },
+  role: { hi: 'श्रीराम कथा वाचक, मेरे राम सेवा संस्थान के संस्थापक', en: 'Shri Ram Katha vachak and founder of Mere Ram Seva Sansthan' },
 
   /** Phone / WhatsApp (shown on the banner). */
   phone: '+919411048839',
@@ -55,6 +55,11 @@ export const SITE = {
     // Replace with the X/Twitter profile URL once confirmed.
     x: 'https://x.com/search?q=%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%87%20%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%B8%E0%A4%AE%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A5%80',
     youtubeName: 'मेरे राम समदर्शी',
+    /**
+     * YouTube channel id (starts with UC…, see youtube.com/account_advanced). Once it is set, the
+     * videos page plays every upload of the channel and new kathas appear there by themselves.
+     */
+    youtubeChannelId: '' as string,
   },
 
   /** Paste your Google Search Console / Bing verification codes here. */

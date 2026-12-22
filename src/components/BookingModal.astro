@@ -13,12 +13,11 @@ const hi = lang === 'hi';
 ---
 <dialog class="modal" id="booking-modal" aria-labelledby="booking-modal-title" data-auto={auto ? '1' : '0'}>
   <div class="modal-head">
-    <div class="hand">॥ जय श्री राम ॥</div>
-    <h2 id="booking-modal-title">{hi ? 'अपने नगर में श्रीराम कथा कराएँ' : 'Host a Shri Ram Katha in your town'}</h2>
+    <h2 id="booking-modal-title">{hi ? 'अपने यहाँ रामकथा कराइए' : 'Host a Shri Ram Katha in your town'}</h2>
     <p>
       {hi
-        ? "रवि जी 'समदर्शी' की श्रीराम कथा, सुन्दरकाण्ड या प्रवचन हेतु विवरण भेजें — संस्थान शीघ्र संपर्क करेगा।"
-        : "Send your details for a Shri Ram Katha, Sundar Kand or pravachan by Ravi Ji 'Samdarshi' — the Sansthan will call you back."}
+        ? "तारीख़, जगह और अपना नंबर लिख दीजिए। संस्थान से फ़ोन आएगा।"
+        : "Write the dates, the place and your number. The Sansthan will call you."}
     </p>
     <button class="modal-close" type="button" data-close-booking aria-label={t(lang, 'close')}>×</button>
   </div>
@@ -59,7 +58,7 @@ const hi = lang === 'hi';
     if (dlg.dataset.auto === '1' && !seen) {
       window.setTimeout(() => {
         if (!document.querySelector('dialog[open]')) open();
-      }, 7000);
+      }, 25000);
     }
   }
 </script>

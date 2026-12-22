@@ -1,15 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import HeroSlider from '@/components/HeroSlider.astro';
+import Hero from '@/components/Hero.astro';
+import KathaPatti from '@/components/KathaPatti.astro';
+import SevaGanga from '@/components/SevaGanga.astro';
+import NaamChakra from '@/components/NaamChakra.astro';
 import ChaupaiCard from '@/components/ChaupaiCard.astro';
-import SevaGrid from '@/components/SevaGrid.astro';
 import EventList from '@/components/EventList.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import Icon from '@/components/Icon.astro';
 import { SITE } from '@/config/site';
+import { ART } from '@/data/art';
 import { PAST_KATHAS, UPCOMING_KATHAS } from '@/data/kathas';
-import manasIndex from '@/data/manas/index.json';
 import { langPaths, lp, t, type Lang } from '@/i18n';
 import { graph, organizationSchema, personSchema, websiteSchema } from '@/lib/schema';
 import { purnimas, tuesdays } from '@/lib/panchang';
@@ -17,18 +19,19 @@ import { purnimas, tuesdays } from '@/lib/panchang';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const posts = (await getCollection('blog', (p) => p.data.lang === lang)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
 const now = new Date();
+const posts = (await getCollection('blog', (p) => p.data.lang === lang && p.data.date <= now)).sort((a, b) => +b.data.date - +a.data.date);
+const picks = ['kevat-prasang', 'shri-ram-janm-katha', 'ram-vanvas-ka-nirnay'].map((s) => posts.find((p) => p.data.slug === s)).filter((p) => !!p);
 const in60 = new Date(now.getTime() + 60 * 86400000);
 const nextPurnima = purnimas(now, in60)[0];
 const nextTuesday = tuesdays(now, in60)[0];
 const upcoming = UPCOMING_KATHAS.filter((k) => (k.end ?? k.start ?? '') >= now.toISOString().slice(0, 10)).slice(0, 3);
-const fmt = (iso?: string) =>
-  iso ? new Intl.DateTimeFormat(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '';
-const title = hi ? "रवि जी 'समदर्शी' — श्रीराम कथा वाचक | मेरे राम सेवा संस्थान, उझानी" : "Ravi Ji 'Samdarshi' — Shri Ram Katha Vachak | Mere Ram Seva Sansthan";
+const fmt = (iso?: string) => (iso ? new Intl.DateTimeFormat(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')) : '');
+const title = hi ? "रवि जी 'समदर्शी': श्रीराम कथा वाचक, उझानी (बदायूँ)" : "Ravi Ji 'Samdarshi': Ram Katha Vachak, Ujhani, Budaun";
 const description = hi
-  ? "श्रीराम कथा वाचक रवि जी 'समदर्शी' एवं मेरे राम सेवा संस्थान (उझानी, बदायूँ) की आधिकारिक वेबसाइट — कथा बुकिंग, आगामी कथाएँ, आज की चौपाई, सम्पूर्ण श्रीरामचरितमानस व वाल्मीकि रामायण, सेवा प्रकल्प एवं राम कथा ब्लॉग।"
-  : "Official website of Shri Ram Katha Vachak Ravi Ji 'Samdarshi' and Mere Ram Seva Sansthan, Ujhani (Budaun) — book a katha, upcoming kathas, today's chaupai, the complete Ramcharitmanas and Valmiki Ramayan, seva projects and a Ram Katha blog.";
+  ? "श्रीराम कथा वाचक रवि जी 'समदर्शी' की आधिकारिक वेबसाइट। अपने गाँव या नगर में रामकथा और सुन्दरकाण्ड बुक करें, आज की चौपाई पढ़ें और पूरी रामचरितमानस अर्थ सहित पढ़ें।"
+  : "Official website of Ram Katha vachak Ravi Ji 'Samdarshi' of Ujhani, Budaun. Book a Ram Katha or Sundar Kand, read today's chaupai and the complete Ramcharitmanas with meaning.";
+const portrait = { w: 996, h: 1126 };
 ---
 <BaseLayout
   lang={lang}
@@ -38,175 +41,169 @@ const description = hi
   autoPopup
   jsonLd={graph(websiteSchema(lang, Astro.site), organizationSchema(lang, Astro.site), personSchema(lang, Astro.site))}
 >
-  <h1 class="visually-hidden">{title}</h1>
-  <HeroSlider lang={lang} />
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/images/hero/maidan-1800.webp" imagesrcset="/images/hero/maidan-1100.webp 1100w, /images/hero/maidan-1800.webp 1800w, /images/hero/maidan-3000.webp 3000w" imagesizes="(max-width: 760px) 700px, 120vw" />
+  </Fragment>
+  <Hero lang={lang} />
 
-  <section class="section">
-    <div class="container split" style="align-items:center">
-      <div>
-        <div class="eyebrow">{hi ? 'सेवा और संस्कार को समर्पित' : 'Dedicated to seva and sanskar'}</div>
-        <h2 class="hand" style="font-size:clamp(2rem,4vw,2.8rem);color:var(--c-accent-strong);margin:.2rem 0 .6rem">॥ मेरे राम ॥</h2>
-        <p class="lead" style="font-size:1.15rem">
-          {
-            hi
-              ? "रवि जी 'समदर्शी' श्रीराम कथा वाचक एवं मेरे राम सेवा संस्थान (उत्तर प्रदेश) के संस्थापक हैं। उझानी (बदायूँ) स्थित मेरे राम सेवा आश्रम से वे श्रीरामचरितमानस की कथा को सेवा से जोड़ते हैं — \"कथा से सेवा की गंगा\"।"
-              : "Ravi Ji 'Samdarshi' is a Shri Ram Katha vachak and the founder of Mere Ram Seva Sansthan (Uttar Pradesh). From Mere Ram Seva Ashram in Ujhani (Budaun) he joins the katha of the Ramcharitmanas with service to society — “from katha flows the Ganga of seva”."
-          }
-        </p>
-        <p>
-          {
-            hi
-              ? 'संस्थान के माध्यम से प्रत्येक पूर्णिमा देवी यज्ञ हवन, प्रत्येक मंगलवार सुन्दरकाण्ड पाठ, बच्चों के लिए निशुल्क शिक्षा संस्कार केंद्र, रक्तदान, ध्यान योग, निशुल्क होम्योपैथिक चिकित्सालय और आध्यात्मिक पुस्तकालय जैसे सेवा प्रकल्प चलते हैं।'
-              : 'Through the Sansthan run a Devi Yagya Havan every Purnima, Sundar Kand every Tuesday, a free education and sanskar centre for children, blood donation, meditation and yoga, a free homeopathic clinic and a spiritual library.'
-          }
-        </p>
-        <div class="btn-row">
-          <button class="btn btn-saffron" type="button" data-open-booking><Icon name="calendar" /> {t(lang, 'bookKatha')}</button>
-          <a class="btn btn-outline" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
-          <a class="btn btn-light" href={lp(lang, '/ravi-ji-samdarshi/')}>{hi ? 'परिचय पढ़ें' : 'Read more'} <Icon name="arrow-right" size={16} /></a>
-        </div>
-      </div>
-      <div>
-        <div class="portrait-frame">
-          <img src="/images/ravi-ji-samdarshi.jpg" width="680" height="724" alt={hi ? "रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi'"} loading="lazy" decoding="async" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-warm" id="aaj-ki-chaupai">
+  <section class="section" id="aaj-ki-chaupai">
     <div class="container container-narrow">
       <ChaupaiCard lang={lang} compact />
     </div>
   </section>
 
-  <section class="section" id="seva">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">{SITE.orgState[lang]}</div>
-        <h2>{hi ? 'सेवा प्रकल्प' : 'Seva Projects'}</h2>
-        <p>{hi ? 'कथा से सेवा की गंगा — संस्थान के आठ सेवा प्रकल्प' : 'From katha flows the Ganga of seva — the eight projects of the Sansthan'}</p>
-        <div class="ornament"></div>
+  <section class="section section-warm patti-section">
+    <div class="container section-head">
+      <h2>{hi ? 'नौ दिन की रामकथा' : 'A Ram Katha in nine days'}</h2>
+      <p>{hi ? 'वाल्मीकि जी के पहले श्लोक से राम राज्याभिषेक तक, हर दिन का प्रसंग सदियों पुराने चित्रों में देखिए।' : 'From Valmiki’s first verse to Ram’s coronation: each day’s story in paintings made centuries ago.'}</p>
+    </div>
+    <KathaPatti lang={lang} />
+  </section>
+
+  <section class="section">
+    <div class="container split parichay">
+      <div class="portrait-frame">
+        <img src="/images/ravi-ji-vyaspeeth.webp" srcset="/images/ravi-ji-vyaspeeth-sm.webp 560w, /images/ravi-ji-vyaspeeth.webp 996w" sizes="(max-width: 860px) 90vw, 440px" width={portrait.w} height={portrait.h} alt={hi ? "व्यासपीठ से कथा कहते रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi' telling the katha from the vyas-peeth"} loading="lazy" decoding="async" />
       </div>
-      <SevaGrid lang={lang} />
-      <p class="center" style="margin-top:1.6rem">
-        <a class="btn btn-outline" href={lp(lang, '/mere-ram-seva-sansthan/')}>{hi ? 'संस्थान के बारे में' : 'About the Sansthan'} <Icon name="arrow-right" size={16} /></a>
-      </p>
+      <div>
+        <h2>{hi ? "रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi'"}</h2>
+        {
+          hi ? (
+            <>
+              <p class="lead">वे मानस की चौपाई सुनाते हैं और फिर उसे घर की भाषा में समझाते हैं। भाई-भाई का रिश्ता, पिता का वचन, बिना लालच की सेवा: रामकथा में हर घर की बात है।</p>
+              <p>रवि जी का मेरे राम सेवा आश्रम उझानी, बदायूँ में है। मेरे राम सेवा संस्थान की स्थापना भी उन्होंने ही की। उझानी, रिसौली और नेकपुर सहित ज़िले में कई जगह उनकी कथाएँ हो चुकी हैं।</p>
+            </>
+          ) : (
+            <>
+              <p class="lead">He recites a chaupai of the Manas, then explains it the way people talk at home. A bond between brothers, a father’s word, service without reward: the Ram Katha is about every family.</p>
+              <p>Ravi Ji tells the katha from Mere Ram Seva Ashram in Ujhani, Budaun, and is the founder of Mere Ram Seva Sansthan. His kathas have been held in Ujhani, Risauli, Nekpur and elsewhere in the district.</p>
+            </>
+          )
+        }
+        <div class="btn-row">
+          <a class="btn btn-ink" href={lp(lang, '/ravi-ji-samdarshi/')}>{hi ? 'पूरा परिचय' : 'About Ravi Ji'}</a>
+          <a class="btn btn-ink" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-sand">
+  <section class="section section-sand" id="seva">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">{t(lang, 'calendar')}</div>
-        <h2>{hi ? 'आगामी कार्यक्रम' : 'Coming up'}</h2>
-        <div class="ornament"></div>
+        <h2>{hi ? 'कथा से सेवा की गंगा' : 'From katha flows the Ganga of seva'}</h2>
+        <p>{hi ? 'कथा नौ दिन में पूरी हो जाती है, सेवा साल भर चलती है। संस्थान के आठ काम:' : 'A katha ends in nine days. The seva runs all year. The eight projects of the Sansthan:'}</p>
       </div>
-      <div class="grid grid-2">
-        <div class="grid" style="gap:1rem">
-          <article class="event-item">
-            <div class="event-date"><Icon name="sundarkand" size={34} /></div>
-            <div>
-              <h3>{hi ? 'सुन्दरकाण्ड पाठ' : 'Sundar Kand path'}</h3>
-              <p>{hi ? 'प्रत्येक मंगलवार — अगला' : 'Every Tuesday — next on'}: <strong>{fmt(nextTuesday)}</strong></p>
-              <p>{SITE.ashram[lang]}, {hi ? 'उझानी' : 'Ujhani'}</p>
-            </div>
-          </article>
-          <article class="event-item">
-            <div class="event-date"><Icon name="havan" size={34} /></div>
-            <div>
-              <h3>{hi ? 'देवी यज्ञ हवन' : 'Devi Yagya Havan'}</h3>
-              <p>{hi ? 'प्रत्येक पूर्णिमा — अगली (लगभग)' : 'Every Purnima — next (approx.)'}: <strong>{fmt(nextPurnima)}</strong></p>
-              <p>{SITE.ashram[lang]}, {hi ? 'उझानी' : 'Ujhani'}</p>
-            </div>
-          </article>
-        </div>
-        <div>
-          {upcoming.length ? <EventList lang={lang} items={upcoming} /> : <p>{hi ? 'नई कथाओं की घोषणा शीघ्र।' : 'New kathas will be announced soon.'}</p>}
-        </div>
-      </div>
-      <div class="btn-row center" style="margin-top:1.6rem">
-        <a class="btn btn-dark" href={lp(lang, '/upcoming-kathas/')}><Icon name="calendar" /> {hi ? 'पूरा कथा कैलेंडर देखें' : 'Open the katha calendar'}</a>
-        <a class="btn btn-outline" href={lp(lang, '/katha-list/')}>{hi ? 'सम्पन्न कथाएँ' : 'Past kathas'}</a>
-      </div>
+      <SevaGanga lang={lang} />
     </div>
   </section>
 
   <section class="section">
+    <div class="container split" style="align-items:start">
+      <div>
+        <h2>{hi ? 'आश्रम में अगला कार्यक्रम' : 'Next at the ashram'}</h2>
+        <ul class="rows">
+          <li>
+            <p class="kab">{hi ? 'हर मंगलवार' : 'Every Tuesday'}</p>
+            <div>
+              <h3>{hi ? 'सुन्दरकाण्ड पाठ' : 'Sundar Kand path'}</h3>
+              <p>{hi ? `अगला पाठ ${fmt(nextTuesday)} को` : `Next on ${fmt(nextTuesday)}`}</p>
+            </div>
+          </li>
+          <li>
+            <p class="kab">{hi ? 'हर पूर्णिमा' : 'Every full moon'}</p>
+            <div>
+              <h3>{hi ? 'देवी यज्ञ हवन' : 'Devi Yagya Havan'}</h3>
+              <p>{hi ? `अगला हवन ${fmt(nextPurnima)} के आसपास, पंचांग के अनुसार` : `Next around ${fmt(nextPurnima)}, as per the panchang`}</p>
+            </div>
+          </li>
+        </ul>
+        {upcoming.length > 0 && <EventList lang={lang} items={upcoming} />}
+        <a class="btn btn-ink" href={lp(lang, '/upcoming-kathas/')}>{hi ? 'पूरा कैलेंडर' : 'Full calendar'}</a>
+      </div>
+      <div>
+        <h2>{hi ? 'जहाँ कथा हुई' : 'Where the katha has been'}</h2>
+        <ul class="rows">
+          {PAST_KATHAS.slice(0, 4).map((k) => (
+            <li>
+              <p class="kab">{k.start?.slice(0, 4)}</p>
+              <div>
+                <h3>{k.title[lang]}</h3>
+                <p>{k.place[lang]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-ink" href={lp(lang, '/katha-list/')}>{hi ? 'सभी कथाएँ' : 'All kathas'}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">{t(lang, 'granth')}</div>
-        <h2>{hi ? 'ग्रंथ — पढ़ें, समझें, जीवन में उतारें' : 'Scriptures — read, understand, live'}</h2>
-        <p>{hi ? 'गीता प्रेस पाठ के अनुसार सम्पूर्ण श्रीरामचरितमानस — दोहा-दर-दोहा, अंग्रेज़ी अनुवाद और व्याख्या सहित; तथा वाल्मीकि रामायण के सभी श्लोक।' : 'The complete Shri Ramcharitmanas (Gita Press text) doha by doha with English translation and notes, and every shloka of the Valmiki Ramayan.'}</p>
-        <div class="ornament"></div>
+        <h2>{hi ? 'घर बैठे पढ़िए' : 'Read at home'}</h2>
+        <p>{hi ? 'दोनों ग्रंथ पूरे के पूरे, अर्थ के साथ। मोबाइल पर भी आराम से पढ़े जा सकते हैं।' : 'Both scriptures, complete, with meanings. Easy to read on a phone.'}</p>
       </div>
       <div class="grid grid-2">
-        <a class="card hoverable" href="/ramcharitmanas/">
-          <div class="cover"><img src="/images/art/pothi-sm.webp" alt="" width="800" height="450" loading="lazy" /><span class="cover-word">मानस</span></div>
-          <div class="card-body">
-            <h3>{t(lang, 'manas')}</h3>
-            <p>{hi ? 'गोस्वामी तुलसीदास कृत — सात काण्ड, 1,000+ दोहे, मूल पाठ के साथ अंग्रेज़ी अर्थ, शब्दार्थ और टीकाओं के प्रकाश में टिप्पणियाँ।' : 'By Goswami Tulsidas — seven Kands and 1,000+ dohas, with English meaning, word glosses and notes in the light of classic commentaries.'}</p>
-            <div class="chips">{(manasIndex as { slug: string; hi: string; en: string }[]).map((k) => <span class="chip">{hi ? k.hi : k.en}</span>)}</div>
-          </div>
+        <a class="granth" href="/ramcharitmanas/">
+          <img src={ART.chitrakoot.src} srcset={`${ART.chitrakoot.thumb} 640w, ${ART.chitrakoot.src} 1200w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.chitrakoot.w} height={ART.chitrakoot.h} alt={ART.chitrakoot.alt[lang]} loading="lazy" decoding="async" style="object-position:50% 72%" />
+          <h3>{t(lang, 'manas')}</h3>
+          <p>{hi ? 'गोस्वामी तुलसीदास जी की मानस, सातों काण्ड, दोहे के क्रम से। गीता प्रेस का पाठ, शब्दार्थ और अंग्रेज़ी अनुवाद।' : 'Goswami Tulsidas’s Manas, all seven Kands in order of the dohas. Gita Press text with word meanings and English translation.'}</p>
         </a>
-        <a class="card hoverable" href="/valmiki-ramayan/">
-          <div class="cover"><img src="/images/art/dhanush-sm.webp" alt="" width="800" height="450" loading="lazy" /><span class="cover-word">रामायण</span></div>
-          <div class="card-body">
-            <h3>{t(lang, 'valmiki')}</h3>
-            <p>{hi ? 'आदिकवि वाल्मीकि की संस्कृत रामायण — सात काण्ड, 645 सर्ग, 23,000 से अधिक श्लोक, लिप्यंतरण और अंग्रेज़ी अर्थ सहित।' : 'Adikavi Valmiki’s Sanskrit Ramayan — seven Kandas, 645 sargas and over 23,000 shlokas with transliteration and English meaning.'}</p>
-            <div class="chips"><span class="chip">{hi ? 'बालकाण्ड' : 'Bala'}</span><span class="chip">{hi ? 'अयोध्याकाण्ड' : 'Ayodhya'}</span><span class="chip">{hi ? 'सुन्दरकाण्ड' : 'Sundara'}</span><span class="chip">{hi ? 'युद्धकाण्ड' : 'Yuddha'}</span><span class="chip">…</span></div>
-          </div>
+        <a class="granth" href="/valmiki-ramayan/">
+          <img src={ART.ashram.src} srcset={`${ART.ashram.thumb} 640w, ${ART.ashram.src} 1600w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.ashram.w} height={ART.ashram.h} alt={ART.ashram.alt[lang]} loading="lazy" decoding="async" />
+          <h3>{t(lang, 'valmiki')}</h3>
+          <p>{hi ? 'आदिकवि वाल्मीकि की संस्कृत रामायण। 645 सर्ग, 23,000 से ज़्यादा श्लोक, अंग्रेज़ी अर्थ के साथ।' : 'Valmiki’s Sanskrit Ramayan: 645 sargas and more than 23,000 shlokas with English meaning.'}</p>
         </a>
       </div>
     </div>
   </section>
 
   {
-    posts.length > 0 && (
-      <section class="section section-warm">
+    picks.length > 0 && (
+      <section class="section">
         <div class="container">
           <div class="section-head">
-            <div class="eyebrow">{t(lang, 'blog')}</div>
-            <h2>{hi ? 'राम कथा के प्रसंग' : 'Stories from the Ram Katha'}</h2>
-            <div class="ornament" />
+            <h2>{hi ? 'कथा के प्रसंग' : 'Stories from the katha'}</h2>
           </div>
           <div class="grid grid-3">
-            {posts.map((p) => (
+            {picks.map((p) => (
               <BlogCard post={p} lang={lang} />
             ))}
           </div>
-          <p class="center" style="margin-top:1.6rem">
-            <a class="btn btn-outline" href={lp(lang, '/blog/')}>
-              {t(lang, 'viewAll')} <Icon name="arrow-right" size={16} />
-            </a>
+          <p style="margin:1.6rem 0 0">
+            <a class="btn btn-ink" href={lp(lang, '/blog/')}>{hi ? 'सारे प्रसंग पढ़ें' : 'Read all stories'}</a>
           </p>
         </div>
       </section>
     )
   }
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">{t(lang, 'kathaList')}</div>
-        <h2>{hi ? 'जहाँ कथा हुई' : 'Where kathas have been held'}</h2>
-        <div class="ornament"></div>
-      </div>
-      <EventList lang={lang} items={PAST_KATHAS.slice(0, 4)} />
-      <p class="center" style="margin-top:1.4rem"><a class="btn btn-outline" href={lp(lang, '/katha-list/')}>{t(lang, 'viewAll')}</a></p>
-    </div>
-  </section>
-
   <section class="cta-band">
+    <NaamChakra />
     <div class="container">
-      <div class="hand" style="font-size:1.6rem;color:#ffd9a0">॥ जय श्री राम ॥</div>
-      <h2>{hi ? 'अपने गाँव-नगर में श्रीराम कथा का आयोजन करें' : 'Host a Shri Ram Katha in your village or town'}</h2>
-      <p>{hi ? 'नौ दिवसीय, सात दिवसीय या एक-दो दिन की कथा, सुन्दरकाण्ड पाठ अथवा प्रवचन — विवरण भेजें, संस्थान आपसे संपर्क करेगा।' : 'A nine-day, seven-day or short katha, Sundar Kand path or pravachan — send your details and the Sansthan will contact you.'}</p>
-      <div class="btn-row center">
-        <button class="btn btn-saffron" type="button" data-open-booking><Icon name="calendar" /> {t(lang, 'bookKatha')}</button>
+      <h2>{hi ? 'अपने गाँव में रामकथा कराइए' : 'Bring the Ram Katha to your village'}</h2>
+      <p>{hi ? 'तारीख़ और जगह बता दीजिए। संस्थान फ़ोन करके बाक़ी सब आपके साथ तय कर लेगा।' : 'Tell us the dates and the place. The Sansthan will call and settle the rest with you.'}</p>
+      <div class="btn-row">
+        <button class="btn btn-saffron" type="button" data-open-booking>{t(lang, 'bookKatha')}</button>
         <a class="btn btn-light" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
         <a class="btn btn-wa" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t(lang, 'whatsapp')}</a>
       </div>
     </div>
   </section>
 </BaseLayout>
+<style>
+  .parichay {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .rows + .btn,
+  .rows + ul + .btn {
+    margin-top: 1rem;
+  }
+  @media (max-width: 860px) {
+    .parichay {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

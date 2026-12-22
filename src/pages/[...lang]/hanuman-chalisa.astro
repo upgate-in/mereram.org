@@ -9,10 +9,10 @@ import { abs, faqSchema, graph } from '@/lib/schema';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? 'श्री हनुमान चालीसा — अर्थ सहित (हिंदी व अंग्रेज़ी)' : 'Shri Hanuman Chalisa — lyrics with meaning in Hindi and English';
+const title = hi ? 'श्री हनुमान चालीसा हिंदी में, अर्थ सहित' : 'Hanuman Chalisa lyrics with meaning in English';
 const description = hi
-  ? 'गोस्वामी तुलसीदास रचित सम्पूर्ण श्री हनुमान चालीसा — 40 चौपाइयाँ और 3 दोहे, सरल हिंदी अर्थ, अंग्रेज़ी अनुवाद और रोमन लिपि में।'
-  : 'The complete Shri Hanuman Chalisa by Goswami Tulsidas — all 40 chaupais and 3 dohas in Devanagari and roman script, with simple Hindi and English meanings.';
+  ? 'गोस्वामी तुलसीदास रचित पूरी श्री हनुमान चालीसा: 40 चौपाइयाँ और 3 दोहे, हर पंक्ति का सरल हिंदी अर्थ और रोमन लिपि के साथ।'
+  : 'The complete Shri Hanuman Chalisa by Goswami Tulsidas: all 40 chaupais and 3 dohas in Devanagari and roman script, with a simple meaning for every verse.';
 const url = abs(Astro.site, lp(lang, '/hanuman-chalisa/'));
 const ld = graph(
   {
@@ -29,11 +29,11 @@ const ld = graph(
 );
 ---
 <BaseLayout lang={lang} dual title={title} description={description} image={`/images/og/hanuman-${lang}.jpg`} jsonLd={ld}>
-  <PageHero lang={lang} title={t(lang, 'hanumanChalisa')} lead={hi ? 'जय हनुमान ज्ञान गुन सागर — सम्पूर्ण पाठ, अर्थ सहित।' : 'Jai Hanuman gyan gun sagar — the full text with meaning.'} bgWord="हनुमान" crumbs={[{ name: t(lang, 'granth'), href: '/ramcharitmanas/' }, { name: t(lang, 'hanumanChalisa') }]} />
+  <PageHero lang={lang} title={t(lang, 'hanumanChalisa')} lead={hi ? 'पूरा पाठ, हर चौपाई के अर्थ के साथ।' : 'The full text, with the meaning of every chaupai.'} crumbs={[{ name: t(lang, 'granth'), href: '/ramcharitmanas/' }, { name: t(lang, 'hanumanChalisa') }]} />
   <section class="section">
     <div class="container reader" id="reader">
       <div class="reader-toolbar" data-pagefind-ignore>
-        <span class="muted small">{hi ? '40 चौपाइयाँ · 3 दोहे · रचयिता: गोस्वामी तुलसीदास' : '40 chaupais · 3 dohas · by Goswami Tulsidas'}</span>
+        <span class="muted small">{hi ? '40 चौपाइयाँ, 3 दोहे। रचना: गोस्वामी तुलसीदास' : '40 chaupais and 3 dohas by Goswami Tulsidas'}</span>
         <span style="display:flex;gap:1rem;flex-wrap:wrap">
           <label><input type="checkbox" data-toggle="hide-iast" checked /> {hi ? 'रोमन' : 'Roman'}</label>
           <label><input type="checkbox" data-toggle="hide-en" checked /> {hi ? 'अर्थ' : 'Meaning'}</label>
@@ -60,8 +60,7 @@ const ld = graph(
   <section class="section section-sand">
     <div class="container" style="max-width:860px">
       <div class="section-head">
-        <h2>{hi ? 'प्रश्नोत्तर' : 'Questions & answers'}</h2>
-        <div class="ornament"></div>
+        <h2>{hi ? 'चालीसा के बारे में' : 'About the Chalisa'}</h2>
       </div>
       <div class="faq">
         {CHALISA_FAQ.map((f) => (
@@ -71,9 +70,9 @@ const ld = graph(
           </details>
         ))}
       </div>
-      <div class="btn-row center" style="margin-top:1.6rem">
+      <div class="btn-row" style="margin-top:1.6rem">
         <a class="btn btn-saffron" href="/ramcharitmanas/sundar-kand/"><Icon name="book" /> {hi ? 'सुन्दरकाण्ड पढ़ें' : 'Read the Sundar Kand'}</a>
-        <a class="btn btn-outline" href={lp(lang, '/upcoming-kathas/')}><Icon name="calendar" /> {hi ? 'मंगलवार सुन्दरकाण्ड पाठ' : 'Tuesday Sundar Kand path'}</a>
+        <a class="btn btn-ink" href={lp(lang, '/upcoming-kathas/')}><Icon name="calendar" /> {hi ? 'मंगलवार का सुन्दरकाण्ड' : 'Tuesday Sundar Kand'}</a>
       </div>
     </div>
   </section>

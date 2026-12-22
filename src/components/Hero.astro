@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { lp, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+---
+<section class="hero">
+  <div class="hero-text container">
+    <h1>{hi ? <>रामकथा सुनिए,<br />रवि जी ‘समदर्शी’ से</> : <>Hear the Ram Katha<br />from Ravi Ji ‘Samdarshi’</>}</h1>
+    <p>
+      {hi
+        ? 'उझानी, बदायूँ के मेरे राम सेवा आश्रम से श्रीरामचरितमानस की कथा। नौ दिन, सात दिन, या एक शाम का सुन्दरकाण्ड।'
+        : 'The Ramcharitmanas, told from Mere Ram Seva Ashram in Ujhani, Budaun. Nine days, seven days, or one evening of Sundar Kand.'}
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-saffron" type="button" data-open-booking>{t(lang, 'bookKatha')}</button>
+      <a class="btn btn-ink" href={lp(lang, '/videos/')}><Icon name="youtube" /> {hi ? 'कथा के वीडियो' : 'Watch the katha'}</a>
+    </div>
+  </div>
+  <div class="stage" role="img" aria-label={hi ? 'राम और लक्ष्मण हाथ जोड़कर विश्वामित्र मुनि के पास आते हुए, सत्रहवीं सदी का पहाड़ी चित्र' : 'Rama and Lakshman walk up to the sage Vishvamitra with folded hands, from a 17th-century Pahari painting'}>
+    <img
+      class="maidan"
+      src="/images/hero/maidan-1800.webp"
+      srcset="/images/hero/maidan-1100.webp 1100w, /images/hero/maidan-1800.webp 1800w, /images/hero/maidan-3000.webp 3000w"
+      sizes="(max-width: 760px) 700px, 120vw"
+      width="3000"
+      height="1344"
+      alt=""
+      fetchpriority="high"
+    />
+    <img class="muni" src="/images/hero/vishwamitra.webp" width="434" height="801" alt="" />
+    <div class="bhai"><img src="/images/hero/ram-lakshman.webp" width="691" height="553" alt="" /></div>
+  </div>
+  <a class="hero-credit" href={lp(lang, '/chitra-sabhar/')}>{hi ? 'चित्र: विश्वामित्र मुनि के साथ राम-लक्ष्मण, जम्मू, लगभग 1685' : 'Painting: Rama and Lakshman with Vishvamitra, Jammu, about 1685'}</a>
+</section>

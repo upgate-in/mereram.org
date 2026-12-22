@@ -11,7 +11,7 @@ const title = hi ? 'गोपनीयता नीति' : 'Privacy Policy';
 const description = hi ? 'मेरे राम सेवा संस्थान की वेबसाइट पर आपकी जानकारी कैसे ली और उपयोग की जाती है।' : 'How the Mere Ram Seva Sansthan website collects and uses your information.';
 ---
 <BaseLayout lang={lang} dual title={title} description={description}>
-  <PageHero lang={lang} title={t(lang, 'privacy')} bgWord="विश्वास" crumbs={[{ name: t(lang, 'privacy') }]} />
+  <PageHero lang={lang} title={t(lang, 'privacy')} crumbs={[{ name: t(lang, 'privacy') }]} />
   <section class="section">
     <div class="container prose" style="max-width:820px">
       {
@@ -57,13 +57,13 @@ const description = hi ? 'मेरे राम सेवा संस्था
               <li>The chaupai image made by “Share” is drawn inside your own browser and is never uploaded to us.</li>
             </ul>
             <h2>Your rights</h2>
-            <p>You may ask us at any time to correct or delete the details you gave us — call or WhatsApp {SITE.phoneDisplay}.</p>
+            <p>You may ask us at any time to correct or delete the details you gave us. Call or WhatsApp {SITE.phoneDisplay}.</p>
             <h2>Contact</h2>
             <p>{SITE.address.en}<br />Phone / WhatsApp: <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
           </>
         )
       }
-      <p><a href={lp(lang, '/contact/')}>{t(lang, 'contactUs')} →</a></p>
+      <p><a href={lp(lang, '/contact/')}>{t(lang, 'contactUs')}</a></p>
     </div>
   </section>
 </BaseLayout>

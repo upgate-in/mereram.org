@@ -41,6 +41,7 @@ export const NAV: NavItem[] = [
     children: [
       { label: { hi: 'फ़ोटो', en: 'Photos' }, href: '/gallery/' },
       { label: { hi: 'वीडियो', en: 'Videos' }, href: '/videos/' },
+      { label: { hi: 'चित्र कहाँ से आए', en: 'About the paintings' }, href: '/chitra-sabhar/' },
     ],
   },
   {
@@ -90,6 +91,7 @@ export const FOOTER_COLS: { title: L10n; links: NavItem[] }[] = [
       { label: { hi: 'आज की चौपाई', en: "Today's Chaupai" }, href: '/daily-chaupai/' },
       { label: { hi: 'कथा सागर (ब्लॉग)', en: 'Blog' }, href: '/blog/' },
       { label: { hi: 'वीडियो', en: 'Videos' }, href: '/videos/' },
+      { label: { hi: 'चित्र कहाँ से आए', en: 'About the paintings' }, href: '/chitra-sabhar/' },
       { label: { hi: 'फ़ोटो गैलरी', en: 'Photos' }, href: '/gallery/' },
     ],
   },

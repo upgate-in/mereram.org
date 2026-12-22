@@ -10,35 +10,35 @@ import { langPaths, lp, t, type Lang } from '@/i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? 'आज की चौपाई — श्रीरामचरितमानस की दैनिक चौपाई अर्थ सहित' : "Today's Chaupai — a daily verse from the Ramcharitmanas with meaning";
+const title = hi ? 'आज की चौपाई: रोज़ मानस की एक चौपाई, अर्थ सहित' : "Today's Chaupai: a verse from the Ramcharitmanas every day";
 const description = hi
-  ? 'प्रतिदिन श्रीरामचरितमानस की एक चुनी हुई चौपाई, सरल हिंदी और अंग्रेज़ी अर्थ के साथ। चित्र बनाकर व्हाट्सऐप, फ़ेसबुक पर साझा करें।'
-  : 'One handpicked chaupai from the Shri Ramcharitmanas every day, with a simple Hindi and English meaning. Share it as a branded image on WhatsApp or Facebook.';
+  ? 'हर दिन श्रीरामचरितमानस की एक चौपाई, सरल हिंदी और अंग्रेज़ी अर्थ के साथ। एक बटन से उसका चित्र बनाकर व्हाट्सऐप पर भेजिए।'
+  : 'One handpicked chaupai from the Shri Ramcharitmanas every day, with a simple Hindi and English meaning. One tap turns it into a picture you can send on WhatsApp.';
 const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(hi ? 'जय सियाराम! मुझे प्रतिदिन की चौपाई व्हाट्सऐप पर भेजें।' : 'Jai Siyaram! Please send me the daily chaupai on WhatsApp.')}`;
 ---
 <BaseLayout lang={lang} dual title={title} description={description} image={`/images/og/chaupai-${lang}.jpg`}>
-  <PageHero lang={lang} title={t(lang, 'dailyChaupai')} lead={hi ? 'हर दिन मानस का एक मोती — अर्थ के साथ।' : 'A pearl from the Manas every day — with its meaning.'} bgWord="चौपाई" crumbs={[{ name: t(lang, 'granth'), href: '/ramcharitmanas/' }, { name: t(lang, 'dailyChaupai') }]} />
+  <PageHero lang={lang} title={t(lang, 'dailyChaupai')} lead={hi ? 'रोज़ सुबह एक चौपाई, पूरे दिन के लिए।' : 'One chaupai each morning, to carry through the day.'} crumbs={[{ name: t(lang, 'granth'), href: '/ramcharitmanas/' }, { name: t(lang, 'dailyChaupai') }]} />
   <section class="section">
     <div class="container" style="max-width:860px">
       <ChaupaiCard lang={lang} />
       <div class="notice" style="margin-top:1.2rem">
-        <strong>{hi ? 'चित्र कैसे साझा करें?' : 'How to share the image'}</strong>
+        <strong>{hi ? 'चित्र कैसे भेजें' : 'How to send the picture'}</strong>
         <ol style="margin:.4rem 0 0;padding-left:1.2rem">
-          <li>{hi ? '"चित्र के रूप में साझा करें" दबाएँ — मोबाइल पर सीधे व्हाट्सऐप/फ़ेसबुक चुन सकते हैं।' : 'Tap “Share as image” — on a phone you can pick WhatsApp or Facebook straight away.'}</li>
-          <li>{hi ? 'कंप्यूटर पर चित्र डाउनलोड होगा, जिसे स्टेटस या पोस्ट में लगा सकते हैं।' : 'On a computer the image downloads, ready for your status or post.'}</li>
-          <li>{hi ? 'चित्र पर रवि जी समदर्शी और संस्थान का नाम-नंबर अंकित रहता है।' : 'The image carries the name and number of Ravi Ji Samdarshi and the Sansthan.'}</li>
+          <li>{hi ? '"चित्र बनाकर भेजें" दबाइए। मोबाइल पर वहीं से व्हाट्सऐप या फ़ेसबुक चुन लीजिए।' : 'Tap “Share as a picture”. On a phone you can pick WhatsApp or Facebook right there.'}</li>
+          <li>{hi ? 'कंप्यूटर पर चित्र डाउनलोड हो जाएगा।' : 'On a computer the picture is downloaded.'}</li>
+          <li>{hi ? 'चित्र पर संस्थान का नाम और फ़ोन नंबर लिखा रहता है।' : 'The picture carries the Sansthan’s name and phone number.'}</li>
         </ol>
       </div>
     </div>
   </section>
   <section class="section section-sand">
-    <div class="container" style="max-width:860px;text-align:center">
-      <h2>{hi ? 'प्रतिदिन चौपाई व्हाट्सऐप पर पाएँ' : 'Get the daily chaupai on WhatsApp'}</h2>
-      <p>{hi ? `संग्रह में ${CHAUPAIS.length} चौपाइयाँ हैं, जो क्रम से प्रतिदिन बदलती हैं। सभी चौपाइयाँ एक साथ पढ़ने के लिए "कथा चौपाइयाँ" देखें।` : `The collection has ${CHAUPAIS.length} chaupais that change every day in turn. To read them all at once, open “Katha Chaupais”.`}</p>
-      <div class="btn-row center">
-        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> {hi ? 'व्हाट्सऐप पर जुड़ें' : 'Join on WhatsApp'}</a>
-        <a class="btn btn-outline" href={lp(lang, '/katha-chaupai/')}>{t(lang, 'kathaChaupai')} ({CHAUPAIS.length})</a>
-        <a class="btn btn-outline" href="/ramcharitmanas/">{t(lang, 'manas')}</a>
+    <div class="container" style="max-width:860px">
+      <h2>{hi ? 'रोज़ की चौपाई व्हाट्सऐप पर' : 'The daily chaupai on WhatsApp'}</h2>
+      <p>{hi ? `व्हाट्सऐप पर मँगानी हो तो संस्थान को संदेश भेजिए। सारी ${CHAUPAIS.length} चौपाइयाँ एक साथ भी पढ़ सकते हैं।` : `To ask for it on WhatsApp, send the Sansthan a message. You can also read all ${CHAUPAIS.length} chaupais together.`}</p>
+      <div class="btn-row">
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" /> {hi ? 'संदेश भेजें' : 'Send a message'}</a>
+        <a class="btn btn-ink" href={lp(lang, '/katha-chaupai/')}>{t(lang, 'kathaChaupai')} ({CHAUPAIS.length})</a>
+        <a class="btn btn-ink" href="/ramcharitmanas/">{t(lang, 'manas')}</a>
       </div>
     </div>
   </section>

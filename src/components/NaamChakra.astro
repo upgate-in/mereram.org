@@ -1,0 +1,20 @@
+---
+/** Rings of the name राम, turning slowly in opposite directions like a mala. */
+const rings = [118, 148, 178, 208, 238, 268];
+const count = (r: number) => Math.floor((2 * Math.PI * r) / 34);
+---
+<svg class="naam-chakra" viewBox="-290 -290 580 580" aria-hidden="true" focusable="false">
+  <defs>
+    {rings.map((r) => <path id={`naam-${r}`} d={`M0 ${-r} A${r} ${r} 0 1 1 -0.01 ${-r}`} />)}
+  </defs>
+  {
+    rings.map((r, i) => (
+      <g class={i % 2 ? 'ulta' : 'seedha'} style={`opacity:${(0.95 - i * 0.11).toFixed(2)}`}>
+        <text>
+          <textPath href={`#naam-${r}`} textLength={(2 * Math.PI * r - 6).toFixed(0)}>{'राम '.repeat(count(r)).trim()}</textPath>
+        </text>
+      </g>
+    ))
+  }
+  <text class="beech" text-anchor="middle" y="26">राम</text>
+</svg>

@@ -61,7 +61,7 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
     document.fonts.load('48px "Tiro Devanagari Hindi"', 'राम'),
     document.fonts.load('600 32px "Mukta"', 'राम'),
     document.fonts.load('400 32px "Mukta"', 'राम'),
-    document.fonts.load('700 48px "Kalam"', 'राम'),
+    document.fonts.load('400 48px "Rozha One"', 'राम'),
   ]).catch(() => {});
   if (!figure) figure = await loadImage(withBase('/images/ravi-ji-cutout.webp')).catch(() => null);
 
@@ -70,50 +70,26 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
   cv.height = H;
   const ctx = cv.getContext('2d')!;
 
-  // background
-  const g = ctx.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, '#fffaf1');
-  g.addColorStop(0.55, '#f8e8cf');
-  g.addColorStop(1, '#efd2a8');
-  ctx.fillStyle = g;
+  // white page inside the vermilion border of the old folios
+  ctx.fillStyle = '#b5291f';
   ctx.fillRect(0, 0, W, H);
-  // mandala rings
-  ctx.save();
-  ctx.strokeStyle = 'rgba(138,90,50,0.10)';
-  for (let r = 120; r < 760; r += 46) {
-    ctx.lineWidth = r % 92 === 0 ? 2 : 1;
-    ctx.beginPath();
-    ctx.arc(W / 2, 560, r, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.restore();
-  // border
-  ctx.strokeStyle = '#b07d52';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(34, 34, W - 68, H - 68);
-  ctx.strokeStyle = 'rgba(176,125,82,.45)';
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.fillStyle = '#231b26';
+  ctx.fillRect(40, 40, W - 80, H - 80);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(44, 44, W - 88, H - 88);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   // heading
-  ctx.fillStyle = '#c2571f';
-  ctx.font = '700 58px "Kalam", cursive';
+  ctx.fillStyle = '#b5291f';
+  ctx.font = '400 58px "Rozha One", serif';
   ctx.fillText(c.heading, W / 2, 150);
-  ctx.fillStyle = '#8a5a32';
+  ctx.fillStyle = '#8c1b14';
   ctx.font = '600 28px "Mukta", sans-serif';
   ctx.fillText(c.dateLabel, W / 2, 196);
-  // ornament
-  ctx.fillStyle = '#b07d52';
-  ctx.fillRect(W / 2 - 90, 222, 180, 3);
-  ctx.beginPath();
-  ctx.arc(W / 2, 223.5, 8, 0, Math.PI * 2);
-  ctx.fill();
-
   // verse
   let y = 300;
-  ctx.fillStyle = '#3b2412';
+  ctx.fillStyle = '#231b26';
   const verseText = c.lines.flatMap((l) => l.split(/(?<=।)\s*/)).filter(Boolean);
   const vsize = verseText.length > 6 ? 40 : verseText.length > 4 ? 44 : 50;
   ctx.font = `${vsize}px "Tiro Devanagari Hindi", serif`;
@@ -124,12 +100,10 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
     }
   }
   y += 12;
-  ctx.fillStyle = '#b07d52';
-  ctx.fillRect(W / 2 - 40, y - 18, 80, 2);
   y += 34;
 
   // meaning
-  ctx.fillStyle = '#4b3e33';
+  ctx.fillStyle = '#4d4552';
   const room = 1010 - y;
   const m = fitLines(ctx, c.meaning, '"Mukta", sans-serif', 34, 24, W - 190, Math.max(3, Math.floor(room / 44)));
   ctx.font = `${m.size}px "Mukta", sans-serif`;
@@ -149,24 +123,21 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
     }
   }
   // source
-  ctx.fillStyle = '#8a5a32';
+  ctx.fillStyle = '#8c1b14';
   ctx.font = '600 28px "Mukta", sans-serif';
   ctx.fillText(c.source, W / 2, 1060);
 
   // branding band
   const by = 1110;
-  const bg = ctx.createLinearGradient(0, by, W, H);
-  bg.addColorStop(0, '#8a5a32');
-  bg.addColorStop(1, '#c2571f');
-  ctx.fillStyle = bg;
-  ctx.fillRect(50, by, W - 100, H - by - 50);
+  ctx.fillStyle = '#e6a522';
+  ctx.fillRect(44, by, W - 88, H - by - 44);
   // avatar
   const cx = 160;
   const cy = by + 95;
   ctx.save();
   ctx.beginPath();
   ctx.arc(cx, cy, 78, 0, Math.PI * 2);
-  ctx.fillStyle = '#f6d9a8';
+  ctx.fillStyle = '#fbeabd';
   ctx.fill();
   ctx.clip();
   if (figure) {
@@ -174,21 +145,21 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
     ctx.drawImage(figure, cx - 105, cy - 70, 210, figure.height * s);
   }
   ctx.restore();
-  ctx.strokeStyle = '#fff3dc';
+  ctx.strokeStyle = '#b5291f';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.arc(cx, cy, 78, 0, Math.PI * 2);
   ctx.stroke();
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#fff';
-  ctx.font = '700 44px "Kalam", cursive';
+  ctx.fillStyle = '#231b26';
+  ctx.font = '400 44px "Rozha One", serif';
   ctx.fillText(c.person, 270, by + 78);
   ctx.font = '600 27px "Mukta", sans-serif';
-  ctx.fillStyle = '#ffe9cc';
+  ctx.fillStyle = '#231b26';
   ctx.fillText(c.org, 270, by + 120);
   ctx.font = '400 25px "Mukta", sans-serif';
-  ctx.fillText(`☎ ${c.phone}   •   ${c.site}`, 270, by + 160);
+  ctx.fillText(`${c.phone}    ${c.site}`, 270, by + 160);
   return cv;
 }
 

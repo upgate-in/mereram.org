@@ -57,6 +57,7 @@ const ld = p.jsonLd ? (Array.isArray(p.jsonLd) ? p.jsonLd : [p.jsonLd]) : [];
 <meta property="og:description" content={p.description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={img} />
+{!p.image?.includes('/ravi-ji') && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
 <meta property="og:image:alt" content={p.imageAlt ?? p.title ?? SITE.siteName[p.lang]} />
 <meta property="og:locale" content={locale} />
 <meta property="og:locale:alternate" content={p.lang === 'hi' ? 'en_IN' : 'hi_IN'} />

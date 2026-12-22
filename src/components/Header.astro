@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { NAV, type NavItem } from '@/config/nav';
 import { SITE } from '@/config/site';
 import { lp, switchPath, t, type Lang } from '@/i18n';
+import { youtubeUrl } from '@/lib/youtube';
 import { stripBase } from '@/lib/base';
 
 interface Props {
@@ -35,19 +36,17 @@ const isActive = (it: NavItem): boolean => {
     <div class="socials">
       <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
       <a href={SITE.social.x} target="_blank" rel="noopener" aria-label="X (Twitter)"><Icon name="x" /></a>
-      <a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+      <a href={youtubeUrl} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
       <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
     </div>
     <a class="brand" href={lp(lang, '/')} aria-label={SITE.siteName[lang]}>
       <span class="brand-mark">॥ मेरे राम ॥</span>
-      <span class="brand-sub">Ravi Ji Samdarshi</span>
+      <span class="brand-sub">{SITE.person[lang]}</span>
     </a>
     <div class="header-tools">
       <a class="lang-switch" href={switchHref} hreflang={other === 'hi' ? 'hi' : 'en'} lang={other} data-lang-switch>
-        <span class="flag" aria-hidden="true">{other === 'en' ? '🇬🇧' : '🇮🇳'}</span>
         <span>{other === 'en' ? 'English' : 'हिन्दी'}</span>
         <span class="lang-name-long visually-hidden">{other === 'en' ? 'Read this site in English' : 'यह वेबसाइट हिन्दी में पढ़ें'}</span>
-        <Icon name="chevron" size={16} />
       </a>
     </div>
   </div>
@@ -96,7 +95,7 @@ const isActive = (it: NavItem): boolean => {
       <div class="socials">
         <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
         <a href={SITE.social.x} target="_blank" rel="noopener" aria-label="X"><Icon name="x" /></a>
-        <a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+        <a href={youtubeUrl} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
         <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
       </div>
     </div>

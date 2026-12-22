@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
 import ScriptureNote from '@/components/ScriptureNote.astro';
 import { manasIndex, MANAS_ORDER } from '@/lib/scripture';
 import { hiNum } from '@/i18n';
@@ -20,19 +19,19 @@ const HI_SUMMARY: Record<string, string> = {
 };
 const POPULAR = [
   { k: 'bal-kand', g: '112', hi: 'मंगल भवन अमंगल हारी', en: 'Mangal bhavan amangal hari' },
-  { k: 'bal-kand', g: '192', hi: 'भए प्रगट कृपाला — श्रीराम जन्म', en: 'Ram Janm stuti' },
+  { k: 'bal-kand', g: '192', hi: 'भए प्रगट कृपाला (श्रीराम जन्म)', en: 'Ram Janm stuti' },
   { k: 'bal-kand', g: '261', hi: 'धनुष भंग', en: 'Breaking of the bow' },
   { k: 'ayodhya-kand', g: '100', hi: 'केवट प्रसंग', en: 'Kevat the boatman' },
   { k: 'ayodhya-kand', g: '218', hi: 'भरत सरिस को राम सनेही', en: 'Bharat’s love' },
-  { k: 'aranya-kand', g: '35', hi: 'शबरी — नवधा भक्ति', en: 'Shabari & navadha bhakti' },
+  { k: 'aranya-kand', g: '35', hi: 'शबरी और नवधा भक्ति', en: 'Shabari & navadha bhakti' },
   { k: 'kishkindha-kand', g: '2', hi: 'हनुमान मिलन', en: 'Meeting Hanuman' },
   { k: 'sundar-kand', g: '43', hi: 'विभीषण शरणागति', en: 'Vibhishan’s refuge' },
   { k: 'lanka-kand', g: '2', hi: 'रामेश्वर स्थापना', en: 'Rameshwaram' },
   { k: 'uttar-kand', g: '21', hi: 'रामराज्य', en: 'Ram Rajya' },
 ];
 const units = kands.reduce((n, k) => n + k.groups.length, 0);
-const title = 'श्रीरामचरितमानस — सम्पूर्ण पाठ अर्थ सहित | Ramcharitmanas with English meaning';
-const description = 'गोस्वामी तुलसीदास कृत सम्पूर्ण श्रीरामचरितमानस (गीता प्रेस पाठ) — सातों काण्ड, दोहा-दर-दोहा, IAST, अंग्रेज़ी अर्थ, शब्दार्थ और टीका-संकेत सहित। Complete Ramcharitmanas, doha by doha, with English meaning.';
+const title = 'सम्पूर्ण श्रीरामचरितमानस अर्थ सहित | Ramcharitmanas with English meaning';
+const description = 'गोस्वामी तुलसीदास कृत सम्पूर्ण श्रीरामचरितमानस (गीता प्रेस पाठ)। सातों काण्ड, दोहे के क्रम से, IAST, अंग्रेज़ी अर्थ, शब्दार्थ और टीका-संकेत सहित। Complete Ramcharitmanas, doha by doha, with English meaning.';
 const ld = graph({
   '@type': 'Book',
   '@id': abs(Astro.site, '/ramcharitmanas/') + '#book',
@@ -45,16 +44,16 @@ const ld = graph({
 });
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={title} title="श्रीरामचरितमानस" description={description} image="/images/og/manas-hi.jpg" type="book" jsonLd={ld}>
-  <PageHero lang="hi" title="श्रीरामचरितमानस" lead="गोस्वामी तुलसीदास कृत — सम्पूर्ण पाठ, दोहा-दर-दोहा। The complete Manas with English meaning, word meanings and commentary notes." bgWord="मानस" crumbs={[{ name: 'ग्रंथ' }, { name: 'श्रीरामचरितमानस' }]} />
+  <PageHero lang="hi" title="श्रीरामचरितमानस" lead="गोस्वामी तुलसीदास की पूरी मानस, दोहे के क्रम से। The complete Manas with English meaning, word meanings and commentary notes." crumbs={[{ name: 'ग्रंथ' }, { name: 'श्रीरामचरितमानस' }]} />
   <section class="section">
     <div class="container" style="max-width:1080px">
       <div class="split" style="align-items:start">
         <div class="prose">
-          <p>श्रीरामचरितमानस सात काण्डों (सोपानों) में विभक्त है। यहाँ प्रत्येक काण्ड को दोहों के क्रम में पढ़ा जा सकता है — हर पृष्ठ पर एक दोहा और उससे पहले की चौपाइयाँ, साथ में रोमन लिप्यंतरण (IAST), अंग्रेज़ी अर्थ, कठिन शब्दों के अर्थ, भावार्थ और टीका-संकेत।</p>
+          <p>श्रीरामचरितमानस सात काण्डों (सोपानों) में विभक्त है। यहाँ प्रत्येक काण्ड को दोहों के क्रम में पढ़ा जा सकता है। हर पृष्ठ पर एक दोहा और उससे पहले की चौपाइयाँ, साथ में रोमन लिप्यंतरण (IAST), अंग्रेज़ी अर्थ, कठिन शब्दों के अर्थ, भावार्थ और टीका-संकेत।</p>
           <p lang="en">The Shri Ramcharitmanas of Goswami Tulsidas is divided into seven kands. Read each one doha by doha: every page carries the chaupais leading up to a doha in Devanagari, with IAST transliteration, an English translation, word meanings, a reflection and notes in the spirit of the classical commentaries.</p>
         </div>
         <div class="card"><div class="card-body">
-          <h2 style="margin-top:0;font-size:1.2rem">लोकप्रिय प्रसंग · Popular passages</h2>
+          <h2 style="margin-top:0;font-size:1.2rem">लोकप्रिय प्रसंग (Popular passages)</h2>
           <div class="chips">
             {POPULAR.map((p) => <a class="chip" href={`/ramcharitmanas/${p.k}/doha-${p.g}/`} title={p.en}>{p.hi}</a>)}
           </div>
@@ -65,16 +64,15 @@ const ld = graph({
           kands.map((k, i) => (
             <a class="card kand-card" href={`/ramcharitmanas/${k.slug}/`}>
               <div class="card-body">
-                <div class="eyebrow">{NUM[i]} सोपान · Book {i + 1}</div>
                 <h2 style="margin:.2rem 0 .4rem">{k.hi} <span class="muted" style="font-size:.7em">{k.en}</span></h2>
                 <p style="margin:0 0 .5rem">{HI_SUMMARY[k.slug]}</p>
-                <p class="small muted" style="margin:0">{hiNum(k.groups.filter((g) => /^\d+$/.test(g.id)).length)} दोहे · {k.sections.length} प्रसंग <Icon name="arrow-right" size={16} /></p>
+                <p class="small muted" style="margin:0">{hiNum(k.groups.filter((g) => /^\d+$/.test(g.id)).length)} दोहे, {hiNum(k.sections.length)} प्रसंग</p>
               </div>
             </a>
           ))
         }
       </div>
-      <p class="small muted" style="margin-top:1.2rem">कुल {hiNum(units)} पृष्ठ · {units} pages</p>
+      <p class="small muted" style="margin-top:1.2rem">कुल {hiNum(units)} पृष्ठ, {units} pages</p>
       <ScriptureNote kind="manas" />
     </div>
   </section>

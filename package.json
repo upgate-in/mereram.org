@@ -16,10 +16,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/cabin": "^5.3.1",
-    "@fontsource/kalam": "^5.3.1",
-    "@fontsource/libre-baskerville": "^5.3.1",
     "@fontsource/mukta": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
     "@fontsource/tiro-devanagari-hindi": "^5.3.1",
     "astro": "^7.5.1",
     "pagefind": "^1.6.0",

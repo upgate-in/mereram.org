@@ -11,23 +11,14 @@ import { faqSchema, graph, organizationSchema } from '@/lib/schema';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? "श्रीराम कथा बुकिंग — रवि जी 'समदर्शी' की कथा अपने नगर में कराएँ" : "Book a Shri Ram Katha — host Ravi Ji 'Samdarshi' in your town";
+const mail = !!(SITE.booking.email || SITE.booking.web3formsKey);
+const title = hi ? "रवि जी 'समदर्शी' की श्रीराम कथा बुक करें" : "Book a Shri Ram Katha by Ravi Ji 'Samdarshi'";
 const description = hi
-  ? "रवि जी 'समदर्शी' की नौ दिवसीय/सात दिवसीय श्रीराम कथा, संगीतमय सुन्दरकाण्ड या प्रवचन की बुकिंग — ऑनलाइन फ़ॉर्म भरें या +91 94110 48839 पर कॉल/व्हाट्सऐप करें।"
-  : "Book a nine-day or seven-day Shri Ram Katha, a musical Sundar Kand or a pravachan by Ravi Ji 'Samdarshi' — fill the online form or call/WhatsApp +91 94110 48839.";
+  ? "अपने गाँव या नगर में रवि जी 'समदर्शी' की नौ या सात दिन की श्रीराम कथा, संगीतमय सुन्दरकाण्ड या प्रवचन कराएँ। फ़ॉर्म भरें या +91 94110 48839 पर फ़ोन करें।"
+  : "Invite Ravi Ji 'Samdarshi' to your village or town for a nine-day or seven-day Shri Ram Katha, a musical Sundar Kand or a pravachan. Fill in the form or call +91 94110 48839.";
 const steps = hi
-  ? [
-      ['फ़ॉर्म भरें या कॉल करें', 'आयोजन का प्रकार, संभावित तिथि और स्थान बताएँ।'],
-      ['संस्थान संपर्क करेगा', 'तिथि की उपलब्धता देखकर प्रतिनिधि आपसे फ़ोन पर बात करेंगे।'],
-      ['रूपरेखा तय होगी', 'कलश यात्रा, कथा का समय, दैनिक प्रसंग और व्यवस्थाएँ तय की जाएँगी।'],
-      ['कथा से सेवा', 'कथा के साथ सेवा का संकल्प — रक्तदान, शिक्षा या अन्य सेवा प्रकल्प भी जोड़े जा सकते हैं।'],
-    ]
-  : [
-      ['Fill the form or call', 'Tell us the kind of programme, preferred dates and place.'],
-      ['The Sansthan calls back', 'After checking availability, a representative will speak with you.'],
-      ['Plan the outline', 'The kalash yatra, timings, daily episodes and arrangements are agreed.'],
-      ['From katha to seva', 'A seva resolve can be added to the katha — blood donation, education and more.'],
-    ];
+  ? ['आप फ़ॉर्म भरते हैं या फ़ोन करते हैं।', 'संस्थान तारीख़ देखकर आपको फ़ोन करता है।', 'कलश यात्रा, कथा का समय और बाक़ी व्यवस्था मिलकर तय होती है।', 'चाहें तो कथा के साथ रक्तदान शिविर जैसी कोई सेवा भी जोड़ सकते हैं।']
+  : ['You fill in the form or call.', 'The Sansthan checks the dates and calls you back.', 'Together you settle the kalash yatra, the timings and the arrangements.', 'If you like, add an act of seva to the katha, such as a blood donation camp.'];
 ---
 <BaseLayout
   lang={lang}
@@ -37,28 +28,29 @@ const steps = hi
   image={`/images/og/booking-${lang}.jpg`}
   jsonLd={graph(organizationSchema(lang, Astro.site), faqSchema(BOOKING_FAQ.map((f) => ({ q: f.q[lang], a: f.a[lang] }))))}
 >
-  <PageHero lang={lang} title={t(lang, 'bookKatha')} lead={hi ? 'अपने गाँव, नगर या संस्था में श्रीराम कथा, सुन्दरकाण्ड पाठ या प्रवचन का आयोजन करें।' : 'Host a Shri Ram Katha, Sundar Kand path or pravachan in your village, town or institution.'} bgWord="कथा" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'bookKatha') }]} />
+  <PageHero lang={lang} title={t(lang, 'bookKatha')} lead={hi ? 'तारीख़, जगह और एक फ़ोन नंबर। शुरुआत के लिए इतना काफ़ी है।' : 'A date, a place and a phone number are enough to begin.'} crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'bookKatha') }]} />
 
   <section class="section">
-    <div class="container" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2rem" data-book-grid>
-      <div class="card"><div class="card-body" style="padding:clamp(1.2rem,3vw,2rem)">
-        <h2 style="margin-top:0">{hi ? 'कथा बुकिंग फ़ॉर्म' : 'Katha booking form'}</h2>
-        <p class="muted">{hi ? '* वाले खाने आवश्यक हैं। फ़ॉर्म भेजते ही विवरण संस्थान तक पहुँच जाता है।' : 'Fields marked * are required. Your details reach the Sansthan as soon as you submit.'}</p>
+    <div class="container book-grid">
+      <div>
+        <h2>{hi ? 'कथा का विवरण' : 'About your katha'}</h2>
+        <p class="muted">
+          {mail
+            ? hi ? 'जहाँ * लगा है, वह जानकारी ज़रूरी है।' : 'Fields marked * are needed.'
+            : hi ? 'जहाँ * लगा है, वह जानकारी ज़रूरी है। भेजने पर व्हाट्सऐप खुलेगा, वहाँ बस Send दबा दीजिए।' : 'Fields marked * are needed. Sending opens WhatsApp with your details filled in; just press Send there.'}
+        </p>
         <BookingForm lang={lang} idp="bp" />
-      </div></div>
-      <aside class="grid" style="gap:1rem;align-content:start">
-        <div class="card"><div class="card-body">
-          <h3>{hi ? 'सीधे बात करें' : 'Talk to us directly'}</h3>
-          <p><a class="btn btn-dark" style="width:100%" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a></p>
-          <p><a class="btn btn-wa" style="width:100%" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(hi ? 'जय श्री राम 🙏 मैं श्रीराम कथा का आयोजन करना चाहता/चाहती हूँ।' : 'Jai Shri Ram 🙏 I would like to organise a Shri Ram Katha.')}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a></p>
-          <p class="small muted"><Icon name="pin" size={16} /> {SITE.address[lang]}</p>
-        </div></div>
-        <div class="card"><div class="card-body">
-          <h3>{hi ? 'आगे क्या होगा?' : 'What happens next?'}</h3>
-          <ol>
-            {steps.map(([a, b]) => <li><strong>{a}</strong> — {b}</li>)}
-          </ol>
-        </div></div>
+      </div>
+      <aside>
+        <h2>{hi ? 'फ़ोन पर बात करें' : 'Prefer to talk?'}</h2>
+        <div class="btn-row">
+          <a class="btn btn-ink" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
+          <a class="btn btn-wa" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(hi ? 'जय श्री राम 🙏 मैं श्रीराम कथा का आयोजन करना चाहता/चाहती हूँ।' : 'Jai Shri Ram 🙏 I would like to organise a Shri Ram Katha.')}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t(lang, 'whatsapp')}</a>
+        </div>
+        <h2 style="margin-top:2.2rem">{hi ? 'इसके बाद क्या होगा' : 'What happens next'}</h2>
+        <ol class="steps">
+          {steps.map((x) => <li>{x}</li>)}
+        </ol>
       </aside>
     </div>
   </section>
@@ -66,9 +58,7 @@ const steps = hi
   <section class="section section-warm">
     <div class="container container-narrow">
       <div class="section-head">
-        <div class="eyebrow">FAQ</div>
-        <h2>{hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}</h2>
-        <div class="ornament"></div>
+        <h2>{hi ? 'लोग अक्सर पूछते हैं' : 'Questions people ask'}</h2>
       </div>
       <div class="faq">
         {BOOKING_FAQ.map((f, i) => (
@@ -78,13 +68,28 @@ const steps = hi
           </details>
         ))}
       </div>
-      <p class="center" style="margin-top:1.4rem"><a href={lp(lang, '/ram-katha/')}>{hi ? 'श्रीराम कथा के नौ दिनों का सामान्य क्रम देखें →' : 'See the usual nine-day outline of a Ram Katha →'}</a></p>
+      <p style="margin-top:1.4rem"><a href={lp(lang, '/ram-katha/')}>{hi ? 'नौ दिन में किस दिन क्या होता है, यहाँ देखें' : 'See what happens on each of the nine days'}</a></p>
     </div>
   </section>
   <style>
+    .book-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+    .book-grid h2 {
+      margin-top: 0;
+    }
+    .steps {
+      margin: 0;
+      padding-left: 1.3em;
+    }
+    .steps li {
+      margin-bottom: 0.6rem;
+    }
     @media (max-width: 900px) {
-      [data-book-grid] {
-        grid-template-columns: 1fr !important;
+      .book-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>

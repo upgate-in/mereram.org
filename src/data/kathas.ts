@@ -1,8 +1,7 @@
 /**
  * Kathas and programmes. Add new ones at the top of the right list.
- * Dates are ISO (YYYY-MM-DD). `approx: true` shows "लगभग / approx." because
+ * Dates are ISO (YYYY-MM-DD). `approx: true` shows only the month and year, because
  * the date was worked out from a news report rather than an official notice.
- * `placeholder: true` marks sample entries — replace them with real programmes.
  */
 import type { L10n } from '@/i18n';
 
@@ -20,14 +19,13 @@ export interface Katha {
   prasang?: L10n;
   quote?: L10n;
   sources?: { name: string; url: string }[];
-  placeholder?: boolean;
   kind?: 'katha' | 'pravachan' | 'event';
 }
 
 export const PAST_KATHAS: Katha[] = [
   {
     id: 'risauli-2026',
-    title: { hi: 'श्रीराम कथा — रिसौली', en: 'Shri Ram Katha — Risauli' },
+    title: { hi: 'रिसौली में श्रीराम कथा', en: 'Shri Ram Katha in Risauli' },
     start: '2026-04-01',
     approx: true,
     place: { hi: 'रिसौली', en: 'Risauli' },
@@ -44,7 +42,7 @@ export const PAST_KATHAS: Katha[] = [
   },
   {
     id: 'nekpur-2026',
-    title: { hi: 'श्रीराम कथा महोत्सव — नेकपुर', en: 'Shri Ram Katha Mahotsav — Nekpur' },
+    title: { hi: 'नेकपुर का श्रीराम कथा महोत्सव', en: 'Shri Ram Katha Mahotsav in Nekpur' },
     start: '2026-03-01',
     approx: true,
     place: { hi: 'भगवान परशुराम विद्या मंदिर इंटर कॉलेज, नेकपुर', en: 'Bhagwan Parshuram Vidya Mandir Inter College, Nekpur' },
@@ -60,7 +58,7 @@ export const PAST_KATHAS: Katha[] = [
   },
   {
     id: 'risauli-mohanpatti-2024',
-    title: { hi: 'नौ दिवसीय श्रीराम कथा — रिसौली (मोहन पट्टी)', en: 'Nine-day Shri Ram Katha — Risauli (Mohan Patti)' },
+    title: { hi: 'मोहन पट्टी, रिसौली में नौ दिन की कथा', en: 'Nine-day Shri Ram Katha in Mohan Patti, Risauli' },
     start: '2024-02-12',
     end: '2024-02-20',
     approx: true,
@@ -80,7 +78,7 @@ export const PAST_KATHAS: Katha[] = [
   },
   {
     id: 'ujhani-krishna-market-2023',
-    title: { hi: 'श्रीराम कथा — कृष्णा मार्केट, उझानी', en: 'Shri Ram Katha — Krishna Market, Ujhani' },
+    title: { hi: 'कृष्णा मार्केट, उझानी में श्रीराम कथा', en: 'Shri Ram Katha at Krishna Market, Ujhani' },
     start: '2023-02-01',
     approx: true,
     place: { hi: 'कृष्णा मार्केट परिसर, उझानी', en: 'Krishna Market complex, Ujhani' },
@@ -91,7 +89,7 @@ export const PAST_KATHAS: Katha[] = [
   },
   {
     id: 'ujhani-dharamshala-2019',
-    title: { hi: 'नौ दिवसीय श्रीराम कथा — बाबूराम धर्मशाला, उझानी', en: 'Nine-day Shri Ram Katha — Babu Ram Dharamshala, Ujhani' },
+    title: { hi: 'बाबूराम धर्मशाला, उझानी में नौ दिन की कथा', en: 'Nine-day Shri Ram Katha at Babu Ram Dharamshala, Ujhani' },
     start: '2019-01-24',
     end: '2019-02-01',
     approx: true,
@@ -114,7 +112,7 @@ export const OTHER_PROGRAMMES: Katha[] = [
   {
     id: 'handloom-ujhani',
     kind: 'event',
-    title: { hi: 'हथकरघा उत्सव — मेरे राम आश्रम', en: 'Handloom festival — Mere Ram Ashram' },
+    title: { hi: 'मेरे राम आश्रम में हथकरघा उत्सव', en: 'Handloom festival at Mere Ram Ashram' },
     place: { hi: 'मेरे राम आश्रम, उझानी', en: 'Mere Ram Ashram, Ujhani' },
     district: { hi: 'बदायूँ, उत्तर प्रदेश', en: 'Budaun, Uttar Pradesh' },
     prasang: {
@@ -130,36 +128,13 @@ export const OTHER_PROGRAMMES: Katha[] = [
   },
 ];
 
-/** Sample upcoming programmes (placeholders) — replace with confirmed dates. */
-export const UPCOMING_KATHAS: Katha[] = [
-  {
-    id: 'sample-ujhani-2027-01',
-    placeholder: true,
-    title: { hi: 'नौ दिवसीय श्रीराम कथा', en: 'Nine-day Shri Ram Katha' },
-    start: '2027-01-18',
-    end: '2027-01-26',
-    place: { hi: 'मेरे राम सेवा आश्रम, उझानी', en: 'Mere Ram Seva Ashram, Ujhani' },
-    district: { hi: 'बदायूँ, उत्तर प्रदेश', en: 'Budaun, Uttar Pradesh' },
-    organiser: { hi: 'मेरे राम सेवा संस्थान', en: 'Mere Ram Seva Sansthan' },
-  },
-  {
-    id: 'sample-budaun-2027-02',
-    placeholder: true,
-    title: { hi: 'श्रीराम कथा — सात दिवसीय', en: 'Shri Ram Katha — seven days' },
-    start: '2027-02-15',
-    end: '2027-02-21',
-    place: { hi: 'स्थान शीघ्र घोषित होगा', en: 'Venue to be announced' },
-    district: { hi: 'बदायूँ, उत्तर प्रदेश', en: 'Budaun, Uttar Pradesh' },
-  },
-  {
-    id: 'sample-sundarkand-2027-03',
-    placeholder: true,
-    title: { hi: 'संगीतमय सुन्दरकाण्ड एवं प्रवचन', en: 'Musical Sundar Kand and pravachan' },
-    start: '2027-03-09',
-    place: { hi: 'मेरे राम सेवा आश्रम, उझानी', en: 'Mere Ram Seva Ashram, Ujhani' },
-    district: { hi: 'बदायूँ, उत्तर प्रदेश', en: 'Budaun, Uttar Pradesh' },
-  },
-];
+/**
+ * Confirmed programmes only. They appear on the home page, in the calendar and in Google's
+ * event results. Example:
+ * { id: 'ujhani-2027', title: { hi: 'उझानी में श्रीराम कथा', en: 'Shri Ram Katha in Ujhani' },
+ *   start: '2027-01-18', end: '2027-01-26', place: { hi: '…', en: '…' }, district: { hi: '…', en: '…' } }
+ */
+export const UPCOMING_KATHAS: Katha[] = [];
 
 /** Places where kathas have been reported (used on the Katha List map/list). */
 export function kathaPlaces() {

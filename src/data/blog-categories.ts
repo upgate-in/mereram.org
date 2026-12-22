@@ -7,7 +7,7 @@ export const CATEGORIES: Record<CategoryId, { label: L10n; art: string; word: st
     label: { hi: 'राम कथा', en: 'Ram Katha' },
     art: 'ayodhya',
     word: 'कथा',
-    intro: { hi: 'श्रीराम कथा के प्रसंग — जन्म से राज्याभिषेक तक।', en: 'Episodes of the Ram Katha — from birth to coronation.' },
+    intro: { hi: 'श्रीराम के जन्म से राज्याभिषेक तक के प्रसंग।', en: 'Episodes from the birth of Ram to his coronation.' },
   },
   characters: {
     label: { hi: 'मानस के पात्र', en: 'Characters' },
@@ -43,7 +43,7 @@ export const CATEGORIES: Record<CategoryId, { label: L10n; art: string; word: st
     label: { hi: 'राम तीर्थ', en: 'Sacred Places' },
     art: 'chitrakoot',
     word: 'तीर्थ',
-    intro: { hi: 'अयोध्या से रामेश्वरम् तक — राम वनगमन पथ के तीर्थ।', en: 'From Ayodhya to Rameshwaram — the places of Ram’s journey.' },
+    intro: { hi: 'अयोध्या से रामेश्वरम् तक, वे जगहें जहाँ से श्रीराम गुज़रे।', en: 'From Ayodhya to Rameshwaram, the places Ram passed through.' },
   },
   sadhana: {
     label: { hi: 'साधना और भक्ति', en: 'Sadhana & Bhakti' },

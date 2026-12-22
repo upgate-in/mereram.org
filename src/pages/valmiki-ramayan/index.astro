@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Icon from '@/components/Icon.astro';
 import ScriptureNote from '@/components/ScriptureNote.astro';
 import { valmikiIndex, VALMIKI_ORDER } from '@/lib/scripture';
 import { hiNum } from '@/i18n';
@@ -18,8 +17,8 @@ const HI: Record<string, string> = {
   'uttara-kanda': 'रावण की पूर्व कथा, हनुमान जी का चरित्र, रामराज्य, लव-कुश और श्रीराम का परमधाम गमन।',
 };
 const verses = kands.reduce((n, k) => n + k.sargas.reduce((m, s) => m + s.count, 0), 0);
-const title = 'वाल्मीकि रामायण — सम्पूर्ण संस्कृत श्लोक अर्थ सहित | Valmiki Ramayana with English translation';
-const description = `आदिकवि महर्षि वाल्मीकि कृत श्रीमद् वाल्मीकि रामायण — सातों काण्ड, ${verses.toLocaleString('en-IN')} श्लोक, सर्ग-दर-सर्ग संस्कृत मूल, IAST, अंग्रेज़ी अनुवाद और टीका-संकेत सहित।`;
+const title = 'सम्पूर्ण वाल्मीकि रामायण, संस्कृत श्लोक अर्थ सहित | Valmiki Ramayana with English translation';
+const description = `आदिकवि महर्षि वाल्मीकि कृत श्रीमद् वाल्मीकि रामायण। सातों काण्ड, ${verses.toLocaleString('en-IN')} श्लोक, सर्ग के क्रम से संस्कृत मूल, IAST, अंग्रेज़ी अनुवाद और टीका-संकेत सहित।`;
 const ld = graph({
   '@type': 'Book',
   '@id': abs(Astro.site, '/valmiki-ramayan/') + '#book',
@@ -32,22 +31,21 @@ const ld = graph({
 });
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={title} title="वाल्मीकि रामायण" description={description} image="/images/og/valmiki-hi.jpg" type="book" jsonLd={ld}>
-  <PageHero lang="hi" title="श्रीमद् वाल्मीकि रामायण" lead="आदिकाव्य — सर्ग-दर-सर्ग संस्कृत श्लोक, अंग्रेज़ी अनुवाद और टीका-संकेत। The first poem, sarga by sarga, with English translation." bgWord="रामायण" crumbs={[{ name: 'ग्रंथ' }, { name: 'वाल्मीकि रामायण' }]} />
+  <PageHero lang="hi" title="श्रीमद् वाल्मीकि रामायण" lead="संस्कृत का पहला काव्य, सर्ग के क्रम से, अंग्रेज़ी अर्थ के साथ। The first poem, sarga by sarga, with English translation." crumbs={[{ name: 'ग्रंथ' }, { name: 'वाल्मीकि रामायण' }]} />
   <section class="section">
     <div class="container" style="max-width:1080px">
       <div class="prose" style="max-width:860px">
-        <p>महर्षि वाल्मीकि की रामायण संस्कृत का आदिकाव्य है — लगभग चौबीस हज़ार श्लोकों में श्रीराम का जीवन। यहाँ प्रत्येक सर्ग के सभी श्लोक देवनागरी में, रोमन लिप्यंतरण, अंग्रेज़ी अनुवाद, भावार्थ और प्राचीन टीकाकारों (गोविन्दराज, कतक, महेश्वर तीर्थ आदि) की भावना में लिखे टीका-संकेतों के साथ पढ़ें।</p>
-        <p lang="en">Maharshi Valmiki’s Ramayana is the adi-kavya, the first poem of Sanskrit. Read every sarga verse by verse — Devanagari, IAST, English translation, a reflection and notes in the spirit of the classical commentators.</p>
+        <p>महर्षि वाल्मीकि की रामायण संस्कृत का आदिकाव्य है। इसमें लगभग चौबीस हज़ार श्लोकों में श्रीराम का जीवन है। यहाँ प्रत्येक सर्ग के सभी श्लोक देवनागरी में, रोमन लिप्यंतरण, अंग्रेज़ी अनुवाद, भावार्थ और प्राचीन टीकाकारों (गोविन्दराज, कतक, महेश्वर तीर्थ आदि) की भावना में लिखे टीका-संकेतों के साथ पढ़ें।</p>
+        <p lang="en">Maharshi Valmiki’s Ramayana is the adi-kavya, the first poem of Sanskrit. Read every sarga verse by verse, with Devanagari, IAST, English translation, a reflection and notes in the spirit of the classical commentators.</p>
       </div>
       <div class="grid grid-2" style="gap:1.2rem;margin-top:1.6rem">
         {
           kands.map((k, i) => (
             <a class="card kand-card" href={`/valmiki-ramayan/${k.slug}/`}>
               <div class="card-body">
-                <div class="eyebrow">काण्ड {hiNum(i + 1)} · Book {i + 1}</div>
                 <h2 style="margin:.2rem 0 .4rem">{k.hi} <span class="muted" style="font-size:.7em">{k.en}</span></h2>
                 <p style="margin:0 0 .5rem">{HI[k.slug]}</p>
-                <p class="small muted" style="margin:0">{hiNum(k.sargas.length)} सर्ग · {k.sargas.reduce((m, s) => m + s.count, 0).toLocaleString('en-IN')} श्लोक <Icon name="arrow-right" size={16} /></p>
+                <p class="small muted" style="margin:0">{hiNum(k.sargas.length)} सर्ग, {hiNum(k.sargas.reduce((m, s) => m + s.count, 0).toLocaleString('en-IN'))} श्लोक</p>
               </div>
             </a>
           ))

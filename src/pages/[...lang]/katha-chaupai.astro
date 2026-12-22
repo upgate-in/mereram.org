@@ -12,30 +12,29 @@ const order = ['bal-kand', 'ayodhya-kand', 'aranya-kand', 'kishkindha-kand', 'su
 const groups = order
   .map((k) => ({ k, items: CHAUPAIS.filter((c) => c.k === k).sort((a, b) => (parseInt(a.g) || 0) - (parseInt(b.g) || 0)) }))
   .filter((g) => g.items.length);
-const title = hi ? `${CHAUPAIS.length} प्रसिद्ध चौपाइयाँ अर्थ सहित — श्रीरामचरितमानस` : `${CHAUPAIS.length} famous chaupais of the Ramcharitmanas with meaning`;
+const title = hi ? `श्रीरामचरितमानस की ${CHAUPAIS.length} प्रसिद्ध चौपाइयाँ, अर्थ सहित` : `${CHAUPAIS.length} famous chaupais of the Ramcharitmanas with meaning`;
 const description = hi
-  ? 'मानस की वे चौपाइयाँ जो कथा में बार-बार गाई जाती हैं — मंगल भवन अमंगल हारी से लेकर सुन्दरकाण्ड तक, हिंदी व अंग्रेज़ी अर्थ सहित। चित्र बनाकर साझा करें।'
-  : 'The chaupais of the Manas that are sung again and again in katha — from “Mangal bhavan amangal hari” to the Sundar Kand — with Hindi and English meanings. Share any of them as an image.';
+  ? 'मानस की वे चौपाइयाँ जो कथा में बार-बार गाई जाती हैं। "मंगल भवन अमंगल हारी" से सुन्दरकाण्ड तक, हिंदी और अंग्रेज़ी अर्थ के साथ।'
+  : 'The chaupais of the Manas that are sung again and again in katha, from “Mangal bhavan amangal hari” to the Sundar Kand, with Hindi and English meanings.';
 ---
 <BaseLayout lang={lang} dual title={title} description={description} image={`/images/og/chaupai-${lang}.jpg`}>
-  <PageHero lang={lang} title={t(lang, 'kathaChaupai')} lead={hi ? 'कथा में गूँजने वाली चौपाइयाँ — भाव और अर्थ के साथ।' : 'The verses you hear again and again in katha — with their meaning.'} bgWord="मानस" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'kathaChaupai') }]} />
+  <PageHero lang={lang} title={t(lang, 'kathaChaupai')} lead={hi ? 'वे चौपाइयाँ जो कथा में बार-बार सुनाई देती हैं।' : 'The verses you hear again and again in a katha.'} crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'kathaChaupai') }]} />
   <section class="section">
     <div class="container" style="max-width:900px">
-      <nav class="chips" aria-label={hi ? 'काण्ड' : 'Kand'} style="justify-content:center;margin-bottom:1.6rem">
+      <nav class="chips" aria-label={hi ? 'काण्ड' : 'Kand'} style="margin-bottom:1.6rem">
         {groups.map((g) => <a class="chip" href={`#${g.k}`}>{hi ? g.items[0].kh : g.items[0].ke} ({g.items.length})</a>)}
       </nav>
       {
         groups.map((g) => (
           <section id={g.k} style="margin-bottom:2.4rem;scroll-margin-top:110px">
-            <h2 style="text-align:center">{hi ? g.items[0].kh : g.items[0].ke}</h2>
-            <div class="ornament" />
+            <h2>{hi ? g.items[0].kh : g.items[0].ke}</h2>
             <div class="grid" style="gap:1.2rem;margin-top:1rem">
-              {g.items.map((c) => <ChaupaiCard lang={lang} item={c} heading={`${hi ? c.kh : c.ke} · ${c.g === 'mangalacharan' ? (hi ? 'मंगलाचरण' : 'Mangalacharan') : c.g === 'samapan' ? (hi ? 'समापन' : 'Conclusion') : (hi ? 'दोहा ' : 'Doha ') + c.g}`} />)}
+              {g.items.map((c) => <ChaupaiCard lang={lang} item={c} heading={`${hi ? c.kh : c.ke}, ${c.g === 'mangalacharan' ? (hi ? 'मंगलाचरण' : 'Mangalacharan') : c.g === 'samapan' ? (hi ? 'समापन' : 'Conclusion') : (hi ? 'दोहा ' : 'Doha ') + c.g}`} />)}
             </div>
           </section>
         ))
       }
-      <p class="small muted" style="text-align:center">{hi ? 'मूल पाठ: श्रीरामचरितमानस (गोस्वामी तुलसीदास)। सरल अर्थ मेरे राम सेवा संस्थान द्वारा, कथा-श्रोताओं के लिए।' : 'Text: Shri Ramcharitmanas (Goswami Tulsidas). Simple meanings prepared by Mere Ram Seva Sansthan for katha listeners.'}</p>
+      <p class="small muted">{hi ? 'मूल पाठ: श्रीरामचरितमानस (गोस्वामी तुलसीदास)। सरल अर्थ मेरे राम सेवा संस्थान द्वारा, कथा-श्रोताओं के लिए।' : 'Text: Shri Ramcharitmanas (Goswami Tulsidas). Simple meanings prepared by Mere Ram Seva Sansthan for katha listeners.'}</p>
     </div>
   </section>
 </BaseLayout>

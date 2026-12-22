@@ -8,7 +8,7 @@ import { abs } from './schema';
 export async function blogFeed(ctx: APIContext, lang: Lang) {
   const posts = await postsFor(lang);
   return rss({
-    title: lang === 'hi' ? `कथा सागर — ${SITE.org.hi}` : `Katha Sagar — ${SITE.org.en}`,
+    title: lang === 'hi' ? `कथा सागर, ${SITE.org.hi}` : `Katha Sagar, ${SITE.org.en}`,
     description:
       lang === 'hi'
         ? "रवि जी 'समदर्शी' एवं मेरे राम सेवा संस्थान का राम कथा ब्लॉग"

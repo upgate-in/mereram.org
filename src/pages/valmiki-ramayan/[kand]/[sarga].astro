@@ -23,9 +23,9 @@ export function getStaticPaths() {
 const { kand, kandHi, kandEn, s, total, prev, next } = Astro.props as {
   kand: string; kandHi: string; kandEn: string; s: ValmikiSarga; total: number; prev: Ref; next: Ref;
 };
-const fullTitle = `वाल्मीकि रामायण ${kandHi} सर्ग ${s.n} — ${plain(s.title)} | Valmiki Ramayana ${kandEn} Sarga ${s.n}`;
+const fullTitle = `वाल्मीकि रामायण ${kandHi} सर्ग ${s.n}, ${plain(s.title)} | Valmiki Ramayana ${kandEn} Sarga ${s.n}`;
 const firstLine = s.verses[0]?.x.split('\n')[0] ?? '';
-const description = `${firstLine} — वाल्मीकि रामायण ${kandHi} सर्ग ${s.n}: ${s.verses.length} श्लोक संस्कृत, IAST व अंग्रेज़ी अर्थ सहित। ${plain(s.summary ?? s.title).slice(0, 140)}`;
+const description = `${firstLine} वाल्मीकि रामायण ${kandHi} सर्ग ${s.n}: ${s.verses.length} श्लोक संस्कृत, IAST व अंग्रेज़ी अर्थ सहित। ${plain(s.summary ?? s.title).slice(0, 140)}`;
 const url = abs(Astro.site, `/valmiki-ramayan/${kand}/sarga-${s.n}/`);
 const ld = graph({
   '@type': 'CreativeWork',
@@ -39,13 +39,13 @@ const ld = graph({
 });
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={fullTitle} title={`${kandHi} सर्ग ${s.n}`} description={description} image="/images/og/valmiki-hi.jpg" type="article" jsonLd={ld}>
-  <PageHero lang="hi" title={`${kandHi} — सर्ग ${hiNum(s.n)}`} eyebrow={`वाल्मीकि रामायण · ${kandEn} · Sarga ${s.n} of ${total}`} bgWord="रामायण" crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: kandHi, href: `/valmiki-ramayan/${kand}/` }, { name: `सर्ग ${s.n}` }]}>
+  <PageHero lang="hi" title={`${kandHi}, सर्ग ${hiNum(s.n)}`} sub={`वाल्मीकि रामायण, ${kandEn}, Sarga ${s.n} of ${total}`} crumbs={[{ name: 'वाल्मीकि रामायण', href: '/valmiki-ramayan/' }, { name: kandHi, href: `/valmiki-ramayan/${kand}/` }, { name: `सर्ग ${s.n}` }]}>
     <p class="lead" lang="en" style="margin-top:.2rem">{s.title}</p>
   </PageHero>
   <section class="section" style="padding-top:1.6rem">
     <div class="container reader">
       {s.summary && <div class="notice" lang="en" style="margin-bottom:1rem">{s.summary}</div>}
-      <ReaderToolbar info={`${s.verses.length} श्लोक · verses`} />
+      <ReaderToolbar info={`${s.verses.length} श्लोक (verses)`} />
       {
         s.verses.map((v) => (
           <div class="verse shlok" id={`s${v.n}`}>
@@ -60,17 +60,17 @@ const ld = graph({
             )}
             {(v.sp || v.cm?.length) && (
               <details>
-                <summary>भाव और टीका · Reflection & commentary</summary>
+                <summary>भाव और टीका (Reflection and commentary)</summary>
                 <div lang="en">
                   {v.sp && (
                     <p class="cm">
-                      <span class="src">Reflection — </span>
+                      <span class="src">Reflection: </span>
                       {v.sp.replace(/\*/g, '')}
                     </p>
                   )}
                   {v.cm?.map(([src, text]) => (
                     <p class="cm">
-                      <span class="src">{src} — </span>
+                      <span class="src">{src}: </span>
                       {text.replace(/\*/g, '')}
                     </p>
                   ))}
@@ -83,19 +83,19 @@ const ld = graph({
       <nav class="reader-nav" aria-label="सर्ग क्रम" data-pagefind-ignore>
         {prev && (
           <a href={`/valmiki-ramayan/${prev.kand}/sarga-${prev.n}/`} rel="prev">
-            <span class="lbl">← {prev.kand !== kand ? prev.kandHi + ' · ' : ''}सर्ग {prev.n}</span>
+            <span class="lbl">{prev.kand !== kand ? prev.kandHi + ', ' : ''}सर्ग {prev.n}</span>
             <span lang="en">{prev.title}</span>
           </a>
         )}
         {next && (
           <a class="next" href={`/valmiki-ramayan/${next.kand}/sarga-${next.n}/`} rel="next">
-            <span class="lbl">{next.kand !== kand ? next.kandHi + ' · ' : ''}सर्ग {next.n} →</span>
+            <span class="lbl">{next.kand !== kand ? next.kandHi + ', ' : ''}सर्ग {next.n}</span>
             <span lang="en">{next.title}</span>
           </a>
         )}
       </nav>
       <div class="btn-row center" data-pagefind-ignore>
-        <a class="btn btn-outline btn-sm" href={`/valmiki-ramayan/${kand}/`}><Icon name="book" /> {kandHi} — सभी सर्ग</a>
+        <a class="btn btn-outline btn-sm" href={`/valmiki-ramayan/${kand}/`}><Icon name="book" /> {kandHi} के सभी सर्ग</a>
         <a class="btn btn-light btn-sm" href="/ramcharitmanas/">श्रीरामचरितमानस</a>
         <a class="btn btn-saffron btn-sm" href="/book-katha/"><Icon name="calendar" /> कथा बुक करें</a>
       </div>

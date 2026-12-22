@@ -1,6 +1,6 @@
 ---
 title: "Guarding Vishwamitra’s yagya: Tadka, Marich and Subahu"
-description: "Sage Vishwamitra’s visit to Ayodhya, King Dashrath’s hesitation, the end of Tadka and the protection of the yagya from Marich and Subahu — a Bal Kand episode and its lessons."
+description: 'The sage Vishwamitra asks King Dashrath for Ram. A father hesitates, Tadka falls, and the yagya is guarded from Marich and Subahu. From the Bal Kand.'
 date: 2026-12-13
 category: ram-katha
 tags: [Vishwamitra, Tadka, yagya, Bal Kand, Lakshman]
@@ -13,19 +13,19 @@ Shri Ram’s childhood was passing happily in the palace of Ayodhya. Taught by G
 
 ## The sage’s request and the father’s hesitation
 
-The sage said to King Dashrath: “असुर समूह सतावहिं मोही। मै जाचन आयउँ नृप तोही॥ अनुज समेत देहु रघुनाथा। निसिचर बध मैं होब सनाथा॥” — hordes of demons torment me, so I have come to ask you, O king: give me Raghunath along with His younger brother; when the demons are slain I shall be protected.
+The sage said to King Dashrath: “असुर समूह सतावहिं मोही। मै जाचन आयउँ नृप तोही॥ अनुज समेत देहु रघुनाथा। निसिचर बध मैं होब सनाथा॥” Hordes of demons torment me, so I have come to ask you, O king: give me Raghunath along with His younger brother; when the demons are slain I shall be protected.
 
-A father’s heart trembled. All my sons are dear to me as life, said the king, but “राम देत नहिं बनइ गोसाई” — I cannot bring myself to give Ram. He offered his army, his wealth, even his own life. Then Guru Vashishtha explained that going with the sage would bring only good to the boys. Trusting his guru, the king handed both sons to Vishwamitra.
+A father’s heart trembled. All my sons are dear to me as life, said the king, but “राम देत नहिं बनइ गोसाई”, I cannot bring myself to give Ram. He offered his army, his wealth, even his own life. Then Guru Vashishtha explained that going with the sage would bring only good to the boys. Trusting his guru, the king handed both sons to Vishwamitra.
 
 ## The end of Tadka
 
-On the way, in a dreadful forest, the demoness Tadka rushed at them in fury. At the sage’s word Shri Ram ended her with a single arrow — “एकहिं बान प्रान हरि लीन्हा। दीन जानि तेहि निज पद दीन्हा॥” — He took her life with one arrow, and seeing her wretchedness, granted her His own supreme abode. That is the Lord’s way: even while punishing, He does not forget mercy.
+On the way, in a dreadful forest, the demoness Tadka rushed at them in fury. At the sage’s word Shri Ram ended her with a single arrow: “एकहिं बान प्रान हरि लीन्हा। दीन जानि तेहि निज पद दीन्हा॥” He took her life with one arrow, and seeing her wretchedness, granted her His own supreme abode. That is the Lord’s way: even while punishing, He does not forget mercy.
 
-The sage now knew that this was God Himself, and he gave Ram — the treasure-house of all knowledge — a vidya by which one feels neither hunger nor thirst and the body shines with matchless strength. Blessed is the teacher who gives, and blessed the student who receives with humility.
+The sage now knew that this was God Himself, and he gave Ram, the treasure-house of all knowledge, a vidya by which one feels neither hunger nor thirst and the body shines with matchless strength. Blessed is the teacher who gives, and blessed the student who receives with humility.
 
 ## The yagya protected
 
-At the hermitage the Lord told the sage: “निर्भय जग्य करहु तुम्ह जाई” — go and perform your yagya without fear. As soon as it began, the demons came. Ram shot Marich with a headless arrow that hurled him a hundred yojanas across the sea; He ended Subahu with a fire-arrow, and Lakshman destroyed the demon army. The yagya was completed without hindrance. (This same Marich later becomes the golden deer of the Aranya Kand.)
+At the hermitage the Lord told the sage: “निर्भय जग्य करहु तुम्ह जाई”. Go and perform your yagya without fear. As soon as it began, the demons came. Ram shot Marich with a headless arrow that hurled him a hundred yojanas across the sea; He ended Subahu with a fire-arrow, and Lakshman destroyed the demon army. The yagya was completed without hindrance. (This same Marich later becomes the golden deer of the Aranya Kand.)
 
 ## Lessons from the episode
 

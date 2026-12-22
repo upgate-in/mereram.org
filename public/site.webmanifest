@@ -1,12 +1,12 @@
 {
-  "name": "रवि जी 'समदर्शी' — मेरे राम सेवा संस्थान",
+  "name": "रवि जी 'समदर्शी', मेरे राम सेवा संस्थान",
   "short_name": "मेरे राम",
-  "description": "श्रीराम कथा, श्रीरामचरितमानस, आज की चौपाई व कथा बुकिंग",
+  "description": "श्रीराम कथा, श्रीरामचरितमानस, आज की चौपाई और कथा बुकिंग",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf6f1",
-  "theme_color": "#8a5a32",
+  "background_color": "#ffffff",
+  "theme_color": "#b5291f",
   "lang": "hi",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

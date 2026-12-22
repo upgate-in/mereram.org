@@ -12,10 +12,10 @@ const hi = lang === 'hi';
 const all = await postsFor(lang);
 const counts = all.reduce<Record<string, number>>((a, p) => ((a[p.data.category] = (a[p.data.category] ?? 0) + 1), a), {});
 const pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
-const title = hi ? 'कथा सागर — राम कथा, रामायण की कहानियाँ और मानस चिंतन (ब्लॉग)' : 'Katha Sagar — Ram Katha stories, Ramayan tales and Manas reflections (blog)';
+const title = hi ? 'कथा सागर: राम कथा और रामायण की कहानियाँ' : 'Katha Sagar: stories from the Ram Katha and the Ramayan';
 const description = hi
-  ? 'श्रीराम की कथाएँ, रामायण की प्रेरक कहानियाँ, मानस के पात्र, हनुमान कथा, पर्व-त्योहार और राम तीर्थ — मेरे राम सेवा संस्थान का हिंदी ब्लॉग।'
-  : 'Stories of Shri Ram, inspiring Ramayan tales, characters of the Manas, Hanuman katha, festivals and the holy places of Ram — the blog of Mere Ram Seva Sansthan.';
+  ? 'राम जन्म, धनुष भंग, वनवास, केवट, भरत मिलाप। मानस के प्रसंग चौपाइयों के साथ, सरल हिंदी में। मेरे राम सेवा संस्थान का ब्लॉग।'
+  : 'The birth of Ram, the breaking of the bow, the exile, the boatman, Bharat. Episodes of the Manas with their chaupais, from Mere Ram Seva Sansthan.';
 const ld = graph({
   '@type': 'Blog',
   name: hi ? 'कथा सागर' : 'Katha Sagar',

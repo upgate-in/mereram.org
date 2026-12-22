@@ -20,8 +20,8 @@ const secs = k.sections.map((s, si) => {
 const assigned = new Set(secs.flatMap((s) => s.groups.map((g) => g.id)));
 const rest = k.groups.filter((g) => !assigned.has(g.id));
 const dohas = ids.filter((x) => /^\d+$/.test(x)).length;
-const title = `${k.hi} — सम्पूर्ण ${k.hi} अर्थ सहित | ${k.en} with meaning`;
-const description = `श्रीरामचरितमानस का ${k.hi} (${k.en}) — ${dohas} दोहे, सभी चौपाइयाँ IAST, अंग्रेज़ी अर्थ, शब्दार्थ और टीका-संकेत सहित, प्रसंग-वार। ${k.summary.slice(0, 120)}…`;
+const title = `सम्पूर्ण ${k.hi} अर्थ सहित, श्रीरामचरितमानस | ${k.en} with meaning`;
+const description = `श्रीरामचरितमानस का ${k.hi} (${k.en}): ${dohas} दोहे, सभी चौपाइयाँ IAST, अंग्रेज़ी अर्थ, शब्दार्थ और टीका-संकेत सहित, प्रसंग-वार। ${k.summary.slice(0, 120)}…`;
 const ld = graph({
   '@type': 'Chapter',
   name: `${k.hi} (${k.en})`,
@@ -34,14 +34,14 @@ const prev = i > 0 ? manasIndex().find((x) => x.slug === MANAS_ORDER[i - 1]) : u
 const next = i < MANAS_ORDER.length - 1 ? manasIndex().find((x) => x.slug === MANAS_ORDER[i + 1]) : undefined;
 ---
 <BaseLayout lang="hi" dual={false} fullTitle={title} title={k.hi} description={description} image="/images/og/manas-hi.jpg" type="book" jsonLd={ld}>
-  <PageHero lang="hi" title={k.hi} eyebrow={`श्रीरामचरितमानस · ${k.en}`} bgWord="मानस" crumbs={[{ name: 'श्रीरामचरितमानस', href: '/ramcharitmanas/' }, { name: k.hi }]}>
-    <a class="btn btn-saffron" href={`/ramcharitmanas/${k.slug}/${manasGroupSlug(k.groups[0].id)}/`}>पाठ आरंभ करें · Start reading</a>
+  <PageHero lang="hi" title={k.hi} sub={`श्रीरामचरितमानस, ${k.en}`} crumbs={[{ name: 'श्रीरामचरितमानस', href: '/ramcharitmanas/' }, { name: k.hi }]}>
+    <a class="btn btn-saffron" href={`/ramcharitmanas/${k.slug}/${manasGroupSlug(k.groups[0].id)}/`}>पाठ शुरू करें (Start reading)</a>
   </PageHero>
   <section class="section">
     <div class="container" style="max-width:1000px">
       <p lang="en" class="lead" style="font-size:1.05rem">{k.summary}</p>
       <nav class="toc" style="margin:1.4rem 0" aria-label="प्रसंग">
-        <strong>प्रसंग · Episodes</strong>
+        <strong>प्रसंग (Episodes)</strong>
         <ol style="margin:.5rem 0 0;padding-left:1.3rem;columns:2 280px">
           {secs.map((s, si) => <li><a href={`#p-${si + 1}`}>{s.title}</a></li>)}
         </ol>
@@ -79,8 +79,8 @@ const next = i < MANAS_ORDER.length - 1 ? manasIndex().find((x) => x.slug === MA
         )
       }
       <nav class="reader-nav" aria-label="काण्ड">
-        {prev && <a href={`/ramcharitmanas/${prev.slug}/`}><span class="lbl">← पिछला काण्ड</span>{prev.hi}</a>}
-        {next && <a class="next" href={`/ramcharitmanas/${next.slug}/`}><span class="lbl">अगला काण्ड →</span>{next.hi}</a>}
+        {prev && <a href={`/ramcharitmanas/${prev.slug}/`}><span class="lbl">पिछला काण्ड</span>{prev.hi}</a>}
+        {next && <a class="next" href={`/ramcharitmanas/${next.slug}/`}><span class="lbl">अगला काण्ड</span>{next.hi}</a>}
       </nav>
       <ScriptureNote kind="manas" />
     </div>

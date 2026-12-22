@@ -12,11 +12,11 @@ import { abs } from '@/lib/schema';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? 'आगामी श्रीराम कथाएँ व कथा कैलेंडर — सुन्दरकाण्ड, पूर्णिमा हवन' : 'Upcoming Ram Kathas & katha calendar — Sundar Kand, Purnima havan';
+const title = hi ? 'आगामी श्रीराम कथा, सुन्दरकाण्ड और पूर्णिमा हवन का कैलेंडर' : 'Calendar of upcoming Ram Kathas, Sundar Kand and Purnima havan';
 const description = hi
-  ? "रवि जी 'समदर्शी' की आगामी श्रीराम कथाएँ, प्रत्येक मंगलवार सुन्दरकाण्ड पाठ और प्रत्येक पूर्णिमा देवी यज्ञ हवन का कैलेंडर — मेरे राम सेवा आश्रम, उझानी।"
+  ? "रवि जी 'समदर्शी' की आगामी श्रीराम कथाएँ, हर मंगलवार का सुन्दरकाण्ड और हर पूर्णिमा का देवी यज्ञ हवन। मेरे राम सेवा आश्रम, उझानी का पूरा कैलेंडर।"
   : "Calendar of upcoming Shri Ram Kathas by Ravi Ji 'Samdarshi', the Sundar Kand path every Tuesday and the Devi Yagya Havan every Purnima at Mere Ram Seva Ashram, Ujhani.";
-const real = UPCOMING_KATHAS.filter((k) => !k.placeholder && k.start);
+const real = UPCOMING_KATHAS.filter((k) => k.start);
 const eventLd = real.map((k) => ({
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -29,27 +29,32 @@ const eventLd = real.map((k) => ({
   performer: { '@type': 'Person', name: SITE.person[lang] },
   organizer: { '@type': 'Organization', name: k.organiser?.[lang] ?? SITE.org[lang], url: abs(Astro.site, lp(lang, '/')) },
   isAccessibleForFree: true,
-  description: `${k.title[lang]} — ${SITE.person[lang]}`,
+  description: `${k.title[lang]}, ${SITE.person[lang]}`,
 }));
 ---
 <BaseLayout lang={lang} dual title={title} description={description} jsonLd={eventLd}>
-  <PageHero lang={lang} title={t(lang, 'upcoming')} lead={hi ? 'कहाँ, कब कथा है — एक नज़र में।' : 'Where and when the next kathas are — at a glance.'} bgWord="उत्सव" crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'upcoming') }]} />
+  <PageHero lang={lang} title={t(lang, 'upcoming')} lead={hi ? 'मंगलवार को सुन्दरकाण्ड, पूर्णिमा को हवन, और बीच-बीच में कथा।' : 'Sundar Kand on Tuesdays, havan on the full moon, and kathas in between.'} crumbs={[{ name: t(lang, 'ramKatha'), href: lp(lang, '/ram-katha/') }, { name: t(lang, 'upcoming') }]} />
   <section class="section">
     <div class="container">
       <KathaCalendar lang={lang} />
-      <p class="small muted" style="margin-top:.8rem"><Icon name="info" size={16} /> {hi ? 'पूर्णिमा की तिथियाँ खगोलीय गणना से हैं; व्रत-पंचांग के अनुसार एक दिन का अंतर संभव है। सुन्दरकाण्ड पाठ और हवन का समय जानने के लिए संपर्क करें।' : 'Purnima dates are astronomical; the panchang date for the vrat may differ by a day. Call us for the timing of the Sundar Kand and havan.'}</p>
+      <p class="small muted" style="margin-top:.8rem">{hi ? 'पूर्णिमा की तारीख़ गणना से निकाली गई है, पंचांग से एक दिन आगे-पीछे हो सकती है। पाठ और हवन का समय फ़ोन पर पूछ लीजिए।' : 'Full-moon dates are calculated and may differ from the panchang by a day. Please call for the timings.'}</p>
     </div>
   </section>
   <section class="section section-sand">
     <div class="container">
       <div class="section-head">
         <h2>{hi ? 'आगामी कथाएँ' : 'Upcoming kathas'}</h2>
-        <div class="ornament"></div>
       </div>
-      <EventList lang={lang} items={UPCOMING_KATHAS} />
-      <div class="btn-row center" style="margin-top:1.6rem">
+      {
+        UPCOMING_KATHAS.length ? (
+          <EventList lang={lang} items={UPCOMING_KATHAS} />
+        ) : (
+          <p>{hi ? 'अगली कथा की तारीख़ तय होते ही यहाँ लिखी जाएगी। तब तक मंगलवार के सुन्दरकाण्ड में आइए।' : 'The next katha will be listed here as soon as its dates are fixed. Until then, join us for the Tuesday Sundar Kand.'}</p>
+        )
+      }
+      <div class="btn-row" style="margin-top:1.6rem">
         <a class="btn btn-saffron" href={lp(lang, '/book-katha/')}><Icon name="calendar" /> {hi ? 'अपने यहाँ कथा कराएँ' : 'Host a katha'}</a>
-        <a class="btn btn-outline" href={lp(lang, '/katha-list/')}>{t(lang, 'kathaList')}</a>
+        <a class="btn btn-ink" href={lp(lang, '/katha-list/')}>{t(lang, 'kathaList')}</a>
       </div>
     </div>
   </section>

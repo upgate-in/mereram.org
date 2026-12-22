@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { FOOTER_COLS } from '@/config/nav';
 import { SITE } from '@/config/site';
 import { lp, t, type Lang } from '@/i18n';
+import { youtubeUrl } from '@/lib/youtube';
 
 interface Props {
   lang: Lang;
@@ -18,7 +19,7 @@ const year = new Date().getFullYear();
           <span class="brand-mark">॥ मेरे राम ॥</span>
         </a>
         <div class="org">{SITE.orgState[lang]}</div>
-        <p>{SITE.motto[lang]} — {SITE.tagline[lang]}</p>
+        <p>{SITE.tagline[lang]}</p>
         <div class="footer-contact">
           <a href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
           <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
@@ -41,17 +42,17 @@ const year = new Date().getFullYear();
       }
     </div>
     <div class="footer-bottom">
-      <span>© {year} {SITE.org[lang]}. {t(lang, 'rights')} | {lang === 'hi' ? "रवि जी 'समदर्शी' की आधिकारिक वेबसाइट" : "Official website of Ravi Ji 'Samdarshi'"}</span>
+      <span>© {year} {SITE.org[lang]}. {t(lang, 'rights')} {lang === 'hi' ? "रवि जी 'समदर्शी' की आधिकारिक वेबसाइट" : "Official website of Ravi Ji 'Samdarshi'"}</span>
       <div class="footer-follow">
         <span>{t(lang, 'followUs')}</span>
         <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
         <a href={SITE.social.x} target="_blank" rel="noopener" aria-label="X"><Icon name="x" /></a>
-        <a href={SITE.social.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
+        <a href={youtubeUrl} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a>
         <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
       </div>
       <div class="credit">
         <span>
-          {lang === 'hi' ? 'मूल पाठ: श्रीरामचरितमानस (गीता प्रेस पाठ) • अंग्रेज़ी व्याख्या: मुक्त-स्रोत अध्ययन ग्रंथालय' : 'Scripture text: Shri Ramcharitmanas (Gita Press recension) • English notes: open-source study libraries'}
+          {lang === 'hi' ? 'मानस का पाठ गीता प्रेस के अनुसार है।' : 'The Manas text follows the Gita Press edition.'} <a href={lp(lang, '/chitra-sabhar/')}>{lang === 'hi' ? 'चित्र कहाँ से आए' : 'Where the paintings come from'}</a>
         </span>
         <span>
           {t(lang, 'madeBy')} <a href={SITE.credit.url} target="_blank" rel="noopener">{SITE.credit.name}</a>

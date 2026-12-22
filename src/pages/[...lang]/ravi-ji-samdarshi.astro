@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import EventList from '@/components/EventList.astro';
+import NaamChakra from '@/components/NaamChakra.astro';
 import Icon from '@/components/Icon.astro';
 import { SITE } from '@/config/site';
 import { PAST_KATHAS } from '@/data/kathas';
@@ -11,22 +12,22 @@ import { graph, personSchema } from '@/lib/schema';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
-const title = hi ? "रवि जी 'समदर्शी' — जीवन परिचय, कथा और सेवा" : "Ravi Ji 'Samdarshi' — Life, Katha and Seva";
+const title = hi ? "रवि जी 'समदर्शी' का परिचय: कथा, सेवा और विचार" : "About Ravi Ji 'Samdarshi': his katha, seva and message";
 const description = hi
-  ? "श्रीराम कथा वाचक रवि जी 'समदर्शी' का परिचय — मेरे राम सेवा संस्थान के संस्थापक, उझानी (बदायूँ) से कथा और सेवा की यात्रा, कथा का संदेश और सम्पन्न कथाएँ।"
-  : "About Shri Ram Katha vachak Ravi Ji 'Samdarshi' — founder of Mere Ram Seva Sansthan, his journey of katha and seva from Ujhani (Budaun), his message and kathas held.";
+  ? "उझानी (बदायूँ) के श्रीराम कथा वाचक रवि जी 'समदर्शी' का परिचय। मेरे राम सेवा संस्थान के संस्थापक, उनकी कथा का संदेश और अब तक की कथाओं की सूची।"
+  : "Meet Ravi Ji 'Samdarshi', Ram Katha vachak of Ujhani, Budaun, and founder of Mere Ram Seva Sansthan. His message and the kathas he has held.";
 ---
 <BaseLayout lang={lang} dual title={title} description={description} type="profile" image="/images/og-default.jpg" jsonLd={graph({ '@type': 'ProfilePage', mainEntity: personSchema(lang, Astro.site) })}>
-  <PageHero lang={lang} title={SITE.person[lang]} lead={SITE.role[lang]} bgWord="समदर्शी" crumbs={[{ name: t(lang, 'about') }, { name: SITE.person[lang] }]} />
+  <PageHero lang={lang} title={SITE.person[lang]} lead={SITE.role[lang]} crumbs={[{ name: t(lang, 'about') }, { name: SITE.person[lang] }]} />
 
   <section class="section">
-    <div class="container split">
-      <div>
+    <div class="container split" style="align-items:start">
+      <div class="chitra-col">
         <div class="portrait-frame">
-          <img src="/images/ravi-ji-samdarshi.jpg" width="680" height="724" alt={hi ? "श्रीराम कथा वाचक रवि जी 'समदर्शी'" : "Shri Ram Katha vachak Ravi Ji 'Samdarshi'"} decoding="async" />
+          <img src="/images/ravi-ji-vyaspeeth.webp" srcset="/images/ravi-ji-vyaspeeth-sm.webp 560w, /images/ravi-ji-vyaspeeth.webp 996w" sizes="(max-width: 860px) 90vw, 440px" width="996" height="1126" alt={hi ? "व्यासपीठ से कथा कहते रवि जी 'समदर्शी'" : "Ravi Ji 'Samdarshi' telling the katha from the vyas-peeth"} decoding="async" fetchpriority="high" />
         </div>
-        <div class="btn-row center" style="margin-top:1.2rem">
-          <button class="btn btn-saffron" type="button" data-open-booking><Icon name="calendar" /> {t(lang, 'bookKatha')}</button>
+        <div class="btn-row" style="margin-top:1.2rem">
+          <button class="btn btn-saffron" type="button" data-open-booking>{t(lang, 'bookKatha')}</button>
           <a class="btn btn-wa" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
         </div>
       </div>
@@ -34,37 +35,35 @@ const description = hi
         {
           hi ? (
             <>
-              <p class="lead">रवि जी 'समदर्शी' श्रीराम कथा वाचक हैं और <a href={lp(lang, '/mere-ram-seva-sansthan/')}>मेरे राम सेवा संस्थान</a> (उत्तर प्रदेश) के संस्थापक हैं। उनका केंद्र है — उझानी (ज़िला बदायूँ) में बदायूँ रोड बाईपास पर स्थित <strong>मेरे राम सेवा आश्रम</strong>।</p>
-              <p>उनकी कथाओं का मूल ग्रंथ गोस्वामी तुलसीदास कृत <a href="/ramcharitmanas/">श्रीरामचरितमानस</a> है। कथा में वे मानस की चौपाइयों को सरल भाषा में खोलते हैं और उन्हें परिवार, समाज और व्यक्तिगत जीवन से जोड़ते हैं — मर्यादा, निर्मल मन, सेवा और संस्कार उनकी कथा के प्रमुख स्वर हैं। स्थानीय समाचार-पत्रों ने उन्हें "सामाजिक संत" के रूप में भी उल्लेखित किया है।</p>
-              <p>उनका मानना है कि कथा केवल सुनने की वस्तु नहीं, जीवन में उतारने की साधना है। इसीलिए संस्थान का ध्येय-वाक्य है — <strong>"कथा से सेवा की गंगा"</strong>। कथा से जुड़ी श्रद्धा को वे यज्ञ-हवन, सुन्दरकाण्ड पाठ, बच्चों की निःशुल्क शिक्षा, रक्तदान, ध्यान-योग, निःशुल्क होम्योपैथिक चिकित्सा और पुस्तकालय जैसे सेवा कार्यों की ओर मोड़ते हैं।</p>
-              <h2>"समदर्शी" — नाम में छिपा संदेश</h2>
-              <p>"समदर्शी" अर्थात् जो सबको समान दृष्टि से देखे। श्रीमद्भगवद्गीता कहती है —</p>
-              <blockquote class="verse-quote"><p>विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।<br />शुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥</p><p class="small">— श्रीमद्भगवद्गीता 5.18</p></blockquote>
-              <p>और मानस में स्वयं प्रभु श्रीराम हनुमान जी से कहते हैं — <em>"समदरसी मोहि कह सब कोऊ। सेवक प्रिय अनन्यगति सोऊ॥"</em> (<a href="/ramcharitmanas/kishkindha-kand/doha-3/">किष्किन्धाकाण्ड, दोहा 3</a>)। सबमें एक ही परमात्मा को देखना और सबकी सेवा करना — यही इस नाम की भावना है।</p>
-              <h2>कथा का संदेश</h2>
+              <p class="lead">रवि जी 'समदर्शी' श्रीराम कथा वाचक हैं। उझानी में बदायूँ रोड बाईपास पर उनका मेरे राम सेवा आश्रम है, और वहीं से <a href={lp(lang, '/mere-ram-seva-sansthan/')}>मेरे राम सेवा संस्थान</a> चलता है, जिसकी स्थापना उन्होंने की।</p>
+              <p>उनकी कथा का आधार गोस्वामी तुलसीदास जी की <a href="/ramcharitmanas/">श्रीरामचरितमानस</a> है। वे चौपाई सुनाते हैं, फिर उसका मतलब सीधी भाषा में बताते हैं। परिवार, मर्यादा, साफ़ मन और सेवा की बात उनकी हर कथा में लौटकर आती है। स्थानीय अख़बारों ने उन्हें "सामाजिक संत" भी लिखा है।</p>
+              <p>वे कहते हैं कि कथा सुनकर घर लौट जाना काफ़ी नहीं। जो सुना, वह काम में दिखना चाहिए। इसी सोच से संस्थान का वाक्य बना, <strong>"कथा से सेवा की गंगा"</strong>, और इसी से बच्चों की पढ़ाई, रक्तदान, होम्योपैथिक इलाज और पुस्तकालय जैसे काम शुरू हुए।</p>
+              <h2>"समदर्शी" का मतलब</h2>
+              <p>समदर्शी वह है जो सबको एक नज़र से देखे। गीता में भगवान कहते हैं:</p>
+              <blockquote class="verse-quote"><p>विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।<br />शुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥</p><p class="small">श्रीमद्भगवद्गीता 5.18</p></blockquote>
+              <p>मानस में श्रीराम ख़ुद हनुमान जी से कहते हैं, <em>"समदरसी मोहि कह सब कोऊ। सेवक प्रिय अनन्यगति सोऊ॥"</em> (<a href="/ramcharitmanas/kishkindha-kand/doha-3/">किष्किन्धाकाण्ड, दोहा 3</a>)।</p>
+              <h2>उनकी कही बातें</h2>
               <ul>
-                <li>"श्रीराम से मिलती है मर्यादित जीवन जीने की प्रेरणा।" — उझानी में श्रीराम कथा (2019)</li>
-                <li>"निर्मल मन से ही भगवान राम के दर्शन संभव हैं।" — रिसौली में श्रीराम कथा (2024); मानस भी कहता है — <em>"निर्मल मन जन सो मोहि पावा।"</em></li>
-                <li>स्वदेशी और आत्मनिर्भरता — हथकरघा जैसी परंपराएँ हमारी सांस्कृतिक चेतना का प्रतीक हैं।</li>
+                <li>"श्रीराम से मिलती है मर्यादित जीवन जीने की प्रेरणा।" <span class="muted">उझानी की कथा, 2019</span></li>
+                <li>"निर्मल मन से ही भगवान राम के दर्शन संभव हैं।" <span class="muted">रिसौली की कथा, 2024</span></li>
+                <li>स्वदेशी और हथकरघे की बात भी वे मंच से करते हैं। उनके लिए ये अपनी संस्कृति को सँभालने का हिस्सा हैं।</li>
               </ul>
-              <p class="small muted">जीवन परिचय से जुड़ी और जानकारी (जन्म-स्थान, शिक्षा, गुरु-परंपरा आदि) संस्थान से प्राप्त होने पर यहाँ जोड़ी जाएगी।</p>
             </>
           ) : (
             <>
-              <p class="lead">Ravi Ji 'Samdarshi' is a Shri Ram Katha vachak (narrator) and the founder of <a href={lp(lang, '/mere-ram-seva-sansthan/')}>Mere Ram Seva Sansthan</a> (Uttar Pradesh). His base is <strong>Mere Ram Seva Ashram</strong> on the Budaun Road bypass in Ujhani, District Budaun.</p>
-              <p>His kathas are rooted in Goswami Tulsidas’s <a href="/ramcharitmanas/">Shri Ramcharitmanas</a>. He opens the chaupais of the Manas in simple language and connects them with family, society and everyday life — maryada (right conduct), a pure mind, seva and sanskar are the recurring notes of his katha. Local newspapers have also described him as a “social saint”.</p>
-              <p>For him, katha is not only something to hear but a discipline to live. Hence the Sansthan’s motto: <strong>“from katha flows the Ganga of seva”</strong>. He turns the devotion awakened by katha towards service — yagya-havan, Sundar Kand path, free education for children, blood donation, meditation and yoga, free homeopathic treatment and a library.</p>
-              <h2>“Samdarshi” — the message in the name</h2>
-              <p>“Samdarshi” means one who sees everyone with an equal eye. The Bhagavad Gita says:</p>
-              <blockquote class="verse-quote"><p>विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।<br />शुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥</p><p class="small">“The wise see with an equal eye a learned and humble scholar, a cow, an elephant, a dog and an outcaste.” — Bhagavad Gita 5.18</p></blockquote>
-              <p>And in the Manas, Shri Ram tells Hanuman: <em>“samadarasī mohi kaha saba koū…”</em> — “everyone calls me samdarshi” (<a href="/ramcharitmanas/kishkindha-kand/doha-3/">Kishkindha Kand, Doha 3</a>). To see the one Divine in all and to serve all — that is the spirit of the name.</p>
-              <h2>The message of his katha</h2>
+              <p class="lead">Ravi Ji 'Samdarshi' is a Shri Ram Katha vachak, a teller of Ram’s story. His Mere Ram Seva Ashram stands on the Budaun Road bypass in Ujhani, and it is home to <a href={lp(lang, '/mere-ram-seva-sansthan/')}>Mere Ram Seva Sansthan</a>, which he founded.</p>
+              <p>His katha rests on Goswami Tulsidas’s <a href="/ramcharitmanas/">Shri Ramcharitmanas</a>. He recites a chaupai, then tells you what it means in plain words. Family, right conduct, a clean heart and service come up in every katha. Local newspapers have also called him a “social saint”.</p>
+              <p>He says it is not enough to hear a katha and go home. What you heard should show in what you do. That thought became the Sansthan’s motto, <strong>“from katha flows the Ganga of seva”</strong>, and led to its school for children, blood donation, homeopathic clinic and library.</p>
+              <h2>What “Samdarshi” means</h2>
+              <p>A samdarshi is someone who sees everyone alike. In the Gita, Bhagwan says:</p>
+              <blockquote class="verse-quote"><p lang="hi">विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।<br />शुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥</p><p class="small">“The wise see with an equal eye a learned and humble scholar, a cow, an elephant, a dog and an outcaste.” Bhagavad Gita 5.18</p></blockquote>
+              <p>In the Manas, Shri Ram himself tells Hanuman, <em>“samadarasī mohi kaha saba koū”</em>, everyone calls me samdarshi (<a href="/ramcharitmanas/kishkindha-kand/doha-3/">Kishkindha Kand, Doha 3</a>).</p>
+              <h2>In his words</h2>
               <ul>
-                <li>“Shri Ram inspires us to live within maryada.” — Shri Ram Katha, Ujhani (2019)</li>
-                <li>“Only a pure mind can have the darshan of Bhagwan Ram.” — Shri Ram Katha, Risauli (2024); as the Manas says, <em>“nirmala mana jana so mohi pāvā”</em>.</li>
-                <li>Swadeshi and self-reliance — traditions such as handloom are a symbol of our cultural consciousness.</li>
+                <li>“Shri Ram inspires us to live within maryada.” <span class="muted">Katha in Ujhani, 2019</span></li>
+                <li>“Only a pure mind can have the darshan of Bhagwan Ram.” <span class="muted">Katha in Risauli, 2024</span></li>
+                <li>He also speaks from the stage about swadeshi and handloom, which he sees as part of looking after our culture.</li>
               </ul>
-              <p class="small muted">More biographical details (birthplace, education, guru tradition) will be added here when received from the Sansthan.</p>
             </>
           )
         }
@@ -75,19 +74,18 @@ const description = hi
   <section class="section section-sand">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">{t(lang, 'kathaList')}</div>
-        <h2>{hi ? 'कथा यात्रा' : 'Katha journey'}</h2>
-        <p>{hi ? 'समाचार-पत्रों में प्रकाशित कुछ कथाएँ — पूरी सूची संस्थान से प्राप्त होने पर अद्यतन होगी।' : 'Some kathas reported in local newspapers — the list will grow as the Sansthan shares more.'}</p>
-        <div class="ornament"></div>
+        <h2>{hi ? 'अब तक की कथाएँ' : 'Kathas so far'}</h2>
+        <p>{hi ? 'ये वे कथाएँ हैं जिनकी ख़बर अख़बारों में छपी।' : 'These are the kathas that were reported in local newspapers.'}</p>
       </div>
       <EventList lang={lang} items={PAST_KATHAS} showSources />
     </div>
   </section>
 
   <section class="cta-band">
+    <NaamChakra />
     <div class="container">
-      <h2>{hi ? 'कथा का आयोजन करना चाहते हैं?' : 'Would you like to host a katha?'}</h2>
-      <p>{hi ? 'तिथि, स्थान और आयोजन का प्रकार बताएँ — संस्थान आपसे संपर्क करेगा।' : 'Tell us the dates, place and kind of programme — the Sansthan will contact you.'}</p>
+      <h2>{hi ? 'अपने यहाँ कथा कराना चाहते हैं?' : 'Would you like to host a katha?'}</h2>
+      <p>{hi ? 'तारीख़ और जगह बता दीजिए। संस्थान आपको फ़ोन करेगा।' : 'Tell us the dates and the place. The Sansthan will call you.'}</p>
       <div class="btn-row center">
         <a class="btn btn-saffron" href={lp(lang, '/book-katha/')}><Icon name="calendar" /> {t(lang, 'bookKatha')}</a>
         <a class="btn btn-light" href={`tel:${SITE.phone}`}><Icon name="phone" /> {SITE.phoneDisplay}</a>
@@ -95,3 +93,11 @@ const description = hi
     </div>
   </section>
 </BaseLayout>
+<style>
+  @media (min-width: 861px) {
+    .chitra-col {
+      position: sticky;
+      top: 150px;
+    }
+  }
+</style>

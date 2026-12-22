@@ -13,7 +13,7 @@ const suggestions = hi
 ---
 <BaseLayout lang={lang} dual title={t(lang, 'search')} description={hi ? 'साइट पर कथा, ब्लॉग, चौपाई और ग्रंथ खोजें।' : 'Search kathas, blog posts, chaupais and scriptures on the site.'} noindex>
   <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-  <PageHero lang={lang} title={t(lang, 'search')} bgWord="खोज" crumbs={[{ name: t(lang, 'search') }]} />
+  <PageHero lang={lang} title={t(lang, 'search')} crumbs={[{ name: t(lang, 'search') }]} />
   <section class="section">
     <div class="container" style="max-width:860px">
       <div id="search" data-lang={lang} data-base={BASE + '/'}></div>
@@ -22,7 +22,7 @@ const suggestions = hi
         {suggestions.map((s) => <a class="chip" href={`?q=${encodeURIComponent(s)}`}>{s}</a>)}
       </div>
       <p class="small muted" style="margin-top:1.4rem">
-        {hi ? 'पूरी मानस या वाल्मीकि रामायण में पढ़ना हो तो सीधे ग्रंथ खोलें:' : 'To browse the full scriptures, open them directly:'} <a href="/ramcharitmanas/">{t(lang, 'manas')}</a> · <a href="/valmiki-ramayan/">{t(lang, 'valmiki')}</a> · <a href={lp(lang, '/blog/')}>{t(lang, 'blogShort')}</a>
+        {hi ? 'ग्रंथ सीधे भी खोल सकते हैं:' : 'To browse the full scriptures, open them directly:'} <a href="/ramcharitmanas/">{t(lang, 'manas')}</a>, <a href="/valmiki-ramayan/">{t(lang, 'valmiki')}</a>, <a href={lp(lang, '/blog/')}>{t(lang, 'blogShort')}</a>
       </p>
     </div>
   </section>
@@ -38,7 +38,7 @@ const suggestions = hi
     var hi = el.dataset.lang === 'hi';
     var ui = new PagefindUI({
       element: '#search',
-      // results are indexed as /blog/x/; on GitHub Pages the site lives under /ramkatha/
+      // results are indexed as /blog/x/; the site can live in a sub-folder
       baseUrl: el.dataset.base || '/',
       showSubResults: true,
       showImages: false,
@@ -53,11 +53,11 @@ const suggestions = hi
 </script>
 <style is:global>
   #search {
-    --pagefind-ui-primary: #8a5a32;
-    --pagefind-ui-text: #2b2118;
-    --pagefind-ui-border: #e6dccf;
-    --pagefind-ui-tag: #f4ebe1;
+    --pagefind-ui-primary: #b5291f;
+    --pagefind-ui-text: #231b26;
+    --pagefind-ui-border: #b9c3c8;
+    --pagefind-ui-tag: #f1f6f8;
     --pagefind-ui-font: inherit;
-    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-border-radius: 4px;
   }
 </style>

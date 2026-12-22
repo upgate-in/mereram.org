@@ -10,7 +10,7 @@ Made and managed by [upgate.in](https://upgate.in).
 
 | Section | Path |
 | --- | --- |
-| Home with booking pop-up, hero slider, today's chaupai, seva projects, upcoming programmes | `/` · `/en/` |
+| Home: painted hero, today's chaupai, the nine days of a katha, seva projects, next programmes | `/` · `/en/` |
 | About Ravi Ji, about the Sansthan and its 8 seva projects | `/ravi-ji-samdarshi/`, `/mere-ram-seva-sansthan/` |
 | Book a katha (form → e-mail, with WhatsApp and call fallbacks) | `/book-katha/` |
 | Katha calendar (kathas, every-Tuesday Sundar Kand, Purnima havan) | `/upcoming-kathas/` |
@@ -20,6 +20,7 @@ Made and managed by [upgate.in](https://upgate.in).
 | Complete Valmiki Ramayan, sarga by sarga | `/valmiki-ramayan/` |
 | Hanuman Chalisa with meaning, katha glossary | `/hanuman-chalisa/`, `/glossary/` |
 | Blog "Katha Sagar" (Hindi + English), RSS | `/blog/`, `/rss.xml`, `/en/rss.xml` |
+| Where the paintings come from | `/chitra-sabhar/` |
 | Photo gallery, videos, contact, privacy, search | `/gallery/`, `/videos/`, `/contact/`, `/privacy-policy/`, `/search/` |
 
 SEO: canonical URLs, `hreflang` pairs, Open Graph/Twitter cards (custom images per section),
@@ -35,29 +36,35 @@ npm run build        # production build into dist/ + search index (Pagefind)
 npm run preview      # serve the built site
 npm run check:blog   # check blog posts (both languages, length, quoted verses)
 npm run check:links  # after a build: every internal link, image and stylesheet exists
-npm run images       # regenerate images, icons and social cards (needs Chromium/Playwright)
+npm run images       # regenerate icons and social cards (needs Chromium/Playwright)
+npm run images -- cards   # only the social cards, after adding a blog post
 ```
 
 ## Before going live — settings to fill in
 
 All in **`src/config/site.ts`** unless noted:
 
-1. **Domain** — set the `SITE_URL` environment variable on the host (or edit `astro.config.mjs`).
-   It is currently a placeholder (`https://www.ravijisamdarshi.com`).
+1. **Domain** — `mereram.org`. See "Connecting mereram.org" below.
 2. **Booking e-mail** — put the address in `booking.email`. With the default provider
    `formsubmit` the first booking sends a one-time activation mail; click it once and every later
    booking arrives by e-mail. (Or use `web3forms` with a free access key.) Until an e-mail is set,
    the form sends the booking on WhatsApp to +91 94110 48839.
-3. **YouTube and X links** — `social.youtube` and `social.x` currently open a search for
-   "मेरे राम समदर्शी"; replace them with the real channel/profile URLs.
+3. **YouTube** — paste the channel id (starts with `UC`) into `social.youtubeChannelId`. The videos
+   page then plays every upload of the channel, lists the latest fifteen, and every YouTube link on
+   the site opens the channel. Until then the links open a YouTube search for "मेरे राम समदर्शी".
+   `social.x` is also only a search link until the real profile URL is filled in.
 4. **Search Console / Bing** — paste verification codes into `verification`.
 
 ## Updating content
 
-- **Kathas** (past, upcoming, calendar): `src/data/kathas.ts`. Entries marked `placeholder: true`
-  are samples — replace them with real programmes. `approx: true` shows the date as approximate.
+- **Kathas** (past, upcoming, calendar): `src/data/kathas.ts`. `UPCOMING_KATHAS` is
+  empty until a date is fixed. `approx: true` shows only the month and year.
 - **Photos**: copy images to `public/images/gallery/` and add them at the top of `src/data/gallery.ts`.
-- **Videos**: add YouTube ids to `src/data/videos.ts`.
+- **Videos**: they come from the YouTube channel by themselves once its id is set. To pin one at the
+  top, add its id to `src/data/videos.ts`.
+- **Paintings**: `src/data/art.ts` lists them with their sources; `src/data/post-art.ts` says which one
+  goes with which article. `scripts/paintings.py` and `scripts/hero_layers.py` cut them from the
+  museum files.
 - **Blog posts**: `src/content/blog/hi/<slug>.md` and `src/content/blog/en/<slug>.md` with the same
   `slug` (see an existing post for the front-matter fields). Run `npm run check:blog`.
 - **Daily chaupais**: edit `scripts/chaupai_source.py`, then `python3 -I scripts/build_chaupais.py`.
@@ -77,9 +84,26 @@ One-time setup on GitHub:
 
 The site is then at `https://<account>.github.io/<repository>/`. The workflow passes that
 address to the build (`SITE_URL` and `BASE_PATH`), so links, canonical URLs, the sitemap and
-search all include the `/<repository>/` folder. To use your own domain, add it under
-Settings → Pages → Custom domain and point the DNS at GitHub; the next deployment switches
-every URL to the new domain on its own.
+search all include the `/<repository>/` folder.
+
+### Connecting mereram.org
+
+1. Where the domain was bought, open its DNS settings and add:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `upgate-in.github.io` |
+
+   Remove any other A or AAAA record for `@` (often a parking page).
+2. In this repository: **Settings → Pages → Custom domain → `mereram.org` → Save**. Tick
+   **Enforce HTTPS** when GitHub allows it; the certificate can take up to a day.
+3. Run **Actions → Deploy to GitHub Pages → Run workflow** once. Every link, canonical URL and the
+   sitemap then use `https://mereram.org` on their own.
+4. In Google Search Console add the domain and submit `https://mereram.org/sitemap-index.xml`.
 
 ### Any other static host
 
@@ -93,6 +117,12 @@ only if the site lives in a sub-folder).
   stylesheet in `dist/` exists (run it with the same `BASE_PATH` as the build).
 - `npm run check:blog` — checks that every post exists in both languages and that every
   quoted chaupai matches the Manas text.
+
+## Paintings
+
+The Ramayana paintings are from the Freer Ramayana (1597–1605) and Pahari folios in the National
+Museum of Asian Art, Smithsonian, released under CC0 (no permission or fee needed). The Ram Darbar
+print was supplied by the Sansthan. `/chitra-sabhar/` lists each one with its source.
 
 ## Text sources and licences
 

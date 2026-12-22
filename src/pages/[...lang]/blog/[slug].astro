@@ -1,9 +1,11 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import Icon from '@/components/Icon.astro';
+import { postArt } from '@/data/post-art';
 import { CATEGORIES } from '@/data/blog-categories';
 import { SITE } from '@/config/site';
 import { formatDate, lp, t, type Lang } from '@/i18n';
@@ -27,9 +29,11 @@ const hi = lang === 'hi';
 const other: Lang = hi ? 'en' : 'hi';
 const cat = CATEGORIES[d.category];
 const { Content } = await render(post);
+const art = postArt(d.slug, d.category);
 const minutes = readingMinutes(post.body, lang);
 const url = abs(Astro.site, lp(lang, `/blog/${d.slug}/`));
-const image = d.image ?? `/images/og/blog-${d.category}-${lang}.jpg`;
+const card = `/images/og/post-${d.slug}-${lang}.jpg`;
+const image = d.image ?? (existsSync(`public${card}`) ? card : `/images/og/blog-${d.category}-${lang}.jpg`);
 const now = new Date();
 const sameLang = (await getCollection('blog', (p) => p.data.lang === lang && p.id !== post.id && p.data.date <= now)).sort((a, b) => +b.data.date - +a.data.date);
 const tagSet = new Set(d.tags);
@@ -61,14 +65,18 @@ const ld = graph({
 });
 ---
 <BaseLayout lang={lang} dual={hasOther} title={d.title} description={d.description} image={image} type="article" published={d.date.toISOString()} modified={(d.updated ?? d.date).toISOString()} section={cat.label[lang]} tags={d.tags} alternates={alternates} jsonLd={ld}>
-  <PageHero lang={lang} title={d.title} eyebrow={cat.label[lang]} bgWord={cat.word} crumbs={[{ name: t(lang, 'blog'), href: lp(lang, '/blog/') }, { name: cat.label[lang], href: lp(lang, `/blog/category/${d.category}/`) }, { name: d.title }]}>
+  <PageHero lang={lang} title={d.title} sub={cat.label[lang]} crumbs={[{ name: t(lang, 'blog'), href: lp(lang, '/blog/') }, { name: cat.label[lang], href: lp(lang, `/blog/category/${d.category}/`) }, { name: d.title }]}>
     <p class="small" style="margin:.4rem 0 0;color:inherit;opacity:.85">
-      {formatDate(lang, d.date)} · {minutes} {t(lang, 'minutesRead')}
-      {hasOther && <> · <a href={lp(other, `/blog/${d.slug}/`)} hreflang={other} lang={other}>{hi ? 'Read in English' : 'हिंदी में पढ़ें'}</a></>}
+      {formatDate(lang, d.date)}, {minutes} {t(lang, 'minutesRead')}
+      {hasOther && <><br /><a href={lp(other, `/blog/${d.slug}/`)} hreflang={other} lang={other}>{hi ? 'Read in English' : 'हिंदी में पढ़ें'}</a></>}
     </p>
   </PageHero>
   <section class="section" style="padding-top:2rem">
     <div class="container" style="max-width:800px">
+      <figure class="post-art">
+        <img src={art.src} srcset={`${art.thumb} 640w, ${art.src} ${art.w}w`} sizes="(max-width: 840px) 94vw, 800px" width={art.w} height={art.h} alt={art.alt[lang]} decoding="async" />
+        <figcaption class="small muted">{art.alt[lang]}</figcaption>
+      </figure>
       <article class="prose post-body">
         {d.chaupai && <blockquote class="verse-quote deva" lang="hi">{d.chaupai}</blockquote>}
         <Content />
@@ -78,17 +86,17 @@ const ld = graph({
         <a class="btn btn-wa btn-sm" href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
         <a class="btn btn-outline btn-sm" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener"><Icon name="facebook" /> Facebook</a>
         <a class="btn btn-outline btn-sm" href={`https://x.com/intent/post?text=${shareText}`} target="_blank" rel="noopener"><Icon name="x" /> X</a>
-        <button class="btn btn-outline btn-sm" type="button" data-copy-link={url}><Icon name="copy" /> {hi ? 'लिंक कॉपी' : 'Copy link'}</button>
+        <button class="btn btn-outline btn-sm" type="button" data-copy-link={url}><Icon name="copy" /> {hi ? 'लिंक कॉपी करें' : 'Copy link'}</button>
       </div>
       {d.tags.length > 0 && (
         <p class="chips" style="margin-top:1rem" data-pagefind-ignore>
-          {d.tags.map((tg) => <a class="chip" href={`${lp(lang, '/search/')}?q=${encodeURIComponent(tg)}`}>#{tg}</a>)}
+          {d.tags.map((tg) => <a class="chip" href={`${lp(lang, '/search/')}?q=${encodeURIComponent(tg)}`}>{tg}</a>)}
         </p>
       )}
       <aside class="post-cta" data-pagefind-ignore>
         <div>
-          <strong>{hi ? 'अपने गाँव-नगर में श्रीराम कथा कराएँ' : 'Host a Shri Ram Katha in your town'}</strong>
-          <p class="small" style="margin:.2rem 0 0">{hi ? "रवि जी 'समदर्शी' की कथा के लिए अभी संपर्क करें।" : "Contact us to invite Ravi Ji 'Samdarshi' for a katha."}</p>
+          <strong>{hi ? 'यह कथा अपने गाँव में सुननी है?' : 'Would you like to hear this katha in your town?'}</strong>
+          <p class="small" style="margin:.2rem 0 0">{hi ? "रवि जी 'समदर्शी' को बुलाने के लिए संस्थान से बात कीजिए।" : "Talk to the Sansthan to invite Ravi Ji 'Samdarshi'."}</p>
         </div>
         <div class="btn-row">
           <a class="btn btn-saffron btn-sm" href={lp(lang, '/book-katha/')} data-open-booking><Icon name="calendar" /> {t(lang, 'bookKatha')}</a>
@@ -103,7 +111,6 @@ const ld = graph({
         <div class="container">
           <div class="section-head">
             <h2>{t(lang, 'relatedPosts')}</h2>
-            <div class="ornament" />
           </div>
           <div class="grid grid-3">
             {related.map((p) => (
@@ -133,9 +140,22 @@ const ld = graph({
     align-items: center;
     justify-content: space-between;
     padding: 1.1rem 1.3rem;
-    border-radius: 14px;
-    background: linear-gradient(120deg, #fff4e6, #fde9d6);
-    border: 1px solid #f0d6b8;
+    background: var(--haldi-pale);
+    border: solid var(--sindoor);
+    border-width: 0 8px;
+  }
+  .post-art {
+    margin: 0 0 2rem;
+  }
+  .post-art img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border: solid var(--sindoor);
+    border-width: 10px 0;
+  }
+  .post-art figcaption {
+    margin-top: 0.5rem;
   }
   .post-body :global(h2) {
     margin-top: 2rem;
@@ -146,7 +166,7 @@ const ld = graph({
     b.addEventListener('click', async () => {
       await navigator.clipboard?.writeText(b.dataset.copyLink!).catch(() => {});
       const old = b.innerHTML;
-      b.textContent = '✓';
+      b.textContent = document.documentElement.lang === 'hi' ? 'कॉपी हो गया' : 'Copied';
       setTimeout(() => (b.innerHTML = old), 1400);
     }),
   );

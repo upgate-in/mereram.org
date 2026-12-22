@@ -20,7 +20,7 @@ When the councils at Chitrakoot made it clear that Shri Ram would not break the 
 
 Moved by Bharat’s humility and love, the Lord was overcome with tenderness. Then, in His grace, He gave Bharat His padukas, His wooden sandals: “प्रभु करि कृपा पाँवरीं दीन्हीं। सादर भरत सीस धरि लीन्हीं॥” Bharat reverently placed them on his head.
 
-Tulsidas offers a striking image: “चरनपीठ करुनानिधान के। जनु जुग जामिक प्रजा प्रान के॥” — the two sandals of the compassionate Lord were like two sentries guarding the lives of the people. With this support Bharat was as happy as if Sita and Ram themselves had stayed behind: “भरत मुदित अवलंब लहे तें। अस सुख जस सिय रामु रहे तें॥”
+Tulsidas offers a striking image: “चरनपीठ करुनानिधान के। जनु जुग जामिक प्रजा प्रान के॥” The two sandals of the compassionate Lord were like two sentries guarding the lives of the people. With this support Bharat was as happy as if Sita and Ram themselves had stayed behind: “भरत मुदित अवलंब लहे तें। अस सुख जस सिय रामु रहे तें॥”
 
 ## The padukas on the throne
 
@@ -35,7 +35,7 @@ Every day he worshipped the padukas, and he ran the affairs of state by asking t
 > नित पूजत प्रभु पाँवरी प्रीति न हृदयँ समाति।
 > मागि मागि आयसु करत राज काज बहु भाँति॥
 
-His body grew thinner day by day, yet the glow of his face never faded. Tulsidas sums it up: “लखन राम सिय कानन बसहीं। भरतु भवन बसि तप तनु कसहीं॥” — Lakshman, Ram and Sita live in the forest, while Bharat, living at home, disciplines his body with austerity.
+His body grew thinner day by day, yet the glow of his face never faded. Tulsidas sums it up: “लखन राम सिय कानन बसहीं। भरतु भवन बसि तप तनु कसहीं॥” Lakshman, Ram and Sita live in the forest, while Bharat, living at home, disciplines his body with austerity.
 
 ## Lessons from the episode
 

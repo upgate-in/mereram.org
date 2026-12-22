@@ -1,0 +1,38 @@
+---
+/** "From katha flows the Ganga of seva": the river leaves the painting and runs past the eight projects. */
+import { ART } from '@/data/art';
+import { SEVA } from '@/data/seva';
+import type { Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const a = ART.shiva;
+const wave = (x: number, amp: number) => {
+  let d = `M${x} 0`;
+  for (let i = 0; i < 10; i++) d += ` q${i % 2 ? -amp : amp} 50 0 100`;
+  return d;
+};
+---
+<div class="ganga">
+  <div class="ganga-art">
+    <img src={a.src} srcset={`${a.thumb} 640w, ${a.src} ${a.w}w`} sizes="(max-width: 860px) 70vw, 400px" width={a.w} height={a.h} alt={a.alt[lang]} loading="lazy" decoding="async" />
+    <svg class="dhara" viewBox="0 0 60 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path class="paani" pathLength="1" d={wave(30, 16)} />
+      <path class="lehar" pathLength="1" d={wave(24, 16)} />
+      <path class="lehar" pathLength="1" d={wave(36, 16)} />
+    </svg>
+  </div>
+  <ul class="seva-list">
+    {
+      SEVA.map((s) => (
+        <li id={s.id}>
+          <h3>{s.title[lang]}</h3>
+          <p class="when">{s.when[lang]}</p>
+          <p>{s.text[lang]}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
