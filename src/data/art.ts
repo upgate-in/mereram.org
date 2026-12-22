@@ -50,21 +50,23 @@ const p = (name: string, w: number, h: number, source: Painting['source'], hi: s
   source,
 });
 
+/* Every picture must be fit for the whole family: dressed figures only, or none.
+   The one exception is the Ram Darbar, a devotional print the site's owner supplied. */
 export const ART = {
-  valmiki: p('valmiki-krauncha', 900, 1646, 'freer', 'नदी तट पर वाल्मीकि जी, पास में घायल क्रौंच पक्षी और बहेलिया', 'Valmiki at the river as a hunter strikes down a krauncha bird'),
+  krauncha: p('krauncha-van', 1150, 868, 'freer', 'नदी तट का वन, पेड़ पर पक्षी और उड़ता हुआ क्रौंच', 'The wood by the river, birds in the tree and a krauncha in flight'),
+  parvat: p('parvat', 468, 1206, 'freer', 'नीले आकाश के नीचे पर्वत, पेड़ और सफ़ेद हिरण', 'A mountain with a tree and white antelope under a blue sky'),
+  ayodhya: p('ayodhya', 930, 430, 'freer', 'हरी पहाड़ी पर बसी नगरी, ऊँची दीवारें और गुंबद', 'The walled city on a green hill, with its towers and domes'),
+  bhai: p('ram-lakshman', 1400, 1478, 'pahari', 'हाथ जोड़े खड़े राम और लक्ष्मण, कंधे पर धनुष-बाण', 'Rama and Lakshman with folded hands, their bows on their shoulders'),
+  vatika: p('pushp-vatika', 1120, 441, 'freer', 'जनकपुर के बाग़ में पेड़ों के बीच मंडप', 'A pavilion among the trees in the garden of Janakpur'),
+  vivah: p('vivah-mandap', 1179, 1307, 'freer', 'जनकपुर में फूलों का विवाह मंडप, चारों भाई और उनकी वधुएँ', 'The flower-hung wedding pavilion at Janakpur with the four brothers and their brides'),
+  rath: p('rath-ke-ghode', 980, 1229, 'freer', 'वन की ओर बढ़ते रथ के सजे हुए घोड़े', 'The decked horses of the chariot on the road to the forest'),
   van: p('chitrakoot-van', 1200, 900, 'freer', 'चित्रकूट का वन: पहाड़ से उतरता झरना, हिरण और पक्षी', 'The forest of Chitrakoot: a waterfall coming down the hill, deer and birds'),
-  payas: p('payas', 1000, 1433, 'freer', 'यज्ञ की अग्नि से प्रकट देव राजा दशरथ को पायस का पात्र देते हुए, नीचे रानियाँ', 'King Dasharatha receives the bowl of payas from the yagya fire while the queens watch'),
-  vishwamitra: p('vishwamitra', 1400, 1045, 'pahari', 'विश्वामित्र मुनि के सामने हाथ जोड़े राम और लक्ष्मण', 'Rama and Lakshman with folded hands before the sage Vishvamitra'),
-  dhanush: p('dhanush', 1200, 491, 'freer', 'जनक की सभा में शिव धनुष खींचते श्रीराम', 'Rama draws Shiva’s bow in Janaka’s court'),
-  vivah: p('vivah', 1200, 1210, 'freer', 'जनकपुर में विवाह मंडप के चारों ओर चारों भाई और उनकी वधुएँ', 'The wedding pavilion at Janakpur with the four brothers and their brides'),
-  rath: p('vanvas-rath', 1200, 966, 'freer', 'अयोध्या से वन की ओर जाता रथ, सारथी सुमंत्र के पीछे राम, लक्ष्मण और सीता', 'The chariot carrying Rama, Lakshman and Sita away from Ayodhya'),
-  nishadraj: p('nishadraj', 1200, 855, 'freer', 'गंगा तट पर रात: राम और सीता विश्राम में, निषादराज गुह और लक्ष्मण जागते हुए', 'Night by the Ganga: Rama and Sita asleep while Guha and Lakshman keep watch'),
-  chitrakoot: p('chitrakoot', 1200, 1636, 'freer', 'चित्रकूट के वन में नदी किनारे राम, सीता और लक्ष्मण', 'Rama, Sita and Lakshman beside the river in the forest of Chitrakoot'),
-  mrig: p('swarna-mrig', 1200, 1137, 'freer', 'स्वर्ण मृग पर बाण साधते श्रीराम', 'Rama takes aim at the golden deer'),
-  jatayu: p('jatayu', 1200, 1392, 'freer', 'सीता जी को बचाने के लिए रावण से लड़ते जटायु', 'Jatayu fights Ravana to save Sita'),
-  hanuman: p('hanuman-parvat', 1200, 1217, 'freer', 'पर्वत उठाकर आकाश में उड़ते हनुमान जी', 'Hanuman flying through the sky with the mountain in his hands'),
-  rajya: p('rajyabhishek', 1200, 1945, 'freer', 'सिंहासन पर विराजमान श्रीराम, चारों ओर अयोध्या की सभा', 'Rama enthroned, with the court of Ayodhya around him'),
-  ashram: p('ashram', 1600, 1016, 'pahari-ashram', 'तपोवन के आश्रम में ऋषि, और द्वार पर आते लक्ष्मण', 'A sage reading in a forest hermitage as Lakshman arrives at the gate'),
+  jharna: p('jharna', 1150, 1364, 'freer', 'पहाड़ से उतरती जलधारा, पीछे मंदिर और ऊपर फूलों से भरी डाल', 'A stream falling from the hill, temples behind it and a flowering branch above'),
+  sarovar: p('kamal-sarovar', 490, 820, 'freer', 'कमल का सरोवर, तैरते हंस और पानी पीते हिरण', 'A lotus lake with swimming geese and deer drinking'),
+  hiran: p('swarna-hiran', 930, 1527, 'freer', 'पंचवटी में दौड़ता स्वर्ण मृग, नीचे झरना और पेड़', 'The golden deer running through Panchavati, with a stream and trees below'),
+  jatayu: p('jatayu-pakshi', 1000, 1202, 'freer', 'पंख फैलाए जटायु', 'Jatayu with his wings spread'),
+  lanka: p('sone-ki-lanka', 1400, 906, 'freer', 'सोने की लंका: पहाड़ी पर सुनहरे महल', 'Golden Lanka: gilded palaces on the hill'),
+  ghat: p('baagh-aur-gaay', 1200, 1354, 'pahari-ashram', 'एक ही घाट पर साथ पानी पीते गाय और बाघ', 'A cow and a tiger drinking side by side at the same bank'),
   darbar: { ...p('ram-darbar-ravi-varma', 735, 1024, 'ravi-varma', 'राम दरबार: श्रीराम, सीता जी, लक्ष्मण जी और चरणों में हनुमान जी', 'Ram Darbar: Shri Ram with Sita, Lakshman and Hanuman at his feet'), thumb: '/images/paintings/ram-darbar-ravi-varma.webp' },
 } satisfies Record<string, Painting>;
 

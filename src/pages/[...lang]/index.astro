@@ -55,7 +55,7 @@ const portrait = { w: 996, h: 1126 };
   <section class="section section-warm patti-section">
     <div class="container section-head">
       <h2>{hi ? 'नौ दिन की रामकथा' : 'A Ram Katha in nine days'}</h2>
-      <p>{hi ? 'वाल्मीकि जी के पहले श्लोक से राम राज्याभिषेक तक, हर दिन का प्रसंग सदियों पुराने चित्रों में देखिए।' : 'From Valmiki’s first verse to Ram’s coronation: each day’s story in paintings made centuries ago.'}</p>
+      <p>{hi ? 'वाल्मीकि जी के पहले श्लोक से राम राज्याभिषेक तक, हर दिन के प्रसंग के साथ एक सदियों पुराना चित्र।' : 'From Valmiki’s first verse to the coronation of Ram: each day’s story, with a painting that is centuries old.'}</p>
     </div>
     <KathaPatti lang={lang} />
   </section>
@@ -147,12 +147,12 @@ const portrait = { w: 996, h: 1126 };
       </div>
       <div class="grid grid-2">
         <a class="granth" href="/ramcharitmanas/">
-          <img src={ART.chitrakoot.src} srcset={`${ART.chitrakoot.thumb} 640w, ${ART.chitrakoot.src} 1200w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.chitrakoot.w} height={ART.chitrakoot.h} alt={ART.chitrakoot.alt[lang]} loading="lazy" decoding="async" style="object-position:50% 72%" />
+          <img src={ART.vatika.src} srcset={`${ART.vatika.thumb} 640w, ${ART.vatika.src} ${ART.vatika.w}w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.vatika.w} height={ART.vatika.h} alt={ART.vatika.alt[lang]} loading="lazy" decoding="async" />
           <h3>{t(lang, 'manas')}</h3>
           <p>{hi ? 'गोस्वामी तुलसीदास जी की मानस, सातों काण्ड, दोहे के क्रम से। गीता प्रेस का पाठ, शब्दार्थ और अंग्रेज़ी अनुवाद।' : 'Goswami Tulsidas’s Manas, all seven Kands in order of the dohas. Gita Press text with word meanings and English translation.'}</p>
         </a>
         <a class="granth" href="/valmiki-ramayan/">
-          <img src={ART.ashram.src} srcset={`${ART.ashram.thumb} 640w, ${ART.ashram.src} 1600w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.ashram.w} height={ART.ashram.h} alt={ART.ashram.alt[lang]} loading="lazy" decoding="async" />
+          <img src={ART.krauncha.src} srcset={`${ART.krauncha.thumb} 640w, ${ART.krauncha.src} ${ART.krauncha.w}w`} sizes="(max-width: 900px) 92vw, 580px" width={ART.krauncha.w} height={ART.krauncha.h} alt={ART.krauncha.alt[lang]} loading="lazy" decoding="async" />
           <h3>{t(lang, 'valmiki')}</h3>
           <p>{hi ? 'आदिकवि वाल्मीकि की संस्कृत रामायण। 645 सर्ग, 23,000 से ज़्यादा श्लोक, अंग्रेज़ी अर्थ के साथ।' : 'Valmiki’s Sanskrit Ramayan: 645 sargas and more than 23,000 shlokas with English meaning.'}</p>
         </a>

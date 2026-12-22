@@ -126,6 +126,9 @@ The Ramayana paintings are from the Freer Ramayana (1597–1605) and Pahari foli
 Museum of Asian Art, Smithsonian, released under CC0 (no permission or fee needed). The Ram Darbar
 print was supplied by the Sansthan. `/chitra-sabhar/` lists each one with its source.
 
+This is a family site for a katha, so only details with fully dressed figures, or with animals, trees
+and buildings, are cut from the paintings. Look at every new crop at full size before adding it.
+
 ## Text sources and licences
 
 - **Shri Ramcharitmanas** base text: Gita Press recension as transcribed by the IIT Kanpur

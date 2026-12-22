@@ -31,7 +31,7 @@ const ld = all
   <PageHero lang={lang} title={hi ? 'चित्रों का स्रोत' : 'About the paintings'} lead={hi ? 'ये चित्र सैकड़ों साल पहले हाथ से बनाए गए थे। संग्रहालयों ने इन्हें सबके लिए खोल दिया है।' : 'These pictures were painted by hand centuries ago. Museums have opened them for everyone to use.'} crumbs={[{ name: hi ? 'चित्रों का स्रोत' : 'About the paintings' }]} />
   <section class="section">
     <div class="container">
-      <p style="max-width:44em">{hi ? 'चित्रों को पन्ने के हिसाब से काटा गया है। मुख्य पृष्ठ के पहले चित्र में पीला मैदान बाईं ओर बढ़ाया गया है, ताकि राम और लक्ष्मण चलकर आ सकें।' : 'The pictures are cropped to fit the page. In the first picture on the home page the yellow field has been extended to the left so that Rama and Lakshman can walk in.'}</p>
+      <p style="max-width:44em">{hi ? 'यहाँ पुराने चित्रों के चुने हुए हिस्से लगे हैं, पूरे पन्ने नहीं। मुख्य पृष्ठ के पहले चित्र में सिर्फ़ राम और लक्ष्मण रखे गए हैं और पीला मैदान बाईं ओर बढ़ाया गया है, ताकि वे चलकर आ सकें। जटायु के चित्र में एक कोना ढका गया है।' : 'These are chosen details of the old paintings, not whole pages. The first picture on the home page keeps only Rama and Lakshman, and its yellow field has been extended to the left so that they can walk in. One corner of the Jatayu picture has been painted over.'}</p>
       <ul class="chitra">
         {all.map((a) => {
           const s = SOURCES[a.source];

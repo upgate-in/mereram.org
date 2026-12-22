@@ -1,5 +1,6 @@
 """Splits the Pahari folio "Rama and Lakshman with the sage Vishvamitra" (S2018.1.9, CC0)
-into layers for the home page: a wide empty landscape, the two brothers, and the sage.
+into layers for the home page: a wide empty landscape and the two brothers. The sage, who is
+bare-chested in the painting, is painted over and not used.
 
     python3 -I scripts/hero_layers.py <cache-dir>      (needs numpy, scipy, Pillow)
 
@@ -28,7 +29,7 @@ field = np.median(lab[150:1150, 10:330].reshape(-1, 3), axis=0)
 dist = np.sqrt((((lab - field) * [0.6, 1, 1]) ** 2).sum(2))
 
 
-def cut(box, name):
+def cut(box, name=None):
     """Alpha mask of one figure group inside box (x0, y0, x1, y1)."""
     x0, y0, x1, y1 = box
     alpha = np.clip((dist - 15) / 16, 0, 1)
@@ -49,6 +50,9 @@ def cut(box, name):
         if hole.sum() < 160:
             m[hole] = 1
     m *= keep
+    if name is None:
+        raw[GRASS:] = m[GRASS:]
+        return np.maximum(m, raw)
     rgba = np.dstack([a, m * 255]).clip(0, 255).astype('uint8')
     ys, xs = np.where(m > 0.3)
     bx = (max(xs.min() - 4, 0), max(ys.min() - 4, 0), min(xs.max() + 5, W), min(ys.max() + 5, H))
@@ -62,7 +66,7 @@ def cut(box, name):
 
 OUT.mkdir(parents=True, exist_ok=True)
 boys = cut((300, 640, 1030, 1252), 'ram-lakshman')
-sage = cut((1050, 400, 1500, 1212), 'vishwamitra')
+sage = cut((1050, 400, 1500, 1212))
 
 
 def reflect(i, n):
