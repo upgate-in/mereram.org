@@ -22,7 +22,7 @@ OUT = Path(__file__).resolve().parent.parent / 'public/images/paintings'
 # with fully dressed figures, or with none at all, are used. Look at a crop at full size before adding it.
 CROPS = {
     'krauncha-van': ('FS-6987_02', (0.20, 0.175, 0.715, 0.418), 1150),
-    'parvat': ('FS-6991_10', (0.09, 0.165, 0.298, 0.50), 468),
+    'parvat': ('FS-6991_10', (0.09, 0.305, 0.298, 0.50), 468),
     'ayodhya': ('FS-6991_09', (0.46, 0.025, 0.875, 0.145), 930),
     'ram-lakshman': ('FS-S2018.1.9_001crop', (0.17, 0.40, 0.505, 0.93), 1400),
     'pushp-vatika': ('FS-6990_03', (0.10, 0.022, 0.60, 0.145), 1120),
@@ -31,7 +31,7 @@ CROPS = {
     'chitrakoot-van': ('FS-6992_02', (0.085, 0.018, 0.90, 0.40), 1200),
     'jharna': ('FS-6992_02', (0.085, 0.018, 0.60, 0.40), 1150),
     'kamal-sarovar': ('FS-6992_02', (0.68, 0.70, 0.90, 0.93), 490),
-    'swarna-hiran': ('FS-6994_01', (0.085, 0.468, 0.54, 0.935), 930),
+    'swarna-hiran': ('FS-6994_01', (0.085, 0.466, 0.54, 0.880), 930),
     'jatayu-pakshi': ('FS-6994_03', (0.412, 0.565, 0.858, 0.90), 1000),
     'sone-ki-lanka': ('FS-6996_03', (0.20, 0.035, 0.855, 0.30), 1400),
     'baagh-aur-gaay': ('FS-S2018.1.10_001crop', (0.818, 0.677, 0.95, 0.90), 1200),

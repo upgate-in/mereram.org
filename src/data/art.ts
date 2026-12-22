@@ -54,7 +54,7 @@ const p = (name: string, w: number, h: number, source: Painting['source'], hi: s
    The one exception is the Ram Darbar, a devotional print the site's owner supplied. */
 export const ART = {
   krauncha: p('krauncha-van', 1150, 868, 'freer', 'नदी तट का वन, पेड़ पर पक्षी और उड़ता हुआ क्रौंच', 'The wood by the river, birds in the tree and a krauncha in flight'),
-  parvat: p('parvat', 468, 1206, 'freer', 'नीले आकाश के नीचे पर्वत, पेड़ और सफ़ेद हिरण', 'A mountain with a tree and white antelope under a blue sky'),
+  parvat: p('parvat', 468, 702, 'freer', 'नीले आकाश के नीचे पर्वत, पेड़ और सफ़ेद हिरण', 'A mountain with a tree and white antelope under a blue sky'),
   ayodhya: p('ayodhya', 930, 430, 'freer', 'हरी पहाड़ी पर बसी नगरी, ऊँची दीवारें और गुंबद', 'The walled city on a green hill, with its towers and domes'),
   bhai: p('ram-lakshman', 1400, 1478, 'pahari', 'हाथ जोड़े खड़े राम और लक्ष्मण, कंधे पर धनुष-बाण', 'Rama and Lakshman with folded hands, their bows on their shoulders'),
   vatika: p('pushp-vatika', 1120, 441, 'freer', 'जनकपुर के बाग़ में पेड़ों के बीच मंडप', 'A pavilion among the trees in the garden of Janakpur'),
@@ -63,7 +63,7 @@ export const ART = {
   van: p('chitrakoot-van', 1200, 900, 'freer', 'चित्रकूट का वन: पहाड़ से उतरता झरना, हिरण और पक्षी', 'The forest of Chitrakoot: a waterfall coming down the hill, deer and birds'),
   jharna: p('jharna', 1150, 1364, 'freer', 'पहाड़ से उतरती जलधारा, पीछे मंदिर और ऊपर फूलों से भरी डाल', 'A stream falling from the hill, temples behind it and a flowering branch above'),
   sarovar: p('kamal-sarovar', 490, 820, 'freer', 'कमल का सरोवर, तैरते हंस और पानी पीते हिरण', 'A lotus lake with swimming geese and deer drinking'),
-  hiran: p('swarna-hiran', 930, 1527, 'freer', 'पंचवटी में दौड़ता स्वर्ण मृग, नीचे झरना और पेड़', 'The golden deer running through Panchavati, with a stream and trees below'),
+  hiran: p('swarna-hiran', 930, 1353, 'freer', 'पंचवटी में दौड़ता स्वर्ण मृग, नीचे झरना और पेड़', 'The golden deer running through Panchavati, with a stream and trees below'),
   jatayu: p('jatayu-pakshi', 1000, 1202, 'freer', 'पंख फैलाए जटायु', 'Jatayu with his wings spread'),
   lanka: p('sone-ki-lanka', 1400, 906, 'freer', 'सोने की लंका: पहाड़ी पर सुनहरे महल', 'Golden Lanka: gilded palaces on the hill'),
   ghat: p('baagh-aur-gaay', 1200, 1354, 'pahari-ashram', 'एक ही घाट पर साथ पानी पीते गाय और बाघ', 'A cow and a tiger drinking side by side at the same bank'),
