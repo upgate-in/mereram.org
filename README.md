@@ -88,7 +88,11 @@ search all include the `/<repository>/` folder.
 
 ### Connecting mereram.org
 
-1. Where the domain was bought, open its DNS settings and add:
+1. In this repository: **Settings → Pages → Custom domain → `mereram.org` → Save**. Do this before
+   touching the DNS, so that nobody else can claim the name on GitHub.
+2. The domain's DNS is at **GoDaddy** (My Products → mereram.org → DNS). In December 2026 `@` still
+   pointed at GoDaddy's own page (`15.197.148.33`, `3.33.130.190`). Remove those two (and any domain
+   forwarding), then add:
 
    | Type | Name | Value |
    | --- | --- | --- |
@@ -96,11 +100,9 @@ search all include the `/<repository>/` folder.
    | A | `@` | `185.199.109.153` |
    | A | `@` | `185.199.110.153` |
    | A | `@` | `185.199.111.153` |
-   | CNAME | `www` | `upgate-in.github.io` |
+   | CNAME | `www` | `upgate-in.github.io` (replaces the present `www` record) |
 
-   Remove any other A or AAAA record for `@` (often a parking page).
-2. In this repository: **Settings → Pages → Custom domain → `mereram.org` → Save**. Tick
-   **Enforce HTTPS** when GitHub allows it; the certificate can take up to a day.
+   Then tick **Enforce HTTPS** in Settings → Pages; the certificate can take up to a day.
 3. Run **Actions → Deploy to GitHub Pages → Run workflow** once. Every link, canonical URL and the
    sitemap then use `https://mereram.org` on their own.
 4. In Google Search Console add the domain and submit `https://mereram.org/sitemap-index.xml`.
