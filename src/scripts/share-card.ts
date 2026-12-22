@@ -4,6 +4,10 @@ import { withBase } from '@/lib/base';
  * Draws a branded 1080×1350 image of a chaupai in the browser (canvas) so it can be
  * shared on WhatsApp / Instagram / Facebook or downloaded.
  */
+// Hindi in Mangal where the computer has it, otherwise Noto (see global.css)
+const DEVA = '"Mangal Hindi", "Noto Hindi"';
+const TEXT = `${DEVA}, "Mukta", sans-serif`;
+
 export interface CardInput {
   lines: string[];
   meaning: string;
@@ -57,12 +61,9 @@ function fitLines(ctx: CanvasRenderingContext2D, text: string, family: string, s
 }
 
 export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
-  await Promise.all([
-    document.fonts.load('48px "Tiro Devanagari Hindi"', 'राम'),
-    document.fonts.load('600 32px "Mukta"', 'राम'),
-    document.fonts.load('400 32px "Mukta"', 'राम'),
-    document.fonts.load('400 48px "Rozha One"', 'राम'),
-  ]).catch(() => {});
+  await Promise.allSettled(
+    [`400 48px ${DEVA}`, `700 48px ${DEVA}`, '600 32px "Mukta"', '400 32px "Mukta"', '400 48px "Rozha One"'].map((f) => document.fonts.load(f, 'राम Ram')),
+  );
   if (!figure) figure = await loadImage(withBase('/images/ravi-ji-cutout.webp')).catch(() => null);
 
   const cv = document.createElement('canvas');
@@ -82,17 +83,17 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
   ctx.textBaseline = 'alphabetic';
   // heading
   ctx.fillStyle = '#b5291f';
-  ctx.font = '400 58px "Rozha One", serif';
+  ctx.font = `700 54px ${DEVA}, "Rozha One", serif`;
   ctx.fillText(c.heading, W / 2, 150);
   ctx.fillStyle = '#8c1b14';
-  ctx.font = '600 28px "Mukta", sans-serif';
+  ctx.font = `600 28px ${TEXT}`;
   ctx.fillText(c.dateLabel, W / 2, 196);
   // verse
   let y = 300;
   ctx.fillStyle = '#231b26';
   const verseText = c.lines.flatMap((l) => l.split(/(?<=।)\s*/)).filter(Boolean);
   const vsize = verseText.length > 6 ? 40 : verseText.length > 4 ? 44 : 50;
-  ctx.font = `${vsize}px "Tiro Devanagari Hindi", serif`;
+  ctx.font = `${vsize}px ${DEVA}, serif`;
   for (const half of verseText) {
     for (const ln of wrap(ctx, half.trim(), W - 200)) {
       ctx.fillText(ln, W / 2, y);
@@ -105,8 +106,8 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
   // meaning
   ctx.fillStyle = '#4d4552';
   const room = 1010 - y;
-  const m = fitLines(ctx, c.meaning, '"Mukta", sans-serif', 34, 24, W - 190, Math.max(3, Math.floor(room / 44)));
-  ctx.font = `${m.size}px "Mukta", sans-serif`;
+  const m = fitLines(ctx, c.meaning, TEXT, 34, 24, W - 190, Math.max(3, Math.floor(room / 44)));
+  ctx.font = `${m.size}px ${TEXT}`;
   for (const ln of m.lines) {
     ctx.fillText(ln, W / 2, y);
     y += m.size * 1.45;
@@ -114,8 +115,8 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
   if (c.meaningEn && y < 960) {
     y += 8;
     ctx.fillStyle = '#6a5c50';
-    const e = fitLines(ctx, c.meaningEn, 'italic "Mukta", sans-serif', 26, 20, W - 210, Math.floor((1010 - y) / 34));
-    ctx.font = `italic ${e.size}px "Mukta", sans-serif`;
+    const e = fitLines(ctx, c.meaningEn, TEXT, 26, 20, W - 210, Math.floor((1010 - y) / 34));
+    ctx.font = `italic ${e.size}px ${TEXT}`;
     for (const ln of e.lines) {
       if (y > 1010) break;
       ctx.fillText(ln, W / 2, y);
@@ -124,7 +125,7 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
   }
   // source
   ctx.fillStyle = '#8c1b14';
-  ctx.font = '600 28px "Mukta", sans-serif';
+  ctx.font = `600 28px ${TEXT}`;
   ctx.fillText(c.source, W / 2, 1060);
 
   // branding band
@@ -153,12 +154,12 @@ export async function drawCard(c: CardInput): Promise<HTMLCanvasElement> {
 
   ctx.textAlign = 'left';
   ctx.fillStyle = '#231b26';
-  ctx.font = '400 44px "Rozha One", serif';
+  ctx.font = `700 42px ${DEVA}, "Rozha One", serif`;
   ctx.fillText(c.person, 270, by + 78);
-  ctx.font = '600 27px "Mukta", sans-serif';
+  ctx.font = `600 27px ${TEXT}`;
   ctx.fillStyle = '#231b26';
   ctx.fillText(c.org, 270, by + 120);
-  ctx.font = '400 25px "Mukta", sans-serif';
+  ctx.font = `400 25px ${TEXT}`;
   ctx.fillText(`${c.phone}    ${c.site}`, 270, by + 160);
   return cv;
 }

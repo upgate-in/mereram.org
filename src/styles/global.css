@@ -1,8 +1,37 @@
 /* ==========================================================================
    Design tokens. Colours come from the paintings: turmeric field, vermilion
    border, lampblack line, pale sky. Rozha One for headings, Mukta for reading,
-   Tiro Devanagari for scripture.
+   Hindi in Mangal or Noto Sans Devanagari.
    ========================================================================== */
+/* Hindi is set in Mangal. Mangal belongs to Microsoft and may not be served from a website, so it
+   is taken from the visitor's own computer; phones and others get the free Noto Sans Devanagari. */
+@font-face {
+  font-family: 'Mangal Hindi';
+  font-weight: 400;
+  src: local('Mangal'), local('Mangal Regular');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Mangal Hindi';
+  font-weight: 700;
+  src: local('Mangal Bold'), local('Mangal-Bold');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Noto Hindi';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: 'Noto Hindi';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+
 :root {
   /* sampled from the Pahari folio on the home page */
   --haldi: #e6a522;
@@ -37,14 +66,20 @@
   --radius-sm: 3px;
   --shadow-sm: none;
   --shadow: none;
-  --font-body: 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hindi: 'Mangal Hindi', 'Noto Hindi';
+  --font-body: var(--hindi), 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-hi: var(--font-body);
-  --font-head: 'Rozha One', 'Tiro Devanagari Hindi', Georgia, serif;
-  --font-deva: 'Tiro Devanagari Hindi', 'Mukta', serif;
-  --font-hand: 'Tiro Devanagari Hindi', 'Mukta', serif;
-  --font-mono: 'Mukta', system-ui, sans-serif;
+  --font-head: var(--hindi), 'Rozha One', Georgia, serif;
+  --font-deva: var(--font-body);
+  --font-hand: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-logo: 'Rozha One', Georgia, serif; /* the name मेरे राम, drawn like a sign */
   --container: 1200px;
   --header-h: 130px;
+}
+/* digits and quotes inside a Hindi heading match its letters */
+html[lang='hi'] {
+  --font-head: var(--font-body);
 }
 
 *,
@@ -96,7 +131,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-head);
-  font-weight: 400;
+  font-weight: 700;
+  font-synthesis: none; /* Rozha One has a single weight */
   line-height: 1.3;
   color: var(--kajal);
   margin: 0 0 0.6em;
@@ -307,7 +343,7 @@ hr {
   color: #141414;
 }
 .brand-mark {
-  font-family: var(--font-head);
+  font-family: var(--font-logo);
   font-size: 2.3rem;
   display: block;
   line-height: 1.15;
@@ -864,7 +900,7 @@ html[lang='hi'] .hero h1 {
   font-size: 17px;
 }
 .naam-chakra .beech {
-  font-family: var(--font-head);
+  font-family: var(--font-logo);
   font-size: 92px;
 }
 @media (prefers-reduced-motion: no-preference) {

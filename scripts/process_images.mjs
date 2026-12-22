@@ -42,12 +42,13 @@ const fonts = [
   ff('Rozha', 'rozha-one', 'rozha-one-latin-400-normal.woff2'),
   ff('RozhaD', 'rozha-one', 'rozha-one-devanagari-400-normal.woff2'),
   ff('Mukta', 'mukta', 'mukta-latin-600-normal.woff2'),
-  ff('MuktaD', 'mukta', 'mukta-devanagari-600-normal.woff2'),
+  ff('Noto', 'noto-sans-devanagari', 'noto-sans-devanagari-devanagari-700-normal.woff2'),
 ].join('\n');
-const HEAD = 'Rozha,RozhaD,serif';
+const LOGO = 'Rozha,RozhaD,serif';
+const HEAD = 'Rozha,Noto,serif';
 const base = `<style>${fonts}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:var(--w);height:var(--h);overflow:hidden;font-family:Mukta,MuktaD,sans-serif}
+body{width:var(--w);height:var(--h);overflow:hidden;font-family:Mukta,Noto,sans-serif}
 </style>`;
 
 const browser = await chromium.launch();
@@ -66,7 +67,7 @@ async function shot(html, w, h, file, type = 'png') {
 // logo + icons: the Name in turmeric on a vermilion seal
 const logoHtml = (size, round = true) => `<div style="width:${size}px;height:${size}px;border-radius:${round ? '50%' : '0'};background:#b5291f;display:grid;place-items:center;position:relative">
   ${size > 100 ? `<div style="position:absolute;inset:${size * 0.05}px;border-radius:50%;border:${size * 0.014}px solid #e6a522"></div>` : ''}
-  <span style="font-family:${HEAD};color:#e6a522;font-size:${size * (size > 100 ? 0.46 : 0.6)}px;line-height:1;transform:translateY(${size * 0.05}px)">राम</span>
+  <span style="font-family:${LOGO};color:#e6a522;font-size:${size * (size > 100 ? 0.46 : 0.6)}px;line-height:1;transform:translateY(${size * 0.05}px)">राम</span>
 </div>`;
 if (!cardsOnly) {
   await sharp(await shot(logoHtml(512), 512, 512, '', 'png-alpha')).png().toFile(pub('logo-512.png'));
@@ -97,11 +98,11 @@ if (!cardsOnly) {
 const img = (p) => pathToFileURL(pub(p)).href;
 function card({ title, sub, art, pos = '50% 30%', lang }) {
   const hi = lang === 'hi';
-  const size = title.length > 46 ? 50 : title.length > 26 ? 60 : 78;
+  const size = (title.length > 46 ? 50 : title.length > 26 ? 60 : 78) * (hi ? 0.86 : 1);
   return `<div style="position:relative;width:1200px;height:630px;overflow:hidden;background:#e6a522 url('${img('hero/haldi.webp')}');color:#231b26;border-bottom:16px solid #b5291f">
     <img src="${img(art)}" style="position:absolute;right:0;top:0;width:500px;height:614px;object-fit:cover;object-position:${pos};border-left:16px solid #b5291f">
     <div style="position:absolute;left:64px;top:52px;width:590px">
-      <div style="font-family:${HEAD};font-size:38px;color:#8c1b14">॥ मेरे राम ॥</div>
+      <div style="font-family:${LOGO};font-size:38px;color:#8c1b14">॥ मेरे राम ॥</div>
       <div style="margin-top:34px;font-family:${HEAD};font-size:${size}px;line-height:${hi ? 1.3 : 1.14}">${title}</div>
       <div style="margin-top:20px;font-size:28px;line-height:1.4">${sub}</div>
     </div>
